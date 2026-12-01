@@ -224,15 +224,15 @@ bonus_diff <- crit_all %>% filter(ap == 2000, model %in% c("Forever", "Forever, 
   select(model, crit, hit, rps) %>% pivot_wider(names_from = model, values_from = rps) %>%
   mutate(d = Forever - `Forever, no crit bonus`)
 
-crit_cols <- c(`Forever` = "#08306b", `Forever, no crit bonus` = "#9ecae1", `Classic` = "grey45",
+crit_cols <- c(`Forever` = "#8f5a2a", `Forever, no crit bonus` = "#c69b6d", `Classic` = "grey45",
                `Classic (1250 AP)` = "grey70", `Classic (2000 AP)` = "grey45",
-               `Forever v0` = "#9ecae1", `Forever v1` = "#4292c6", `Forever v2` = "#08306b")
+               `Forever v0` = "#d1a36f", `Forever v1` = "#b0703a", `Forever v2` = "#8f5a2a")
 crit_labs <- c(`Forever` = "Forever today\n(crits x2, off hand x1.5)", `Classic` = "Classic\n(7.5 x damage / C)",
                `Forever, no crit bonus` = "Forever today,\nno crit bonus")
-blues <- c("#deebf7", "#c6dbef", "#9ecae1", "#6baed6", "#4292c6", "#2171b5", "#08519c", "#08306b")
+rps_cols <- warrior_seq
 # One continuous colour scale for every rage-per-second map, so the same colour means the same rage in each
 rps_range <- range(crit_all$rps[crit_all$model %in% main_models])
-rps_fill <- scale_fill_gradientn(colours = blues, limits = rps_range, name = "Rage per second",
+rps_fill <- scale_fill_gradientn(colours = rps_cols, limits = rps_range, name = "Rage per second",
                                  guide = guide_colourbar(barwidth = unit(14, "lines"), title.position = "top"))
 # Interactive 3D view (plotly): one scene per set of rules, side by side like the maps. Crit and hit are on the floor,
 # the value is the height and the colour, contour lines are projected onto the floor, and a slider sets attack power
@@ -276,7 +276,7 @@ map_z <- function(m, ap = 2000) crit_all %>% filter(model == m, ap == !!ap) %>% 
 map_axes <- function(n) list(x = c("x", paste0("x", seq_len(n)[-1])), y = c("y", paste0("y", seq_len(n)[-1])))
 crit_map_base <- function(top = 1) {
   crits <- sort(unique(crit_all$crit)) * 100; hits <- sort(unique(crit_all$hit)) * 100
-  cscale <- map2(seq(0, 1, length.out = length(blues)), blues, ~ list(.x, .y))
+  cscale <- map2(seq(0, 1, length.out = length(rps_cols)), rps_cols, ~ list(.x, .y))
   n <- length(map_models); ax <- map_axes(n)
   p <- plotly::plot_ly()
   for (k in seq_len(n)) {
@@ -311,7 +311,7 @@ crit_map_pick <- function(crit0 = 30, hit0 = 7.5) {
   p <- crit_map_base(top = 0.88)
   for (k in seq_len(n)) p <- p %>% plotly::add_trace(type = "scatter", mode = "markers", x = crit0, y = hit0,
     xaxis = ax$x[k], yaxis = ax$y[k], hoverinfo = "skip",
-    marker = list(symbol = "circle-open", size = 18, color = "#d7301f", line = list(width = 3)))
+    marker = list(symbol = "circle-open", size = 18, color = "#d1312a", line = list(width = 3)))
   steps <- function(v) lapply(v, function(x) list(method = "skip", label = as.character(x), args = list()))
   # plotly adds this to the panel titles already in the layout; the readout is the last one, which the script below fills in
   ann <- list(list(text = "", x = 0, y = 1, xref = "paper", yref = "paper", showarrow = FALSE,
@@ -530,7 +530,7 @@ ggplot2::ggplot(d, aes(crit, hit)) +
   geom_raster(aes(fill = gap_p90), interpolate = TRUE) +
   hit_band +
   facet_wrap(~ model, nrow = 1, labeller = as_labeller(crit_labs)) +
-  scale_fill_gradientn(colours = c("#fee6ce", "#fdae6b", "#fd8d3c", "#d94801", "#7f2704"), limits = c(0, 60),
+  scale_fill_gradientn(colours = warrior_heat, limits = c(0, 60),
                        breaks = seq(0, 60, 15), labels = c(seq(0, 45, 15), "60 or more"),
                        name = "Seconds (1 in 10 waits is longer than this)",
                        guide = guide_colourbar(barwidth = unit(14, "lines"), title.position = "top")) +
@@ -543,7 +543,7 @@ ggplot2::ggplot(d, aes(crit, hit)) +
 Figure \@ref(fig:crit-p90-3d) shows the same thing in 3D, with attack power on the slider. Here the height and colour are the 1-in-10 wait, so higher and darker is worse, and the contour lines underneath are steps of 10 seconds. Forever's waits don't change with attack power, but Classic's fall as attack power climbs, because more damage means more rage.
 
 ```{r crit-p90-3d, fig.cap="The 1-in-10 wait between Heroic Strikes (height and colour, capped at 120 seconds) by crit and hit (the floor), with attack power on the slider, in each game. Higher and darker is a longer drought.", out.width="100%", fig.height=6}
-crit3d("gap_p90", "1-in-10 wait (sec)", colours = c("#fee6ce", "#fdae6b", "#fd8d3c", "#d94801", "#7f2704"),
+crit3d("gap_p90", "1-in-10 wait (sec)", colours = warrior_heat,
        cmin = 0, cmax = 120, step = 10, zcap = 120, fmt = ".0f", unit = " sec")
 ```
 

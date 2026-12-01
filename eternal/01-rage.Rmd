@@ -5,7 +5,7 @@
 ```{r setup-rage, include=FALSE}
 library(tidyverse)
 knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
-theme_set(theme_minimal())
+source("theme/charts.R")  # the book's chart theme and Warrior palette (matches the site's colours)
 # Every plot in the book starts its value axis at 0, so differences aren't exaggerated. This wraps
 # ggplot() for all chapters; plots whose values are on the x axis set that separately.
 ggplot <- function(...) ggplot2::ggplot(...) + ggplot2::expand_limits(y = 0)
@@ -181,6 +181,7 @@ ggplot(obs, aes(speed, gain, colour = hand)) +
   geom_abline(data = rate_lines, aes(slope = rate, intercept = 0, colour = hand), linetype = "dashed") +
   geom_jitter(width = 0.03, height = 0, alpha = 0.3, size = 0.8) +
   expand_limits(x = 0) +
+  scale_colour_manual(values = c(`Main hand` = warrior[["brown"]], `Off hand` = warrior[["rage"]], `Two-hand` = warrior[["slate"]])) +
   labs(x = "Weapon speed", y = "Rage per swing", colour = NULL)
 ```
 
@@ -218,7 +219,7 @@ haste %>%
   geom_point(position = position_jitterdodge(jitter.width = 0.15, dodge.width = 0.6), alpha = 0.7) +
   facet_wrap(~ name, scales = "free_x") +
   coord_flip() +
-  scale_colour_manual(values = c(Normal = "grey55", Hasted = "#d95f02")) +
+  scale_colour_manual(values = c(Normal = "grey55", Hasted = "#d1312a")) +
   labs(x = NULL, y = NULL, colour = NULL) +
   theme(legend.position = "bottom")
 ```
@@ -281,7 +282,7 @@ ubw %>% mutate(rate = k / n, lo = qbeta(0.025, k + 1, n - k + 1), hi = qbeta(0.9
   geom_abline(slope = 0.08, intercept = 0, linetype = "dotted", colour = "grey50") +
   annotate("text", x = 4.6, y = 0.12 * 4.6, label = "12% per point", hjust = 1, vjust = -0.6, size = 3, colour = "grey40") +
   annotate("text", x = 4.6, y = 0.08 * 4.6, label = "8% per point", hjust = 0, vjust = 1.6, size = 3, colour = "grey40") +
-  geom_pointrange(aes(ymin = lo, ymax = hi), colour = "#2c7fb8") +
+  geom_pointrange(aes(ymin = lo, ymax = hi), colour = "#8f5a2a") +
   scale_x_continuous(breaks = 1:5, labels = paste0(1:5, "/5"), limits = c(0.8, 5.2)) +
   scale_y_continuous(labels = scales::percent, limits = c(0, 0.65)) +
   labs(x = "Points in Unbridled Wrath", y = "Procs per landed white hit")
@@ -326,7 +327,7 @@ mean_speed <- weighted.mean(ubw_speed$speed, ubw_speed$n)
 ggplot(ubw_speed, aes(speed, rate)) +
   geom_hline(yintercept = flat, colour = "grey50") +
   geom_abline(slope = flat / mean_speed, intercept = 0, linetype = "dashed", colour = "grey50") +
-  geom_pointrange(aes(ymin = lo, ymax = hi), colour = "#2c7fb8") +
+  geom_pointrange(aes(ymin = lo, ymax = hi), colour = "#8f5a2a") +
   scale_y_continuous(labels = scales::percent, limits = c(0, NA)) +
   labs(x = "Weapon speed", y = "Procs per landed white hit (as 5/5)")
 ```

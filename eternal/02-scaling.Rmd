@@ -33,7 +33,7 @@ ap_for     <- function(dps) unname(predict(ap_fit, tibble(dps = dps)))
 crit_fixed <- gear$crit[gear$phase == "Phase 2"]
 C60        <- conv(60)
 games      <- c("Classic", "Forever")
-game_colours <- c(Classic = "grey45", Forever = "#2c7fb8")
+game_colours <- c(Classic = "grey45", Forever = "#8f5a2a")
 profile  <- function(game) modifyList(sim_defaults, if (game == "Classic") classic_talents else forever_talents)
 gear_p   <- function(game, dps) modifyList(profile(game), list(ap = ap_for(dps), crit = crit_fixed))
 rage_fns <- list(Classic = function(hand, dmg, speed) classic_k * dmg / C60,
@@ -355,8 +355,8 @@ ggplot(upgrade) +
   geom_text(data = ~ .x %>% distinct(game, R0, R1) %>% filter(abs(R1 - R0) >= 0.05),
             aes(x = R0, y = 1.5, label = "pre-BiS"), hjust = 1.1, size = 3, colour = "grey30") +
   facet_wrap(~ game, ncol = 1) +
-  scale_fill_manual(values = c("What your rage bought before" = "grey80", "The same rage buys more" = "#6baed6",
-                               "New rage" = "#d95f02")) +
+  scale_fill_manual(values = c("What your rage bought before" = "grey80", "The same rage buys more" = "#c69b6d",
+                               "New rage" = "#d1312a")) +
   scale_x_continuous(limits = c(0, 12), oob = scales::squish) +
   scale_y_continuous(expand = expansion(mult = c(0, 0.15))) +
   labs(x = "Rage per second", y = "Damage per point of rage", fill = NULL) +
@@ -391,9 +391,9 @@ side_cross <- approx(side$income[side$game == "Classic"], dps_line, xout = edges
 ```{r scaling-side, fig.cap=paste0("Where your rage runs out as your gear gets better. The shaded bands are the rage blocks from Figure \\@ref(fig:scaling-blocks) stacked up: the first ", round(edges$end[1], 1), " rage per second goes to Bloodthirst, the next up to ", round(edges$end[2], 1), " to Whirlwind, and anything above that to Heroic Strike. Forever's rage (blue) is the same at every phase, just past the core rotation. Classic's (grey) climbs with gear: it can't afford every Whirlwind until about ", round(side_cross), " weapon DPS, and then moves on into Heroic Strike."), fig.height=4.2}
 y_top <- max(side$income) + 1.5
 ggplot(side, aes(dps, income, colour = game)) +
-  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 0, ymax = edges$end[1], fill = "#fcbba1", alpha = 0.6) +
-  annotate("rect", xmin = -Inf, xmax = Inf, ymin = edges$end[1], ymax = edges$end[2], fill = "#c6dbef", alpha = 0.7) +
-  annotate("rect", xmin = -Inf, xmax = Inf, ymin = edges$end[2], ymax = y_top, fill = "#fdd0a2", alpha = 0.5) +
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 0, ymax = edges$end[1], fill = "#f4c7c2", alpha = 0.6) +
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = edges$end[1], ymax = edges$end[2], fill = "#ead9c4", alpha = 0.7) +
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = edges$end[2], ymax = y_top, fill = "#f3e3cf", alpha = 0.5) +
   annotate("text", x = min(dps_line) + 0.5, y = c(edges$end[1] / 2, mean(edges$end[1:2]), (edges$end[2] + y_top) / 2),
            label = c("Bloodthirst", "Whirlwind", "Heroic Strike"), hjust = 0, size = 3.5, colour = "grey30") +
   geom_vline(data = phases, aes(xintercept = dps), colour = "grey75", linetype = "dotted") +
@@ -435,8 +435,8 @@ ggplot2::ggplot(sources, aes(rage, game, fill = source)) +   # values on the x a
             aes(x = map2_dbl(game, phase, function(g, ph) sum(sources$rage[sources$game == g & sources$phase == ph & as.integer(sources$source) > which(levels(sources$source) == "Off hand")])) + rage / 2,
                 label = sprintf("%.1f", rage)), colour = "white", size = 3.2, fontface = "bold") +
   facet_wrap(~ phase, ncol = 1) +
-  scale_fill_manual(values = c("Main hand" = "#6baed6", "Off hand" = "#d95f02", "Unbridled Wrath" = "grey55",
-                               "Dodged swings" = "grey75", "Anger Management" = "grey35", "Reckless Swings" = "#756bb1"),
+  scale_fill_manual(values = c("Main hand" = "#c69b6d", "Off hand" = "#d1312a", "Unbridled Wrath" = "grey55",
+                               "Dodged swings" = "grey75", "Anger Management" = "grey35", "Reckless Swings" = "#5b6b8c"),
                     breaks = src_levels) +
   labs(x = "Rage per second", y = NULL, fill = NULL) +
   theme(legend.position = "bottom")
@@ -582,8 +582,8 @@ splits %>%
   phase_marks(max(rowSums(splits[, 3:5])) * 1.4) +
   geom_area(alpha = 0.9) +
   facet_wrap(~ game, ncol = 2) +
-  scale_fill_manual(values = c("Bigger white hits" = "grey80", "Every point of rage buys more" = "#6baed6",
-                               "More points of rage" = "#d95f02")) +
+  scale_fill_manual(values = c("Bigger white hits" = "grey80", "Every point of rage buys more" = "#c69b6d",
+                               "More points of rage" = "#d1312a")) +
   labs(x = "Main-hand weapon DPS", y = "Extra damage per second\nper point of weapon DPS", fill = NULL) +
   theme(legend.position = "bottom")
 ```

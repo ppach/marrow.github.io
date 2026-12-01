@@ -1,0 +1,27 @@
+<!-- Ko-fi support link: a quiet button under the table of contents, and a short note at the end of each chapter.
+     A plain link instead of Ko-fi's widget script, so no third-party code loads and it matches the theme. -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var url = "https://ko-fi.com/K2K82BNAQK";
+
+  // 1. Left sidebar, under the table of contents
+  var toc = document.querySelector(".sidebar-book nav, .book-toc");
+  if (toc) {
+    var side = document.createElement("a");
+    side.className = "kofi-side";
+    side.href = url; side.target = "_blank"; side.rel = "noopener";
+    side.innerHTML = "<span aria-hidden='true'>&#9749;</span> Support me on Ko-fi";
+    toc.insertAdjacentElement("afterend", side);
+  }
+
+  // 2. End of each chapter, just above the previous/next links (not on the 404 page)
+  var nav = document.querySelector(".chapter-nav");
+  if (nav) {
+    var note = document.createElement("div");
+    note.className = "kofi-note";
+    note.innerHTML = "<p>Found this chapter useful? The book is free, and tips keep the testing going.</p>" +
+      "<a href='" + url + "' target='_blank' rel='noopener'><span aria-hidden='true'>&#9749;</span> Support me on Ko-fi</a>";
+    nav.insertAdjacentElement("beforebegin", note);
+  }
+});
+</script>

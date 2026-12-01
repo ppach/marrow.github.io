@@ -22,7 +22,7 @@ ws_phase <- function(ph, p = list()) { g <- gear[gear$phase == ph, ]; book_wowsi
 talents_ref   <- read_csv("data/talents/warrior_talents.csv", show_col_types = FALSE)
 abilities_ref <- read_csv("data/talents/warrior_abilities.csv", show_col_types = FALSE)
 
-game_colours <- c(Classic = "grey45", Forever = "#2c7fb8")
+game_colours <- c(Classic = "grey45", Forever = "#8f5a2a")
 profile <- function(game) modifyList(sim_defaults, if (game == "Classic") classic_talents else forever_talents)
 
 # `gear` (weapon DPS, attack power and crit at each phase) comes from the Scaling chapter.
@@ -172,7 +172,7 @@ ability_sims %>%
   ggplot(aes(phase, med, colour = ability, shape = ability)) +
   geom_pointrange(aes(ymin = lo, ymax = hi), position = position_dodge(width = 0.5)) +
   facet_wrap(~ game) +
-  scale_colour_manual(values = c(Bloodthirst = "#d95f02", Whirlwind = "#1b9e77")) +
+  scale_colour_manual(values = c(Bloodthirst = "#d1312a", Whirlwind = "#5b6b8c")) +
   labs(x = NULL, y = "Damage per rage (per fight)", colour = NULL, shape = NULL) +
   theme(legend.position = "bottom")
 ```
@@ -294,7 +294,7 @@ bt_2000 <- c(Classic = bt_raw_dpr("Classic", 2000), Forever = bt_raw_dpr("Foreve
 ```{r fig.cap="Execute's damage per rage against the rage spent on it, with and without Improved Execute (purple), and Bloodthirst's at 2000 attack power in each game (flat lines). Both are before armor and crits, which affect the two abilities the same way. Wherever a purple line is above a flat line, an Execute does more damage per rage than Bloodthirst.", fig.height=3.8}
 ggplot(exec_curve, aes(rage, dpr)) +
   geom_hline(data = tibble(game = names(bt_2000), bt = bt_2000), aes(yintercept = bt, colour = game), linewidth = 0.9) +
-  geom_line(aes(linetype = talent), colour = "#7570b3", linewidth = 1) +
+  geom_line(aes(linetype = talent), colour = "#5b6b8c", linewidth = 1) +
   geom_vline(xintercept = 30, linetype = "dotted", colour = "grey60") +
   annotate("text", x = 31, y = 58, label = "Bloodthirst's cost (30 rage)", hjust = 0, size = 3, colour = "grey45") +
   scale_colour_manual(values = game_colours, labels = function(g) paste(g, "Bloodthirst (2000 AP)")) +

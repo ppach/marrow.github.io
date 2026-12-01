@@ -158,7 +158,7 @@ map_dfr(crit_grid, function(s) {
   geom_line(linewidth = 0.9) +
   scale_x_continuous(labels = scales::percent) +
   scale_y_continuous(labels = scales::percent, limits = c(0, 1)) +
-  scale_colour_manual(values = c("grey50", "#2c7fb8", "#d95f0e")) +
+  scale_colour_manual(values = c("grey50", "#8f5a2a", "#d1312a")) +
   labs(x = "Crit on the character sheet", y = "Flurry uptime", colour = NULL) +
   theme(legend.position = "bottom")
 ```
@@ -175,7 +175,7 @@ map_dfr(crit_grid, function(s) tibble(sheet = s,
   `Forever until 2 Nov (25%)` = base_rpm(s) * (fl(s, haste_oct)$swing_mult - 1))) %>%
   pivot_longer(-sheet) %>%
   ggplot(aes(sheet, value, linetype = name)) +
-  geom_line(colour = "#2c7fb8", linewidth = 0.9) +
+  geom_line(colour = "#8f5a2a", linewidth = 0.9) +
   scale_x_continuous(labels = scales::percent) +
   labs(x = "Crit on the character sheet", y = "Extra rage per minute", linetype = NULL) +
   theme(legend.position = "bottom")
@@ -257,12 +257,12 @@ x = \frac{T}{S} = \frac{T \times (1 + h)}{S_0}
 ```{r haste-timeline, fig.cap=paste0("Two ", tl_T, "-second Recklessness windows (grey) with a ", bp_speed, " speed main hand, which is ", round(tl_x, 2), " swing times. Filled dots are swings inside the window, and hollow ones are swings just outside it. The window is ", floor(tl_x), " whole swing times (", floor(tl_x) * bp_speed, " seconds) plus a leftover of ", round(tl_r * bp_speed, 1), " seconds (orange). When the first swing comes within the leftover, there's room for ", floor(tl_x), " more after it (top). When it comes later, there's only room for ", floor(tl_x) - 1, " more (bottom)."), fig.height=2.4}
 ggplot2::ggplot(timeline, aes(t, y)) +   # a timeline, so no value axis to start at 0
   annotate("rect", xmin = 0, xmax = tl_T, ymin = 0.5, ymax = 2.75, fill = "grey93") +
-  annotate("rect", xmin = 0, xmax = tl_r * bp_speed, ymin = 0.5, ymax = 2.75, fill = "#fdd0a2") +
+  annotate("rect", xmin = 0, xmax = tl_r * bp_speed, ymin = 0.5, ymax = 2.75, fill = "#f3e3cf") +
   annotate("text", x = tl_r * bp_speed / 2, y = 1.5, label = "leftover", angle = 90, size = 3, colour = "grey30") +
   annotate("text", x = (tl_r * bp_speed + tl_T) / 2, y = 2.55, label = "Recklessness", size = 3, colour = "grey30") +
   geom_line(aes(group = y), colour = "grey70") +
   geom_point(aes(fill = inside), shape = 21, size = 3.5, colour = "grey30") +
-  scale_fill_manual(values = c(`TRUE` = "#2c7fb8", `FALSE` = "white"), guide = "none") +
+  scale_fill_manual(values = c(`TRUE` = "#8f5a2a", `FALSE` = "white"), guide = "none") +
   scale_x_continuous(breaks = seq(0, tl_T + 2, by = 3)) +
   scale_y_continuous(breaks = distinct(timeline, y, label)$y, labels = distinct(timeline, y, label)$label,
                      limits = c(0.5, 2.75), expand = expansion(0)) +
@@ -407,8 +407,8 @@ bp_curves %>%
   geom_line(linewidth = 0.9) +
   facet_wrap(~ panel, scales = "free_y") +
   scale_x_continuous(labels = scales::percent) +
-  scale_colour_manual(values = c(`Always right after a swing` = "grey45", `A little random` = "#d95f02",
-                                 `Completely random` = "#2c7fb8")) +
+  scale_colour_manual(values = c(`Always right after a swing` = "grey45", `A little random` = "#d1312a",
+                                 `Completely random` = "#8f5a2a")) +
   labs(x = "Haste", y = "Swings", colour = NULL) +
   theme(legend.position = "bottom")
 ```
@@ -488,7 +488,7 @@ ggplot(win_lines, aes(h, extra, colour = flurry, linetype = start)) +
   geom_line(linewidth = 0.8) +
   facet_wrap(~ panel, scales = "free_y") +
   scale_x_continuous(labels = scales::percent) +
-  scale_colour_manual(values = c(`No Flurry` = "grey45", Flurry = "#2c7fb8")) +
+  scale_colour_manual(values = c(`No Flurry` = "grey45", Flurry = "#8f5a2a")) +
   scale_linetype_manual(values = c(`Opens right after a swing` = "solid", `Opens at a random moment` = "22")) +
   labs(x = "Haste", y = "Extra white swings", colour = NULL, linetype = NULL) +
   theme(legend.position = "bottom", legend.box = "vertical")
@@ -528,7 +528,7 @@ Our fight simulator (a simplified model; this check hasn't moved to wowsims yet)
 ```{r haste-sim, fig.cap=paste0("Extra rage and damage per second from haste (on top of Flurry), in ", n_haste, " simulated three-minute fights at each point, for our phase 2 Forever warrior with the full rotation. Both climb in a straight line (the line is the best fit through the points), with no steps."), fig.height=3.8, fig.width=9}
 ggplot(haste_extra, aes(h, extra)) +
   geom_line(aes(y = fit), colour = "grey60") +
-  geom_point(colour = "#2c7fb8", size = 1.6) +
+  geom_point(colour = "#8f5a2a", size = 1.6) +
   facet_wrap(~ panel, scales = "free_y") +
   scale_x_continuous(labels = scales::percent) +
   labs(x = "Haste", y = NULL)
@@ -558,7 +558,7 @@ That matters most for stat weights, where you simulate a small change and see wh
 ggplot(sw, aes(h, gain, colour = sim)) +
   geom_line(linewidth = 0.9) +
   scale_x_continuous(labels = scales::percent) +
-  scale_colour_manual(values = c("grey45", "#2c7fb8")) +
+  scale_colour_manual(values = c("grey45", "#8f5a2a")) +
   labs(x = "Haste before the extra 1%", y = "Extra main-hand swings", colour = NULL) +
   theme(legend.position = "bottom", legend.direction = "vertical")
 ```

@@ -18,6 +18,7 @@ rsconnect/
 !classic/index.Rmd
 !eternal/_bookdown.yml
 !eternal/_output.yml
+!eternal/theme/*.css
 !eternal/index.Rmd
 !.github/FUNDING.yml
 !eternal/rsconnect/
