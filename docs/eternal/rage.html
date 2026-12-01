@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>2 Rage Generation | Marrow’s Eternal Compendium of Dragonslaying</title>
+<meta name="author" content="Marrow">
+<meta name="description" content="Version 3.4.0 (2026-11-17), based on 16 logs from beta build 1.60.1. See the changelog for what changed.  2.1 The formula A white hit is a normal auto attack (so not an ability like Heroic...">
+<meta name="generator" content="bookdown 0.48 with bs4_book()">
+<meta property="og:title" content="2 Rage Generation | Marrow’s Eternal Compendium of Dragonslaying">
+<meta property="og:type" content="book">
+<meta property="og:description" content="Version 3.4.0 (2026-11-17), based on 16 logs from beta build 1.60.1. See the changelog for what changed.  2.1 The formula A white hit is a normal auto attack (so not an ability like Heroic...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2 Rage Generation | Marrow’s Eternal Compendium of Dragonslaying">
+<meta name="twitter:description" content="Version 3.4.0 (2026-11-17), based on 16 logs from beta build 1.60.1. See the changelog for what changed.  2.1 The formula A white hit is a normal auto attack (so not an ability like Heroic...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.4.9/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.4.9/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.8.0/transition.js"></script><script src="libs/bs3compat-0.8.0/tabs.js"></script><script src="libs/bs3compat-0.8.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="libs/htmltools-fill-0.5.8.1/fill.css" rel="stylesheet">
+<script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script><script src="libs/plotly-binding-4.12.1/plotly.js"></script><script src="libs/typedarray-0.1/typedarray.min.js"></script><link href="libs/crosstalk-1.2.1/css/crosstalk.min.css" rel="stylesheet">
+<script src="libs/crosstalk-1.2.1/js/crosstalk.min.js"></script><link href="libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="libs/plotly-main-2.25.2/plotly-latest.min.js"></script><!-- Ko-fi support link: a quiet button under the table of contents, and a short note at the end of each chapter.
+         A plain link instead of Ko-fi's widget script, so no third-party code loads and it matches the theme. --><script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var url = "https://ko-fi.com/K2K82BNAQK";
+
+      // 1. Left sidebar, under the table of contents
+      var toc = document.querySelector(".sidebar-book nav, .book-toc");
+      if (toc) {
+        var side = document.createElement("a");
+        side.className = "kofi-side";
+        side.href = url; side.target = "_blank"; side.rel = "noopener";
+        side.innerHTML = "<span aria-hidden='true'>&#9749;</span> Support me on Ko-fi";
+        toc.insertAdjacentElement("afterend", side);
+      }
+
+      // 2. End of each chapter, just above the previous/next links (not on the 404 page)
+      var nav = document.querySelector(".chapter-nav");
+      if (nav) {
+        var note = document.createElement("div");
+        note.className = "kofi-note";
+        note.innerHTML = "<p>Found this chapter useful? The book is free, and tips keep the testing going.</p>" +
+          "<a href='" + url + "' target='_blank' rel='noopener'><span aria-hidden='true'>&#9749;</span> Support me on Ko-fi</a>";
+        nav.insertAdjacentElement("beforebegin", note);
+      }
+    });
+    </script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<link rel="stylesheet" href="theme/marrow.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">Marrow’s Eternal Compendium of Dragonslaying</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html"><span class="header-section-number">1</span> Preamble</a></li>
+<li class="book-part">The rules</li>
+<li><a class="active" href="rage.html"><span class="header-section-number">2</span> Rage Generation</a></li>
+<li class="book-part">At level 60</li>
+<li><a class="" href="scaling.html"><span class="header-section-number">3</span> How Damage Scales</a></li>
+<li><a class="" href="rage-on-crit.html"><span class="header-section-number">4</span> Rage on Crit</a></li>
+<li><a class="" href="flurry.html"><span class="header-section-number">5</span> Flurry</a></li>
+<li><a class="" href="abilities.html"><span class="header-section-number">6</span> Abilities: Classic vs Forever</a></li>
+<li class="book-part">Reference</li>
+<li><a class="" href="known-bugs.html"><span class="header-section-number">7</span> Known Bugs</a></li>
+<li><a class="" href="rules-history.html"><span class="header-section-number">8</span> How the Rules Changed</a></li>
+<li><a class="" href="contributors.html"><span class="header-section-number">9</span> Contributors</a></li>
+</ul>
+
+        <div class="book-extra">
+          
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="rage" class="section level1" number="2">
+<h1>
+<span class="header-section-number">2</span> Rage Generation<a class="anchor" aria-label="anchor" href="#rage"><i class="fas fa-link"></i></a>
+</h1>
+<p><em>Version 3.4.0 (2026-11-17), based on 16 logs from beta build 1.60.1. See the <a href="rage.html#rage-changelog">changelog</a> for what changed.</em></p>
+<div id="rage-formula" class="section level2" number="2.1">
+<h2>
+<span class="header-section-number">2.1</span> The formula<a class="anchor" aria-label="anchor" href="#rage-formula"><i class="fas fa-link"></i></a>
+</h2>
+<p>A white hit is a normal auto attack (so not an ability like Heroic Strike). In Forever, the rage from a white hit depends on just two things: the hand that made the swing, and the weapon’s speed. Since 1 October, crits and Dual Wield Specialization also multiply it.</p>
+<p><span class="math display">\[\begin{equation}
+Rage = r_{hand} \times speed \times m_{crit} \times m_{DWS}
+\end{equation}\]</span></p>
+<p>Where:</p>
+<ul>
+<li>
+<span class="math inline">\(speed\)</span> is the weapon speed on the tooltip (for example, 2.6 for Vileblood Scimitar). It’s not the time the swing actually took, so haste doesn’t shrink it (see <a href="rage.html#haste">Haste</a>).</li>
+<li>
+<span class="math inline">\(r_{hand}\)</span> is the rate, which is the rage for each second of weapon speed. It’s about <strong>3.5</strong> in the main hand (we measured 3.46), <strong>half that, 1.75</strong>, in the off hand (1.73), and <strong>4.5</strong> with a two-hander.</li>
+<li>
+<span class="math inline">\(m_{crit}\)</span> is 2 on a critical strike and 1 otherwise.</li>
+<li>
+<span class="math inline">\(m_{DWS}\)</span> is Dual Wield Specialization’s bonus to off-hand rage: 1.5 at 5/5 (10% a point). It’s 1 for the main hand, for a two-hander and without the talent.</li>
+</ul>
+<p>Example: a 2.6 speed main hand gives <span class="math inline">\(3.46 \times 2.6 = 9.0\)</span> rage per hit and 18.0 on a crit, whether the hit does 100 damage or 1000.</p>
+<p>Some of this formula is measured in our logs, and some comes from Blizzard:</p>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:unnamed-chunk-1">Table 2.1: </span>Where each part of the formula comes from.</caption>
+<colgroup>
+<col width="35%">
+<col width="64%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Part</th>
+<th align="left">Where it comes from</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">The rate for each hand, times weapon speed</td>
+<td align="left">Measured in our logs (below)</td>
+</tr>
+<tr class="even">
+<td align="left">Damage, attack power and level don’t change it</td>
+<td align="left">Measured in our logs (below)</td>
+</tr>
+<tr class="odd">
+<td align="left">A hasted swing still gives the full rage</td>
+<td align="left">Measured in our logs (Haste section)</td>
+</tr>
+<tr class="even">
+<td align="left">A crit gives twice the rage</td>
+<td align="left">Blizzard’s 1 Oct notes, edited 2 Oct (our logs are from before the change)</td>
+</tr>
+<tr class="odd">
+<td align="left">Dual Wield Specialization: +50% off-hand rage at 5/5</td>
+<td align="left">The 1 to 2 Oct hotfixes (the talent’s tooltip), as Zirene, one of Forever’s developers, announced</td>
+</tr>
+</tbody>
+</table></div>
+<p>Blizzard’s <a href="https://worldofwarcraft.blizzard.com/en-us/news/24301514">30 September announcement</a> also said that rage from dealing damage is now “normalised” to weapon speed, which is what our logs found. <a href="rules-history.html#rules-history">How the Rules Changed</a> lists every change to rage since our logs were recorded.</p>
+<div id="how-this-differs-from-classic" class="section level3" number="2.1.1">
+<h3>
+<span class="header-section-number">2.1.1</span> How this differs from Classic<a class="anchor" aria-label="anchor" href="#how-this-differs-from-classic"><i class="fas fa-link"></i></a>
+</h3>
+<p>In Classic, rage came from damage. Each white hit gave:</p>
+<p><span class="math display">\[\begin{equation}
+Rage = \frac{D}{C} \times 7.5
+\end{equation}\]</span></p>
+<p><span class="math inline">\(D\)</span> is the damage of the hit, and <span class="math inline">\(C\)</span> is the rage conversion value, which grows with your level (<span class="math inline">\(C = 0.0091107836 \times Lvl^2 + 3.225598133 \times Lvl + 4.2652911\)</span>, about 231 at level 60). Blizzard gave the 7.5 in a <a href="https://www.bluetracker.gg/wow/topic/eu-en/83678537-the-new-rage-formula-by-kalgan/">blue post by Kalgan</a>, and both Classic simulators, <a href="https://github.com/GuybrushGit/WarriorSim">WarriorSim</a> and <a href="https://github.com/timhul/ClassicSim">ClassicSim</a>, use it. The <a href="https://01a0bad7-106c-87b4-a48f-17061469cc4d.share.connect.posit.cloud/">Classic compendium</a> used 15, which gave Classic twice its real rage, and earlier versions of this book copied that.</p>
+<p>So in Classic, anything that made you hit harder gave you more rage: a better weapon, more attack power, and crits, which double the damage. The same hit was also worth less rage at a higher level. In Forever, only weapon speed matters, plus the crit and Dual Wield Specialization multipliers. Gear can raise your rage only through crit and haste. The <a href="scaling.html#scaling">How Damage Scales chapter</a> works out what that means as your gear improves.</p>
+</div>
+</div>
+<div id="the-logs" class="section level2" number="2.2">
+<h2>
+<span class="header-section-number">2.2</span> The logs<a class="anchor" aria-label="anchor" href="#the-logs"><i class="fas fa-link"></i></a>
+</h2>
+<p>So far we’ve looked at 16 combat logs, some posted to the <a href="https://github.com/magey/forever-warrior/discussions">forever-warrior discussions</a> and some shared with us directly, all on beta build 1.60.1. The nice thing about these logs is that they record the warrior’s current rage on almost every event, so we can read the rage from a single white swing straight off the log instead of having to guess at it.</p>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:unnamed-chunk-2">Table 2.2: </span>Logs and the metadata posted with them (main hand first).</caption>
+<colgroup>
+<col width="11%">
+<col width="7%">
+<col width="28%">
+<col width="52%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Log</th>
+<th align="left">Setup</th>
+<th align="left">Weapons</th>
+<th align="left">Source</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Siax</td>
+<td align="left">dual_wield</td>
+<td align="left">Tail Spike (1.8) / Poniard (1.3)</td>
+<td align="left"><a href="https://github.com/magey/forever-warrior/discussions/6" class="uri">https://github.com/magey/forever-warrior/discussions/6</a></td>
+</tr>
+<tr class="even">
+<td align="left">Zomd Aya</td>
+<td align="left">dual_wield</td>
+<td align="left">Vileblood Scimitar (2.6) / Tail Spike (1.8)</td>
+<td align="left"><a href="https://github.com/magey/forever-warrior/discussions/8" class="uri">https://github.com/magey/forever-warrior/discussions/8</a></td>
+</tr>
+<tr class="odd">
+<td align="left">Zomd Aya</td>
+<td align="left">two_hand</td>
+<td align="left">Battle Axe (3.8)</td>
+<td align="left"><a href="https://github.com/magey/forever-warrior/discussions/9" class="uri">https://github.com/magey/forever-warrior/discussions/9</a></td>
+</tr>
+<tr class="even">
+<td align="left">Tarch</td>
+<td align="left">dual_wield</td>
+<td align="left">Goblin Hammer (2) / Smiter’s Reaver (1.9)</td>
+<td align="left">zip “UW Ranks 1 through 3”, file WoWCombatLog-1of5 UW DW.txt</td>
+</tr>
+<tr class="odd">
+<td align="left">Tarch</td>
+<td align="left">two_hand</td>
+<td align="left">Rockslicer (3.3)</td>
+<td align="left">zip “UW Ranks 1 through 3”, file WoWCombatLog-1of5 UW 2h.txt</td>
+</tr>
+<tr class="even">
+<td align="left">Tarch</td>
+<td align="left">dual_wield</td>
+<td align="left">Goblin Hammer (2) / Smiter’s Reaver (1.9)</td>
+<td align="left">zip “UW Ranks 1 through 3”, file WoWCombatLog-2of5 UW.txt (split at Shadowmeld)</td>
+</tr>
+<tr class="odd">
+<td align="left">Tarch</td>
+<td align="left">two_hand</td>
+<td align="left">Rockslicer (3.3)</td>
+<td align="left">zip “UW Ranks 1 through 3”, file WoWCombatLog-2of5 UW.txt (split at Shadowmeld)</td>
+</tr>
+<tr class="even">
+<td align="left">Tarch</td>
+<td align="left">dual_wield</td>
+<td align="left">Goblin Hammer (2) / Smiter’s Reaver (1.9)</td>
+<td align="left">zip “UW Ranks 1 through 3”, file WoWCombatLog-3of5 UW.txt (split at Shadowmeld)</td>
+</tr>
+<tr class="odd">
+<td align="left">Tarch</td>
+<td align="left">two_hand</td>
+<td align="left">Rockslicer (3.3)</td>
+<td align="left">zip “UW Ranks 1 through 3”, file WoWCombatLog-3of5 UW.txt (split at Shadowmeld)</td>
+</tr>
+<tr class="even">
+<td align="left">Tarch</td>
+<td align="left">dual_wield</td>
+<td align="left">Goblin Hammer (2) / Smiter’s Reaver (1.9)</td>
+<td align="left">file WoWCombatLog-4of5 UW.txt, added to the repo (split at Shadowmeld)</td>
+</tr>
+<tr class="odd">
+<td align="left">Tarch</td>
+<td align="left">two_hand</td>
+<td align="left">Rockslicer (3.3)</td>
+<td align="left">file WoWCombatLog-4of5 UW.txt, added to the repo (split at Shadowmeld)</td>
+</tr>
+<tr class="even">
+<td align="left">Budder Pinda</td>
+<td align="left">two_hand</td>
+<td align="left">Corpse Chopper (3.6)</td>
+<td align="left"><a href="https://github.com/magey/forever-warrior/discussions/10" class="uri">https://github.com/magey/forever-warrior/discussions/10</a></td>
+</tr>
+<tr class="odd">
+<td align="left">Budder Pinda</td>
+<td align="left">two_hand</td>
+<td align="left">Corpse Chopper (3.6)</td>
+<td align="left"><a href="https://github.com/magey/forever-warrior/discussions/11" class="uri">https://github.com/magey/forever-warrior/discussions/11</a></td>
+</tr>
+<tr class="even">
+<td align="left">Ceece</td>
+<td align="left">one_hand</td>
+<td align="left">Cruel Barb (2.8)</td>
+<td align="left"><a href="https://github.com/magey/forever-warrior/discussions/13" class="uri">https://github.com/magey/forever-warrior/discussions/13</a></td>
+</tr>
+<tr class="odd">
+<td align="left">Ceece</td>
+<td align="left">two_hand</td>
+<td align="left">Rock Hammer (3.7)</td>
+<td align="left"><a href="https://github.com/magey/forever-warrior/discussions/13" class="uri">https://github.com/magey/forever-warrior/discussions/13</a></td>
+</tr>
+<tr class="even">
+<td align="left">Hasterage Tester</td>
+<td align="left">one_hand</td>
+<td align="left">Worn Axe (2)</td>
+<td align="left"><a href="https://github.com/magey/forever-warrior/discussions/14" class="uri">https://github.com/magey/forever-warrior/discussions/14</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>We left out any swing made while sitting at 100 rage, since the cap cuts off whatever that swing would have given.</p>
+</div>
+<div id="what-the-logs-show" class="section level2" number="2.3">
+<h2>
+<span class="header-section-number">2.3</span> What the logs show<a class="anchor" aria-label="anchor" href="#what-the-logs-show"><i class="fas fa-link"></i></a>
+</h2>
+<div class="inline-table"><table style="width:100%;" class="table table-sm">
+<caption>
+<span id="tab:unnamed-chunk-3">Table 2.3: </span>Rage per white swing, grouped by the distinct values observed. Rage per second of swing interval uses the measured interval, so it reads high for Ceece’s two-hander, where half the swings were hasted by Fishliver Oil (see the Haste section).</caption>
+<colgroup>
+<col width="12%">
+<col width="8%">
+<col width="14%">
+<col width="11%">
+<col width="25%">
+<col width="9%">
+<col width="4%">
+<col width="6%">
+<col width="5%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Character</th>
+<th align="left">Setup</th>
+<th align="right">Swing interval (s)</th>
+<th align="right">Rage per swing</th>
+<th align="right">Rage per second of swing interval</th>
+<th align="left">Damage range</th>
+<th align="right">Crit</th>
+<th align="right">Non-crit</th>
+<th align="right">Swings</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Siax</td>
+<td align="left">dual_wield</td>
+<td align="right">1.32</td>
+<td align="right">2.25</td>
+<td align="right">1.71</td>
+<td align="left">11-33</td>
+<td align="right">2.25</td>
+<td align="right">2.25</td>
+<td align="right">198</td>
+</tr>
+<tr class="even">
+<td align="left">Siax</td>
+<td align="left">dual_wield</td>
+<td align="right">1.82</td>
+<td align="right">6.23</td>
+<td align="right">3.43</td>
+<td align="left">39-109</td>
+<td align="right">6.23</td>
+<td align="right">6.23</td>
+<td align="right">118</td>
+</tr>
+<tr class="odd">
+<td align="left">Zomd Aya</td>
+<td align="left">dual_wield</td>
+<td align="right">1.85</td>
+<td align="right">3.11</td>
+<td align="right">1.68</td>
+<td align="left">15-47</td>
+<td align="right">3.11</td>
+<td align="right">3.11</td>
+<td align="right">274</td>
+</tr>
+<tr class="even">
+<td align="left">Zomd Aya</td>
+<td align="left">dual_wield</td>
+<td align="right">2.63</td>
+<td align="right">4.50</td>
+<td align="right">1.71</td>
+<td align="left">12-70</td>
+<td align="right">4.50</td>
+<td align="right">4.50</td>
+<td align="right">152</td>
+</tr>
+<tr class="odd">
+<td align="left">Zomd Aya</td>
+<td align="left">dual_wield</td>
+<td align="right">1.87</td>
+<td align="right">6.22</td>
+<td align="right">3.32</td>
+<td align="left">16-93</td>
+<td align="right">6.22</td>
+<td align="right">6.22</td>
+<td align="right">160</td>
+</tr>
+<tr class="even">
+<td align="left">Zomd Aya</td>
+<td align="left">dual_wield</td>
+<td align="right">2.60</td>
+<td align="right">8.99</td>
+<td align="right">3.46</td>
+<td align="left">48-167</td>
+<td align="right">8.98</td>
+<td align="right">9.00</td>
+<td align="right">114</td>
+</tr>
+<tr class="odd">
+<td align="left">Zomd Aya</td>
+<td align="left">two_hand</td>
+<td align="right">3.79</td>
+<td align="right">17.10</td>
+<td align="right">4.52</td>
+<td align="left">65-179</td>
+<td align="right">17.09</td>
+<td align="right">17.10</td>
+<td align="right">129</td>
+</tr>
+<tr class="even">
+<td align="left">Tarch</td>
+<td align="left">dual_wield</td>
+<td align="right">1.92</td>
+<td align="right">3.29</td>
+<td align="right">1.72</td>
+<td align="left">6-49</td>
+<td align="right">3.28</td>
+<td align="right">3.29</td>
+<td align="right">82</td>
+</tr>
+<tr class="odd">
+<td align="left">Tarch</td>
+<td align="left">dual_wield</td>
+<td align="right">2.04</td>
+<td align="right">6.91</td>
+<td align="right">3.39</td>
+<td align="left">17-108</td>
+<td align="right">6.90</td>
+<td align="right">6.91</td>
+<td align="right">73</td>
+</tr>
+<tr class="even">
+<td align="left">Tarch</td>
+<td align="left">two_hand</td>
+<td align="right">3.30</td>
+<td align="right">14.84</td>
+<td align="right">4.49</td>
+<td align="left">67-191</td>
+<td align="right">14.86</td>
+<td align="right">14.84</td>
+<td align="right">73</td>
+</tr>
+<tr class="odd">
+<td align="left">Tarch</td>
+<td align="left">dual_wield</td>
+<td align="right">1.91</td>
+<td align="right">3.28</td>
+<td align="right">1.72</td>
+<td align="left">2-53</td>
+<td align="right">3.29</td>
+<td align="right">3.28</td>
+<td align="right">83</td>
+</tr>
+<tr class="even">
+<td align="left">Tarch</td>
+<td align="left">dual_wield</td>
+<td align="right">2.03</td>
+<td align="right">6.92</td>
+<td align="right">3.40</td>
+<td align="left">37-111</td>
+<td align="right">6.92</td>
+<td align="right">6.92</td>
+<td align="right">85</td>
+</tr>
+<tr class="odd">
+<td align="left">Tarch</td>
+<td align="left">two_hand</td>
+<td align="right">3.31</td>
+<td align="right">14.85</td>
+<td align="right">4.49</td>
+<td align="left">72-227</td>
+<td align="right">14.85</td>
+<td align="right">14.85</td>
+<td align="right">71</td>
+</tr>
+<tr class="even">
+<td align="left">Tarch</td>
+<td align="left">dual_wield</td>
+<td align="right">1.92</td>
+<td align="right">3.29</td>
+<td align="right">1.72</td>
+<td align="left">1-51</td>
+<td align="right">3.29</td>
+<td align="right">3.29</td>
+<td align="right">97</td>
+</tr>
+<tr class="odd">
+<td align="left">Tarch</td>
+<td align="left">dual_wield</td>
+<td align="right">2.03</td>
+<td align="right">6.92</td>
+<td align="right">3.40</td>
+<td align="left">24-114</td>
+<td align="right">6.91</td>
+<td align="right">6.92</td>
+<td align="right">88</td>
+</tr>
+<tr class="even">
+<td align="left">Tarch</td>
+<td align="left">two_hand</td>
+<td align="right">3.30</td>
+<td align="right">14.84</td>
+<td align="right">4.50</td>
+<td align="left">62-219</td>
+<td align="right">14.84</td>
+<td align="right">14.84</td>
+<td align="right">80</td>
+</tr>
+<tr class="odd">
+<td align="left">Tarch</td>
+<td align="left">dual_wield</td>
+<td align="right">1.93</td>
+<td align="right">3.29</td>
+<td align="right">1.71</td>
+<td align="left">1-44</td>
+<td align="right">3.30</td>
+<td align="right">3.29</td>
+<td align="right">72</td>
+</tr>
+<tr class="even">
+<td align="left">Tarch</td>
+<td align="left">dual_wield</td>
+<td align="right">2.05</td>
+<td align="right">6.92</td>
+<td align="right">3.38</td>
+<td align="left">17-104</td>
+<td align="right">6.90</td>
+<td align="right">6.92</td>
+<td align="right">67</td>
+</tr>
+<tr class="odd">
+<td align="left">Tarch</td>
+<td align="left">two_hand</td>
+<td align="right">3.28</td>
+<td align="right">14.83</td>
+<td align="right">4.52</td>
+<td align="left">63-186</td>
+<td align="right">14.85</td>
+<td align="right">14.83</td>
+<td align="right">31</td>
+</tr>
+<tr class="even">
+<td align="left">Budder Pinda</td>
+<td align="left">two_hand</td>
+<td align="right">3.60</td>
+<td align="right">16.19</td>
+<td align="right">4.49</td>
+<td align="left">84-258</td>
+<td align="right">16.20</td>
+<td align="right">16.19</td>
+<td align="right">370</td>
+</tr>
+<tr class="odd">
+<td align="left">Budder Pinda</td>
+<td align="left">two_hand</td>
+<td align="right">3.60</td>
+<td align="right">16.19</td>
+<td align="right">4.49</td>
+<td align="left">90-259</td>
+<td align="right">16.19</td>
+<td align="right">16.19</td>
+<td align="right">360</td>
+</tr>
+<tr class="even">
+<td align="left">Ceece</td>
+<td align="left">one_hand</td>
+<td align="right">2.77</td>
+<td align="right">9.70</td>
+<td align="right">3.50</td>
+<td align="left">54-144</td>
+<td align="right">9.70</td>
+<td align="right">9.70</td>
+<td align="right">21</td>
+</tr>
+<tr class="odd">
+<td align="left">Ceece</td>
+<td align="left">two_hand</td>
+<td align="right">3.38</td>
+<td align="right">16.66</td>
+<td align="right">4.93</td>
+<td align="left">66-155</td>
+<td align="right">16.70</td>
+<td align="right">16.66</td>
+<td align="right">22</td>
+</tr>
+<tr class="even">
+<td align="left">Hasterage Tester</td>
+<td align="left">one_hand</td>
+<td align="right">1.98</td>
+<td align="right">6.93</td>
+<td align="right">3.51</td>
+<td align="left">5-7</td>
+<td align="right">NA</td>
+<td align="right">6.93</td>
+<td align="right">12</td>
+</tr>
+</tbody>
+</table></div>
+<div class="figure">
+<span style="display:block;" id="fig:unnamed-chunk-4"></span>
+<img src="marrow_eternal_compendium_files/figure-html/unnamed-chunk-4-1.png" alt="Rage per swing against damage dealt. Each group is flat: damage does not change the rage gained." width="672"><p class="caption">
+Figure 2.1: Rage per swing against damage dealt. Each group is flat: damage does not change the rage gained.
+</p>
+</div>
+<ol style="list-style-type: decimal">
+<li>
+<strong>Damage doesn’t change rage.</strong> Within each group, the damage varies by 2 to 4 times, but the rage stays the same. Under Classic’s formula, the rage would follow the damage.</li>
+<li>
+<strong>Rage is a fixed rate times weapon speed.</strong> The time between swings in each group lines up with one of the posted weapon speeds, and the rage per swing is that speed times a fixed rate for each hand (the table and figure below). The off-hand rate is exactly half the main-hand rate. Two-handers at 3.3, 3.6, 3.7, 3.8 speed all land on the same line. If two-handers got the one-hand rate plus a fixed bonus for each swing, the slower ones would sit below that line.</li>
+<li>
+<strong>Weapon speed doesn’t change your rage per second.</strong> A slow weapon gives more rage per swing but swings less often, so fast and slow weapons give rage at the same rate over time.</li>
+<li>
+<strong>Level doesn’t change it.</strong> Characters from level 11 to 17 all get the same rates, and so does a level 1 character in the haste test. Over that range, the Classic formula would give 34% less rage for the same hit. None of our logs is above level 17, so higher levels still need checking.</li>
+<li>
+<strong>In these logs, crits and glancing blows gave the same rage as a normal hit.</strong> That was the rule in build 1.60.1, which all our logs come from. Since 1 October, a crit gives twice the rage (see <a href="rage.html#rage-formula">the formula</a>). No log has checked that yet, or whether glancing blows still give the full rage.</li>
+</ol>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:unnamed-chunk-6">Table 2.4: </span>The rate for each hand, from every logged swing below the rage cap. The 95% intervals are very narrow, because each weapon gives almost exactly the same rage on every swing.</caption>
+<colgroup>
+<col width="11%">
+<col width="37%">
+<col width="17%">
+<col width="24%">
+<col width="8%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Hand</th>
+<th align="right">Rage per second of weapon speed</th>
+<th align="left">95% interval</th>
+<th align="left">Weapon speeds logged</th>
+<th align="right">Swings</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Main hand</td>
+<td align="right">3.46</td>
+<td align="left">3.457 to 3.460</td>
+<td align="left">1.8, 2, 2.6, 2.8</td>
+<td align="right">738</td>
+</tr>
+<tr class="even">
+<td align="left">Off hand</td>
+<td align="right">1.73</td>
+<td align="left">1.728 to 1.731</td>
+<td align="left">1.3, 1.8, 1.9, 2.6</td>
+<td align="right">958</td>
+</tr>
+<tr class="odd">
+<td align="left">Two-hand</td>
+<td align="right">4.50</td>
+<td align="left">4.497 to 4.499</td>
+<td align="left">3.3, 3.6, 3.7, 3.8</td>
+<td align="right">1136</td>
+</tr>
+</tbody>
+</table></div>
+<div class="figure">
+<span style="display:block;" id="fig:unnamed-chunk-7"></span>
+<img src="marrow_eternal_compendium_files/figure-html/unnamed-chunk-7-1.png" alt="Rage per swing against weapon speed, for every logged swing (dots). The dashed lines are the rate times weapon speed for each hand, starting at zero. Every weapon lands on its hand's line." width="672"><p class="caption">
+Figure 2.2: Rage per swing against weapon speed, for every logged swing (dots). The dashed lines are the rate times weapon speed for each hand, starting at zero. Every weapon lands on its hand’s line.
+</p>
+</div>
+</div>
+<div id="haste" class="section level2" number="2.4">
+<h2>
+<span class="header-section-number">2.4</span> Haste<a class="anchor" aria-label="anchor" href="#haste"><i class="fas fa-link"></i></a>
+</h2>
+<p>In Forever, each swing gives rate x weapon speed rage. That leaves one important question: when something makes you swing faster, does each swing still give the full amount, or does the game shrink it to match the shorter swing? If it’s the full amount, haste gives you more rage per second, just like it gives you more damage. If it shrinks, haste does nothing for rage.</p>
+<p>Two posters tested this. elvenfresh recorded a level 1 Troll using <strong>Berserking</strong> (their racial, which gives 10% attack speed at full health), and Ceece recorded two fights with <strong>Fishliver Oil</strong>, which in Forever turns out to give about 10% attack speed for 30 seconds. For every swing, we know whether the buff was up, how long since the last swing, and how much rage it gave:</p>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:unnamed-chunk-8">Table 2.5: </span>Rage per landed white swing with and without a haste buff. The last column is what a hasted swing would give if the game scaled rage to the shorter swing time.</caption>
+<colgroup>
+<col width="25%">
+<col width="18%">
+<col width="6%">
+<col width="14%">
+<col width="14%">
+<col width="19%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Log</th>
+<th align="left">Swing time (normal / hasted)</th>
+<th align="left">Faster by</th>
+<th align="left">Rage per swing, normal</th>
+<th align="left">Rage per swing, hasted</th>
+<th align="left">If rage shrank with the swing</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Ceece: Fishliver Oil (2.8 speed)</td>
+<td align="left">2.80 / 2.61 sec</td>
+<td align="left">7%</td>
+<td align="left">9.70 (n = 15)</td>
+<td align="left">9.68 (n = 6)</td>
+<td align="left">9.06</td>
+</tr>
+<tr class="even">
+<td align="left">Ceece: Fishliver Oil (3.7 speed)</td>
+<td align="left">3.73 / 3.37 sec</td>
+<td align="left">11%</td>
+<td align="left">16.65 (n = 11)</td>
+<td align="left">16.67 (n = 11)</td>
+<td align="left">15.05</td>
+</tr>
+<tr class="odd">
+<td align="left">Hasterage Tester: Berserking (2 speed)</td>
+<td align="left">1.98 / 1.83 sec</td>
+<td align="left">8%</td>
+<td align="left">6.95 (n = 8)</td>
+<td align="left">6.90 (n = 4)</td>
+<td align="left">6.44</td>
+</tr>
+</tbody>
+</table></div>
+<div class="figure">
+<span style="display:block;" id="fig:unnamed-chunk-9"></span>
+<img src="marrow_eternal_compendium_files/figure-html/unnamed-chunk-9-1.png" alt="Every landed white swing in the three haste logs: the rage it gave (left) and the time since the previous swing (right), without and with the haste buff. The buff makes swings come about 10% sooner, but each one still gives the same rage." width="672"><p class="caption">
+Figure 2.3: Every landed white swing in the three haste logs: the rage it gave (left) and the time since the previous swing (right), without and with the haste buff. The buff makes swings come about 10% sooner, but each one still gives the same rage.
+</p>
+</div>
+<p><strong>Haste doesn’t shrink the rage from a swing.</strong> All 21 hasted swings gave the normal rate x weapon speed, within the 0.1 rage the log rounds to (the averages differ by at most 0.05 rage), and none came anywhere near the smaller amount they would give if the game scaled rage to the shorter swing time. Since rage per swing is always exactly the same in Forever, this doesn’t need a p-value: a single hasted swing at full rage is enough to rule out the shrinking version, and we have 21.</p>
+<p>So <strong>in Forever, haste is a rage stat</strong>: 10% faster swings give 10% more white rage per second. That matters for Flurry (see the <a href="flurry.html#flurry">Flurry chapter</a>), Berserking, haste potions and any haste on gear, and it’s one of the few ways left to raise your rage with gear. Every bit of haste counts, too: there’s no “breakpoint” you need to reach before it pays off (see <a href="flurry.html#haste-breakpoints">Haste breakpoints</a>).</p>
+</div>
+<div id="other-rage-sources" class="section level2" number="2.5">
+<h2>
+<span class="header-section-number">2.5</span> Other rage sources<a class="anchor" aria-label="anchor" href="#other-rage-sources"><i class="fas fa-link"></i></a>
+</h2>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:unnamed-chunk-11">Table 2.6: </span>Rage granted directly by abilities and talents (amounts below the typical value were cut off by the cap).</caption>
+<colgroup>
+<col width="44%">
+<col width="23%">
+<col width="22%">
+<col width="10%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Log</th>
+<th align="left">spell</th>
+<th align="right">Typical amount</th>
+<th align="right">Events</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">budder_uw1_2h</td>
+<td align="left">Charge</td>
+<td align="right">9</td>
+<td align="right">72</td>
+</tr>
+<tr class="even">
+<td align="left">budder_uw1_2h</td>
+<td align="left">Unbridled Wrath</td>
+<td align="right">2</td>
+<td align="right">34</td>
+</tr>
+<tr class="odd">
+<td align="left">budder_uw2_2h</td>
+<td align="left">Charge</td>
+<td align="right">9</td>
+<td align="right">74</td>
+</tr>
+<tr class="even">
+<td align="left">budder_uw2_2h</td>
+<td align="left">Unbridled Wrath</td>
+<td align="right">2</td>
+<td align="right">62</td>
+</tr>
+<tr class="odd">
+<td align="left">ceece_fishliver_1h_092226.txt</td>
+<td align="left">Charge</td>
+<td align="right">9</td>
+<td align="right">1</td>
+</tr>
+<tr class="even">
+<td align="left">ryqenz_zomdaya_uw_2h</td>
+<td align="left">Bloodrage</td>
+<td align="right">1</td>
+<td align="right">55</td>
+</tr>
+<tr class="odd">
+<td align="left">ryqenz_zomdaya_uw_2h</td>
+<td align="left">Charge</td>
+<td align="right">9</td>
+<td align="right">62</td>
+</tr>
+<tr class="even">
+<td align="left">ryqenz_zomdaya_uw_2h</td>
+<td align="left">Unbridled Wrath</td>
+<td align="right">2</td>
+<td align="right">52</td>
+</tr>
+<tr class="odd">
+<td align="left">ryqenz_zomdaya_uw_dw</td>
+<td align="left">Bloodrage</td>
+<td align="right">1</td>
+<td align="right">319</td>
+</tr>
+<tr class="even">
+<td align="left">ryqenz_zomdaya_uw_dw</td>
+<td align="left">Charge</td>
+<td align="right">9</td>
+<td align="right">42</td>
+</tr>
+<tr class="odd">
+<td align="left">ryqenz_zomdaya_uw_dw</td>
+<td align="left">Unbridled Wrath</td>
+<td align="right">1</td>
+<td align="right">273</td>
+</tr>
+<tr class="even">
+<td align="left">siax_uw_dw</td>
+<td align="left">Charge</td>
+<td align="right">9</td>
+<td align="right">36</td>
+</tr>
+<tr class="odd">
+<td align="left">siax_uw_dw</td>
+<td align="left">Unbridled Wrath</td>
+<td align="right">1</td>
+<td align="right">121</td>
+</tr>
+<tr class="even">
+<td align="left">tarch_uw1_2h</td>
+<td align="left">Bloodrage</td>
+<td align="right">1</td>
+<td align="right">44</td>
+</tr>
+<tr class="odd">
+<td align="left">tarch_uw1_2h</td>
+<td align="left">Charge</td>
+<td align="right">9</td>
+<td align="right">14</td>
+</tr>
+<tr class="even">
+<td align="left">tarch_uw1_2h</td>
+<td align="left">Unbridled Wrath</td>
+<td align="right">2</td>
+<td align="right">9</td>
+</tr>
+<tr class="odd">
+<td align="left">tarch_uw1_dw</td>
+<td align="left">Bloodrage</td>
+<td align="right">1</td>
+<td align="right">22</td>
+</tr>
+<tr class="even">
+<td align="left">tarch_uw1_dw</td>
+<td align="left">Charge</td>
+<td align="right">9</td>
+<td align="right">10</td>
+</tr>
+<tr class="odd">
+<td align="left">tarch_uw1_dw</td>
+<td align="left">Unbridled Wrath</td>
+<td align="right">1</td>
+<td align="right">10</td>
+</tr>
+<tr class="even">
+<td align="left">tarch_uw2_2h</td>
+<td align="left">Bloodrage</td>
+<td align="right">1</td>
+<td align="right">11</td>
+</tr>
+<tr class="odd">
+<td align="left">tarch_uw2_2h</td>
+<td align="left">Charge</td>
+<td align="right">9</td>
+<td align="right">14</td>
+</tr>
+<tr class="even">
+<td align="left">tarch_uw2_2h</td>
+<td align="left">Unbridled Wrath</td>
+<td align="right">2</td>
+<td align="right">12</td>
+</tr>
+<tr class="odd">
+<td align="left">tarch_uw2_dw</td>
+<td align="left">Charge</td>
+<td align="right">9</td>
+<td align="right">13</td>
+</tr>
+<tr class="even">
+<td align="left">tarch_uw2_dw</td>
+<td align="left">Unbridled Wrath</td>
+<td align="right">1</td>
+<td align="right">29</td>
+</tr>
+<tr class="odd">
+<td align="left">tarch_uw3_2h</td>
+<td align="left">Bloodrage</td>
+<td align="right">1</td>
+<td align="right">22</td>
+</tr>
+<tr class="even">
+<td align="left">tarch_uw3_2h</td>
+<td align="left">Charge</td>
+<td align="right">9</td>
+<td align="right">16</td>
+</tr>
+<tr class="odd">
+<td align="left">tarch_uw3_2h</td>
+<td align="left">Unbridled Wrath</td>
+<td align="right">2</td>
+<td align="right">23</td>
+</tr>
+<tr class="even">
+<td align="left">tarch_uw3_dw</td>
+<td align="left">Bloodrage</td>
+<td align="right">1</td>
+<td align="right">44</td>
+</tr>
+<tr class="odd">
+<td align="left">tarch_uw3_dw</td>
+<td align="left">Charge</td>
+<td align="right">9</td>
+<td align="right">13</td>
+</tr>
+<tr class="even">
+<td align="left">tarch_uw3_dw</td>
+<td align="left">Unbridled Wrath</td>
+<td align="right">1</td>
+<td align="right">47</td>
+</tr>
+<tr class="odd">
+<td align="left">tarch_uw4_2h</td>
+<td align="left">Bloodrage</td>
+<td align="right">1</td>
+<td align="right">22</td>
+</tr>
+<tr class="even">
+<td align="left">tarch_uw4_2h</td>
+<td align="left">Charge</td>
+<td align="right">9</td>
+<td align="right">6</td>
+</tr>
+<tr class="odd">
+<td align="left">tarch_uw4_2h</td>
+<td align="left">Unbridled Wrath</td>
+<td align="right">2</td>
+<td align="right">15</td>
+</tr>
+<tr class="even">
+<td align="left">tarch_uw4_dw</td>
+<td align="left">Bloodrage</td>
+<td align="right">1</td>
+<td align="right">33</td>
+</tr>
+<tr class="odd">
+<td align="left">tarch_uw4_dw</td>
+<td align="left">Charge</td>
+<td align="right">9</td>
+<td align="right">10</td>
+</tr>
+<tr class="even">
+<td align="left">tarch_uw4_dw</td>
+<td align="left">Unbridled Wrath</td>
+<td align="right">1</td>
+<td align="right">51</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>
+<strong>Charge</strong> gives 9 rage and <strong>Bloodrage</strong> gives 10 up front plus 1 per tick, same as in Classic.</li>
+<li>
+<strong>Unbridled Wrath</strong> gives 1 rage per proc with one-handers but 2 with the two-hander, which fits the same pattern of two-handers getting more rage per event. (Blizzard’s 1 Oct notes take that away: two-handers get 1 rage per proc now too.)</li>
+<li>
+<strong>Unbridled Wrath procs a lot less often than its tooltip says</strong> (a bug), and never off Heroic Strike or Cleave. There’s a whole section on it below.</li>
+<li>
+<strong>Heroic Strike</strong> hits don’t give any rage, at least in the cases we checked.</li>
+<li>
+<strong>Misses, dodges and parries</strong> on our own swings give little or no rage (though we only have a few of them).</li>
+<li>
+<strong>Rage from damage taken</strong> is small, but it varied between logs, so it needs a proper controlled test.</li>
+<li>
+<strong>Reckless Swings</strong>, a Fury talent added on 2 November (row 4, so not in any of our logs), is a new direct source: for 25% of your base health, your next 4 melee attacks within 8 seconds give 5 extra rage each, on a 15-second cooldown. That’s up to 20 rage every 15 seconds, or 1.33 rage per second, a little more than Dual Wield Specialization’s whole off-hand rage bonus. The <a href="scaling.html#reckless-swings">Reckless Swings section</a> of the How Damage Scales chapter works out what it’s worth.</li>
+</ul>
+<div id="unbridled-wrath" class="section level3" number="2.5.1">
+<h3>
+<span class="header-section-number">2.5.1</span> Unbridled Wrath<a class="anchor" aria-label="anchor" href="#unbridled-wrath"><i class="fas fa-link"></i></a>
+</h3>
+<p>Unbridled Wrath is meant to give a 12% chance per talent point to gain rage on a white hit, so 60% at 5/5. To test that, Tarch recorded the same fights with 1, 2, 3 and 4 points in the talent (and nothing else but 5/5 Cruelty), and Zomd’s logs were recorded at 5/5. That gives us the proc rate at every talent rank:</p>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:unnamed-chunk-12">Table 2.7: </span>How often Unbridled Wrath procs on a landed white hit, by talent points. The 95% interval comes from a Bayesian posterior with a flat prior. A small p-value means the logs are very unlikely at that proc rate.</caption>
+<colgroup>
+<col width="8%">
+<col width="11%">
+<col width="3%">
+<col width="6%">
+<col width="9%">
+<col width="15%">
+<col width="15%">
+<col width="15%">
+<col width="14%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Talent points</th>
+<th align="right">Landed white hits</th>
+<th align="right">Procs</th>
+<th align="left">Proc rate</th>
+<th align="left">95% interval</th>
+<th align="left">Expected at 12% per point</th>
+<th align="left">p-value vs 12% per point</th>
+<th align="left">Expected at 8% per point</th>
+<th align="left">p-value vs 8% per point</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">1/5</td>
+<td align="right">679</td>
+<td align="right">53</td>
+<td align="left">7.8%</td>
+<td align="left">6.0% to 10.1%</td>
+<td align="left">12%</td>
+<td align="left">0.00048</td>
+<td align="left">8%</td>
+<td align="left">0.94</td>
+</tr>
+<tr class="even">
+<td align="left">2/5</td>
+<td align="right">677</td>
+<td align="right">103</td>
+<td align="left">15.2%</td>
+<td align="left">12.7% to 18.1%</td>
+<td align="left">24%</td>
+<td align="left">2.7e-08</td>
+<td align="left">16%</td>
+<td align="left">0.6</td>
+</tr>
+<tr class="odd">
+<td align="left">3/5</td>
+<td align="right">286</td>
+<td align="right">70</td>
+<td align="left">24.5%</td>
+<td align="left">19.9% to 29.8%</td>
+<td align="left">36%</td>
+<td align="left">3.4e-05</td>
+<td align="left">24%</td>
+<td align="left">0.84</td>
+</tr>
+<tr class="even">
+<td align="left">4/5</td>
+<td align="right">181</td>
+<td align="right">66</td>
+<td align="left">36.5%</td>
+<td align="left">29.8% to 43.7%</td>
+<td align="left">48%</td>
+<td align="left">0.0022</td>
+<td align="left">32%</td>
+<td align="left">0.2</td>
+</tr>
+<tr class="odd">
+<td align="left">5/5</td>
+<td align="right">1149</td>
+<td align="right">414</td>
+<td align="left">36.0%</td>
+<td align="left">33.3% to 38.9%</td>
+<td align="left">60%</td>
+<td align="left">&lt;1e-10</td>
+<td align="left">40%</td>
+<td align="left">0.0061</td>
+</tr>
+</tbody>
+</table></div>
+<div class="figure">
+<span style="display:block;" id="fig:unnamed-chunk-13"></span>
+<img src="marrow_eternal_compendium_files/figure-html/unnamed-chunk-13-1.png" alt="Unbridled Wrath's proc rate at each talent rank (dots, with 95% intervals), against 12% per point (what the talent should give, dashed) and 8% per point (dotted). The logs follow the lower line." width="672"><p class="caption">
+Figure 2.4: Unbridled Wrath’s proc rate at each talent rank (dots, with 95% intervals), against 12% per point (what the talent should give, dashed) and 8% per point (dotted). The logs follow the lower line.
+</p>
+</div>
+<p>The talent clearly doesn’t give 12% per point: that’s rejected at every rank (only just at 1/5, where we have the fewest procs). Our best estimate is about <strong>7.5% per point</strong>, and 5/5 lands at 36%, a long way from 60%. The tooltip says 12% per point, so this is a bug: it’s close to the 8% per point Classic’s Unbridled Wrath had (40% at 5/5), so the beta may still be using the old Classic chance. It’s listed as <a href="known-bugs.html#bug-ubw">BUG-1</a> in the Known Bugs chapter. The developers confirmed it (<a href="https://github.com/ClassicWoWCommunity/forever-bugs/issues/105">issue #105</a>), and Blizzard’s 1 Oct notes fixed it. Siax’s rank wasn’t posted, but his proc rate (36%) matches 5/5.</p>
+<div id="ubw-ppm" class="section level4" number="2.5.1.1">
+<h4>
+<span class="header-section-number">2.5.1.1</span> Does weapon speed matter?<a class="anchor" aria-label="anchor" href="#ubw-ppm"><i class="fas fa-link"></i></a>
+</h4>
+<p>Some procs in the game work on “procs per minute” (PPM): instead of a fixed chance on every hit, the chance scales with weapon speed, so a slow weapon gets a bigger chance on each swing and every weapon ends up with about the same number of procs per minute. This was asked in the <a href="https://github.com/magey/forever-warrior/issues/4">forever-warrior issues</a>, since the low proc rate could have been PPM working out lower than 60% for common weapon speeds.</p>
+<p>We can test that by splitting the procs by which weapon made the hit. Each proc shows up in the log a few milliseconds after the white hit that caused it, and each weapon gives its own, known amount of rage per hit (rate × speed, from earlier in this chapter), so we can tell main hand, off hand and two-hander hits apart. If it were PPM, the proc chance per hit would grow in line with the weapon speed, so a 3.8 two-hander would proc about twice as often per hit as a 1.8 off hand.</p>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:unnamed-chunk-14">Table 2.8: </span>Unbridled Wrath’s proc rate for each weapon, by talent rank. Only hits below 100 rage are counted, since those are the ones where the rage gained tells us which weapon it was.</caption>
+<colgroup>
+<col width="14%">
+<col width="15%">
+<col width="12%">
+<col width="6%">
+<col width="19%">
+<col width="6%">
+<col width="10%">
+<col width="14%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Character</th>
+<th align="left">Talent points</th>
+<th align="left">Weapon</th>
+<th align="right">Speed</th>
+<th align="right">Landed white hits</th>
+<th align="right">Procs</th>
+<th align="left">Proc rate</th>
+<th align="left">95% interval</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Budder Pinda</td>
+<td align="left">1/5</td>
+<td align="left">Two-hander</td>
+<td align="right">3.6</td>
+<td align="right">370</td>
+<td align="right">32</td>
+<td align="left">9%</td>
+<td align="left">6% to 12%</td>
+</tr>
+<tr class="even">
+<td align="left">Budder Pinda</td>
+<td align="left">2/5</td>
+<td align="left">Two-hander</td>
+<td align="right">3.6</td>
+<td align="right">360</td>
+<td align="right">51</td>
+<td align="left">14%</td>
+<td align="left">11% to 18%</td>
+</tr>
+<tr class="odd">
+<td align="left">Tarch</td>
+<td align="left">1/5</td>
+<td align="left">Main hand</td>
+<td align="right">2.0</td>
+<td align="right">73</td>
+<td align="right">2</td>
+<td align="left">3%</td>
+<td align="left">1% to 9%</td>
+</tr>
+<tr class="even">
+<td align="left">Tarch</td>
+<td align="left">1/5</td>
+<td align="left">Off hand</td>
+<td align="right">1.9</td>
+<td align="right">82</td>
+<td align="right">8</td>
+<td align="left">10%</td>
+<td align="left">5% to 18%</td>
+</tr>
+<tr class="odd">
+<td align="left">Tarch</td>
+<td align="left">1/5</td>
+<td align="left">Two-hander</td>
+<td align="right">3.3</td>
+<td align="right">73</td>
+<td align="right">6</td>
+<td align="left">8%</td>
+<td align="left">4% to 17%</td>
+</tr>
+<tr class="even">
+<td align="left">Tarch</td>
+<td align="left">2/5</td>
+<td align="left">Main hand</td>
+<td align="right">2.0</td>
+<td align="right">85</td>
+<td align="right">16</td>
+<td align="left">19%</td>
+<td align="left">12% to 28%</td>
+</tr>
+<tr class="odd">
+<td align="left">Tarch</td>
+<td align="left">2/5</td>
+<td align="left">Off hand</td>
+<td align="right">1.9</td>
+<td align="right">83</td>
+<td align="right">12</td>
+<td align="left">14%</td>
+<td align="left">9% to 24%</td>
+</tr>
+<tr class="even">
+<td align="left">Tarch</td>
+<td align="left">2/5</td>
+<td align="left">Two-hander</td>
+<td align="right">3.3</td>
+<td align="right">71</td>
+<td align="right">11</td>
+<td align="left">15%</td>
+<td align="left">9% to 26%</td>
+</tr>
+<tr class="odd">
+<td align="left">Tarch</td>
+<td align="left">3/5</td>
+<td align="left">Main hand</td>
+<td align="right">2.0</td>
+<td align="right">88</td>
+<td align="right">21</td>
+<td align="left">24%</td>
+<td align="left">16% to 34%</td>
+</tr>
+<tr class="even">
+<td align="left">Tarch</td>
+<td align="left">3/5</td>
+<td align="left">Off hand</td>
+<td align="right">1.9</td>
+<td align="right">97</td>
+<td align="right">25</td>
+<td align="left">26%</td>
+<td align="left">18% to 35%</td>
+</tr>
+<tr class="odd">
+<td align="left">Tarch</td>
+<td align="left">3/5</td>
+<td align="left">Two-hander</td>
+<td align="right">3.3</td>
+<td align="right">80</td>
+<td align="right">19</td>
+<td align="left">24%</td>
+<td align="left">16% to 34%</td>
+</tr>
+<tr class="even">
+<td align="left">Tarch</td>
+<td align="left">4/5</td>
+<td align="left">Main hand</td>
+<td align="right">2.0</td>
+<td align="right">67</td>
+<td align="right">17</td>
+<td align="left">25%</td>
+<td align="left">17% to 37%</td>
+</tr>
+<tr class="odd">
+<td align="left">Tarch</td>
+<td align="left">4/5</td>
+<td align="left">Off hand</td>
+<td align="right">1.9</td>
+<td align="right">72</td>
+<td align="right">29</td>
+<td align="left">40%</td>
+<td align="left">30% to 52%</td>
+</tr>
+<tr class="even">
+<td align="left">Tarch</td>
+<td align="left">4/5</td>
+<td align="left">Two-hander</td>
+<td align="right">3.3</td>
+<td align="right">31</td>
+<td align="right">11</td>
+<td align="left">35%</td>
+<td align="left">21% to 53%</td>
+</tr>
+<tr class="odd">
+<td align="left">Zomd Aya</td>
+<td align="left">5/5</td>
+<td align="left">Main hand</td>
+<td align="right">2.6</td>
+<td align="right">114</td>
+<td align="right">44</td>
+<td align="left">39%</td>
+<td align="left">30% to 48%</td>
+</tr>
+<tr class="even">
+<td align="left">Zomd Aya</td>
+<td align="left">5/5</td>
+<td align="left">Off hand</td>
+<td align="right">1.8</td>
+<td align="right">274</td>
+<td align="right">94</td>
+<td align="left">34%</td>
+<td align="left">29% to 40%</td>
+</tr>
+<tr class="odd">
+<td align="left">Zomd Aya</td>
+<td align="left">5/5</td>
+<td align="left">Two-hander</td>
+<td align="right">3.8</td>
+<td align="right">129</td>
+<td align="right">48</td>
+<td align="left">37%</td>
+<td align="left">29% to 46%</td>
+</tr>
+</tbody>
+</table></div>
+<div class="figure">
+<span style="display:block;" id="fig:unnamed-chunk-16"></span>
+<img src="marrow_eternal_compendium_files/figure-html/unnamed-chunk-16-1.png" alt="Unbridled Wrath's proc rate per landed white hit against weapon speed, with each rank scaled to 5/5 (dots, with 95% intervals). A fixed chance per hit gives a flat line (solid); procs per minute would make it climb in line with weapon speed (dashed, pinned to the logs' average). The logs are flat." width="672"><p class="caption">
+Figure 2.5: Unbridled Wrath’s proc rate per landed white hit against weapon speed, with each rank scaled to 5/5 (dots, with 95% intervals). A fixed chance per hit gives a flat line (solid); procs per minute would make it climb in line with weapon speed (dashed, pinned to the logs’ average). The logs are flat.
+</p>
+</div>
+<p>It isn’t PPM. The proc chance per hit is the same whatever the weapon speed: at 5/5, Zomd’s 1.8 off hand, 2.6 main hand and 3.8 two-hander all proc on roughly the same share of hits, when PPM would have the two-hander at about twice the off hand’s rate. To put a number on it, we fitted one model across every rank and weapon where the chance per hit goes with weapon speed to some power: 0 means a fixed chance per hit, and 1 means PPM. The logs give <strong>0.04</strong> (95% interval -0.21 to 0.3), which is right on a fixed chance, and PPM is ruled out (p &lt;1e-10). This covers speeds from 1.8 to 3.8, and Nooch’s 1.3 daggers (about 33% at 5/5, posted in the same issue) fit the same picture.</p>
+<p>So once the fix lands, every weapon should get the same 60% chance per hit at 5/5, and faster weapons will get more procs per minute simply because they hit more often.</p>
+<p>Two more things stay the same as before: every proc gives 1 rage with one-handers and 2 with two-handers, at every rank, and none of the procs come from Heroic Strike or Cleave. Blizzard’s 1 Oct notes say the proc chance has been fixed (“a lower-than-intended proc chance”), and that two-handers now get 1 rage per proc like everyone else.</p>
+</div>
+</div>
+</div>
+<div id="open-questions" class="section level2" number="2.6">
+<h2>
+<span class="header-section-number">2.6</span> Open questions<a class="anchor" aria-label="anchor" href="#open-questions"><i class="fas fa-link"></i></a>
+</h2>
+<ul>
+<li>Do glancing blows still give the full rage, now that crits give twice as much?</li>
+<li>Check whether the rates change above level 17, the highest level in our logs. Logs from the live game can test this all the way to 60.</li>
+<li>Test stances, and rage from damage taken, in a controlled setting. Since 2 November, higher level creatures have more health, which may change rage from damage taken.</li>
+<li>Reckless Swings: do Bloodthirst, Whirlwind, Heroic Strike and misses use up one of its 4 charges? Is the extra rage doubled on a crit, or raised by Dual Wield Specialization on the off hand? The book assumes that landed attacks of any kind use a charge, and that the 5 rage is never multiplied.</li>
+<li>Record mid-log hand swaps in the metadata, since one log shows both weapons being used in both hands.</li>
+</ul>
+</div>
+<div id="rage-changelog" class="section level2" number="2.7">
+<h2>
+<span class="header-section-number">2.7</span> Changelog<a class="anchor" aria-label="anchor" href="#rage-changelog"><i class="fas fa-link"></i></a>
+</h2>
+<p>This chapter will keep changing as more logs come in, so each version of the findings gets a number in the form MAJOR.MINOR.PATCH, plus the date it was published. The changelog only tracks the findings, so rewording or tidying up the text doesn’t get a new version.</p>
+<ul>
+<li>
+<strong>MAJOR</strong> goes up when a conclusion changes, for example if a new log shows that rage does depend on damage after all, or that a rate is different from what we thought.</li>
+<li>
+<strong>MINOR</strong> goes up when we add findings without overturning what was there, like new logs that agree with the current results, or a new mechanic we’ve measured.</li>
+<li>
+<strong>PATCH</strong> goes up when we correct a number (a better estimate, or a fixed calculation) without changing any conclusion.</li>
+</ul>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:unnamed-chunk-17">Table 2.9: </span>Versions of this chapter, newest first.</caption>
+<colgroup>
+<col width="1%">
+<col width="1%">
+<col width="97%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Version</th>
+<th align="left">Date</th>
+<th align="left">What changed</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">3.4.0</td>
+<td align="left">2026-11-17</td>
+<td align="left">Rewritten around the confirmed formula: the chapter now opens with Forever’s rage formula (rate x weapon speed, doubled on a crit, and +50% off-hand rage with Dual Wield Specialization) and where each part comes from, instead of testing the Classic formula step by step. The p-value tests against Classic, the level comparison, the Classic versus Forever histograms, the Bayesian estimate and the level 60 simulation (which used the rules from before 1 Oct) were taken out. The rates now come with plain 95% intervals. The attack power open question moved to How Damage Scales, since it is about damage, not rage. No finding changes.</td>
+</tr>
+<tr class="even">
+<td align="left">3.3.0</td>
+<td align="left">2026-11-04</td>
+<td align="left">Added the rage changes in Blizzard’s 2 Nov development notes (the launch build): the new Reckless Swings talent (5 extra rage on each of your next 4 attacks, every 15 sec), Flurry 3/3 at 30%, Improved Whirlwind, and higher health for higher level creatures, which may change rage from damage taken. New open questions for the live game.</td>
+</tr>
+<tr class="odd">
+<td align="left">3.2.0</td>
+<td align="left">2026-10-28</td>
+<td align="left">Added what changed in the game after these logs, from Blizzard’s 1 Oct development notes and the 1 to 2 Oct hotfixes: crits now give twice a normal swing’s rage, Dual Wield Specialization gives the off hand +50% rage (not +100%) and its hit moved to Furious Precision, Boundless Rage is gone, and Unbridled Wrath gives 1 rage per proc with two-handers too. The logged findings themselves don’t change, since every log is from before 1 Oct. The level cap is now 30, so Dual Wield Specialization can be tested.</td>
+</tr>
+<tr class="even">
+<td align="left">3.1.0</td>
+<td align="left">2026-10-01</td>
+<td align="left">Narrowed the attack power open question. As Nodrak pointed out, the mobs in the logs cast Demoralizing Shout on the warrior, but the logged attack power already includes the debuff, so it doesn’t explain the gap. The logs show attack power adds damage at the Classic rate (0.28 damage per point on the Battle Axe, against 0.27); what’s still open is that the hits start lower than the Classic formula gives.</td>
+</tr>
+<tr class="odd">
+<td align="left">3.0.0</td>
+<td align="left">2026-09-25</td>
+<td align="left">Classic’s rage formula corrected to 7.5 x damage / C, from Kalgan’s blue post, ClassicSim and WarriorSim (it was 15, copied from the Classic compendium). Every Classic comparison halves: at level 60 with the logged weapons, Classic now gives less rage than Forever, not more. The level 60 comparison also takes off the 4.8% crit lost against a boss. None of the Forever findings change.</td>
+</tr>
+<tr class="even">
+<td align="left">2.3.0</td>
+<td align="left">2026-09-24</td>
+<td align="left">Haste doesn’t change rage per swing: every hasted swing under Berserking or Fishliver Oil (which gives about 10% attack speed in Forever) gave the full rate x weapon speed, so haste raises rage per second. New logs from Budder (3.6 two-hander, Unbridled Wrath 1/5 and 2/5) and Ceece (2.8 one-hander, 3.7 two-hander) match the rates and the Unbridled Wrath bug.</td>
+</tr>
+<tr class="odd">
+<td align="left">2.2.0</td>
+<td align="left">2026-09-24</td>
+<td align="left">Unbridled Wrath doesn’t use procs per minute: the chance per landed white hit is the same for weapons from 1.8 to 3.8 speed, main hand, off hand and two-handers alike.</td>
+</tr>
+<tr class="even">
+<td align="left">2.1.1</td>
+<td align="left">2026-09-24</td>
+<td align="left">The developers confirmed the Unbridled Wrath bug and said the fix will come in a future beta build (forever-bugs issue #105).</td>
+</tr>
+<tr class="odd">
+<td align="left">2.1.0</td>
+<td align="left">2026-09-23</td>
+<td align="left">Added a log from Tarch with Unbridled Wrath at 4/5 (dual wield and two-handed), which completes the proc rate at every talent rank. 4/5 procs on about 36% of hits, still well below the tooltip’s 48%.</td>
+</tr>
+<tr class="even">
+<td align="left">2.0.0</td>
+<td align="left">2026-09-23</td>
+<td align="left">Added six logs from Tarch (Unbridled Wrath at 1/5, 2/5 and 3/5, dual wield and two-handed). Unbridled Wrath gives about 8% per talent point instead of the tooltip’s 12%, so 5/5 is about 36% instead of 60% (a bug, not a talent-point mix-up). A second two-handed weapon (3.3 speed) confirms 4.5 × speed.</td>
+</tr>
+<tr class="odd">
+<td align="left">1.1.0</td>
+<td align="left">2026-09-23</td>
+<td align="left">Measured how often Unbridled Wrath procs (about 36% of landed white hits, well below the intended 60%).</td>
+</tr>
+<tr class="even">
+<td align="left">1.0.0</td>
+<td align="left">2026-09-23</td>
+<td align="left">First version: three logs from beta build 1.60.1.69977, with p-values, a Bayesian estimate of the rates, and a level 60 simulation.</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+
+
+
+  <div class="chapter-nav">
+<div class="prev"><a href="index.html"><span class="header-section-number">1</span> Preamble</a></div>
+<div class="next"><a href="scaling.html"><span class="header-section-number">3</span> How Damage Scales</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#rage"><span class="header-section-number">2</span> Rage Generation</a></li>
+<li>
+<a class="nav-link" href="#rage-formula"><span class="header-section-number">2.1</span> The formula</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#how-this-differs-from-classic"><span class="header-section-number">2.1.1</span> How this differs from Classic</a></li></ul>
+</li>
+<li><a class="nav-link" href="#the-logs"><span class="header-section-number">2.2</span> The logs</a></li>
+<li><a class="nav-link" href="#what-the-logs-show"><span class="header-section-number">2.3</span> What the logs show</a></li>
+<li><a class="nav-link" href="#haste"><span class="header-section-number">2.4</span> Haste</a></li>
+<li>
+<a class="nav-link" href="#other-rage-sources"><span class="header-section-number">2.5</span> Other rage sources</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#unbridled-wrath"><span class="header-section-number">2.5.1</span> Unbridled Wrath</a></li></ul>
+</li>
+<li><a class="nav-link" href="#open-questions"><span class="header-section-number">2.6</span> Open questions</a></li>
+<li><a class="nav-link" href="#rage-changelog"><span class="header-section-number">2.7</span> Changelog</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+          
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Marrow’s Eternal Compendium of Dragonslaying</strong>" was written by Marrow. It was last built on 2026-12-01.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

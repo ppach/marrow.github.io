@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>4 Rage on Crit | Marrow’s Eternal Compendium of Dragonslaying</title>
+<meta name="author" content="Marrow">
+<meta name="description" content="Version 4.0.0 (2026-11-18). See the changelog. Since 1 October, a white crit in Forever gives twice the rage of a normal hit, and Dual Wield Specialization gives the off hand 50% more rage (see...">
+<meta name="generator" content="bookdown 0.48 with bs4_book()">
+<meta property="og:title" content="4 Rage on Crit | Marrow’s Eternal Compendium of Dragonslaying">
+<meta property="og:type" content="book">
+<meta property="og:description" content="Version 4.0.0 (2026-11-18). See the changelog. Since 1 October, a white crit in Forever gives twice the rage of a normal hit, and Dual Wield Specialization gives the off hand 50% more rage (see...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="4 Rage on Crit | Marrow’s Eternal Compendium of Dragonslaying">
+<meta name="twitter:description" content="Version 4.0.0 (2026-11-18). See the changelog. Since 1 October, a white crit in Forever gives twice the rage of a normal hit, and Dual Wield Specialization gives the off hand 50% more rage (see...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.4.9/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.4.9/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.8.0/transition.js"></script><script src="libs/bs3compat-0.8.0/tabs.js"></script><script src="libs/bs3compat-0.8.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="libs/htmltools-fill-0.5.8.1/fill.css" rel="stylesheet">
+<script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script><script src="libs/plotly-binding-4.12.1/plotly.js"></script><script src="libs/typedarray-0.1/typedarray.min.js"></script><link href="libs/crosstalk-1.2.1/css/crosstalk.min.css" rel="stylesheet">
+<script src="libs/crosstalk-1.2.1/js/crosstalk.min.js"></script><link href="libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="libs/plotly-main-2.25.2/plotly-latest.min.js"></script><!-- Ko-fi support link: a quiet button under the table of contents, and a short note at the end of each chapter.
+         A plain link instead of Ko-fi's widget script, so no third-party code loads and it matches the theme. --><script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var url = "https://ko-fi.com/K2K82BNAQK";
+
+      // 1. Left sidebar, under the table of contents
+      var toc = document.querySelector(".sidebar-book nav, .book-toc");
+      if (toc) {
+        var side = document.createElement("a");
+        side.className = "kofi-side";
+        side.href = url; side.target = "_blank"; side.rel = "noopener";
+        side.innerHTML = "<span aria-hidden='true'>&#9749;</span> Support me on Ko-fi";
+        toc.insertAdjacentElement("afterend", side);
+      }
+
+      // 2. End of each chapter, just above the previous/next links (not on the 404 page)
+      var nav = document.querySelector(".chapter-nav");
+      if (nav) {
+        var note = document.createElement("div");
+        note.className = "kofi-note";
+        note.innerHTML = "<p>Found this chapter useful? The book is free, and tips keep the testing going.</p>" +
+          "<a href='" + url + "' target='_blank' rel='noopener'><span aria-hidden='true'>&#9749;</span> Support me on Ko-fi</a>";
+        nav.insertAdjacentElement("beforebegin", note);
+      }
+    });
+    </script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<link rel="stylesheet" href="theme/marrow.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">Marrow’s Eternal Compendium of Dragonslaying</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html"><span class="header-section-number">1</span> Preamble</a></li>
+<li class="book-part">The rules</li>
+<li><a class="" href="rage.html"><span class="header-section-number">2</span> Rage Generation</a></li>
+<li class="book-part">At level 60</li>
+<li><a class="" href="scaling.html"><span class="header-section-number">3</span> How Damage Scales</a></li>
+<li><a class="active" href="rage-on-crit.html"><span class="header-section-number">4</span> Rage on Crit</a></li>
+<li><a class="" href="flurry.html"><span class="header-section-number">5</span> Flurry</a></li>
+<li><a class="" href="abilities.html"><span class="header-section-number">6</span> Abilities: Classic vs Forever</a></li>
+<li class="book-part">Reference</li>
+<li><a class="" href="known-bugs.html"><span class="header-section-number">7</span> Known Bugs</a></li>
+<li><a class="" href="rules-history.html"><span class="header-section-number">8</span> How the Rules Changed</a></li>
+<li><a class="" href="contributors.html"><span class="header-section-number">9</span> Contributors</a></li>
+</ul>
+
+        <div class="book-extra">
+          
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="rage-on-crit" class="section level1" number="4">
+<h1>
+<span class="header-section-number">4</span> Rage on Crit<a class="anchor" aria-label="anchor" href="#rage-on-crit"><i class="fas fa-link"></i></a>
+</h1>
+<p><em>Version 4.0.0 (2026-11-18). See the <a href="rage-on-crit.html#crit-changelog">changelog</a>.</em></p>
+<p>Since 1 October, a white crit in Forever gives <strong>twice the rage of a normal hit</strong>, and Dual Wield Specialization gives the off hand 50% more rage (see <a href="rage.html#rage-formula">the formula</a>). Before that, a crit gave exactly the same rage as a normal hit, so this is the first time Forever’s rage depends on anything your gear does other than how often you land a swing. (<a href="rules-history.html#crit-rework">How the Rules Changed</a> tells how the rule got here, through two earlier versions.)</p>
+<p>This chapter asks what the rule does for a Fury warrior in today’s game. How much rage do you have, and how does it grow with crit, hit and attack power? Is there a ceiling? And does it change how the rotation <em>feels</em>, beyond the averages? We’ll build it up from a single swing, compare it with Classic, and check our simulator against the community’s rage spreadsheet.</p>
+<div id="our-warrior-1" class="section level2" number="4.1">
+<h2>
+<span class="header-section-number">4.1</span> Our warrior<a class="anchor" aria-label="anchor" href="#our-warrior-1"><i class="fas fa-link"></i></a>
+</h2>
+<p>Our warrior is the one from the rest of the book: level 60, dual wielding a 2.7 speed main hand and a 2.0 speed off hand (both a phase 2 weapon, 58 DPS), with the 17/34/0 Fury build the game launched with: Flurry 3/3 (30% attack speed), Improved Whirlwind and Reckless Swings, on top of Dual Wield Specialization, Furious Precision, Unbridled Wrath and Anger Management. What’s different in this chapter:</p>
+<ul>
+<li>
+<strong>The boss is level 63,</strong> and we have no weapon skill from gear or race. Before any hit from gear, 27% of white swings miss (it’s high because dual wielding adds 19%), and 8% of abilities do. 6.5% are dodged, and 40% of white swings are glancing blows, which do 70% damage in Forever (65% in Classic) and can’t crit.</li>
+<li>
+<strong>The boss takes 4.8% off your crit,</strong> as in wowsims: so 30% crit on your character sheet is about 25.2% against a boss. (This chapter used to assume no crit suppression, following Bored’s spreadsheet and the tooltips; wowsims has it, and the book follows wowsims.)</li>
+<li>
+<strong>Windfury Totem is always up</strong> (a 20% chance of an extra main-hand swing, as in WarriorSim).</li>
+<li>
+<strong>Gear is three numbers:</strong> attack power from 1000 to 3000, crit on the character sheet from 15% to 45%, and hit from gear from 0% to 15%. Most warriors will have <strong>5 to 10% hit</strong>, and the plots mark that range.</li>
+<li>
+<strong>Heroic Strike is queued at 60 rage</strong>, as in the rest of the book.</li>
+</ul>
+<p>Each combination of gear is played in fights of 10 minutes: 30 times in today’s Forever, in wowsims, and 60 times in Classic, in our simulator (a simplified model, since wowsims only runs today’s game). To see what the crit rule itself adds, we also play today’s Forever with no crit bonus (a crit gives the same rage as a normal hit), with everything else the same. That one can’t be run in wowsims, so it’s played in our simulator, as Classic is.</p>
+<p><em>Today’s Forever: Simmed with <a href="https://github.com/wowsims/forever/commit/297848d">wowsims forever @297848d</a>, 2026-12-01.</em></p>
+<p>The Forever rage per swing comes from the combat logs shared by Tarch, Ryqenz (Zomd Aya), Siax, Budder, Ceece and elvenfresh. The attack table and Windfury follow GuybrushGit’s <a href="https://github.com/GuybrushGit/WarriorSim">WarriorSim</a>. The check at the end of the chapter comes from Bored’s <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vQLlq64gK7zXzv3HD5VRjT__BzzIiPwzu2zvz5JQtIJcKDU_Tskpd1M0Nf1r3NsM77hdR5-D_7xlpo9/pubhtml">Forever rage spreadsheet</a> (with thanks to Mikasax and Char). Everyone is credited in the <a href="contributors.html#contributors">Contributors</a> chapter.</p>
+</div>
+<div id="step-1-one-swing-1" class="section level2" number="4.2">
+<h2>
+<span class="header-section-number">4.2</span> Step 1: one swing<a class="anchor" aria-label="anchor" href="#step-1-one-swing-1"><i class="fas fa-link"></i></a>
+</h2>
+<p>In Forever, a swing that lands gives a fixed amount of rage for each second of weapon speed: about 3.46 for the main hand and 1.73 for the off hand (2.59 with Dual Wield Specialization), whatever the swing’s damage. So a 2.7 speed main hand gives 9.3 rage a swing. Since a slower weapon also swings less often, the speed cancels out, and <strong>each hand gives a fixed amount of rage per second</strong>, as long as it lands.</p>
+<p>The crit rule adds to that. Call <span class="math inline">\(L\)</span> the share of your swings that land, and <span class="math inline">\(c\)</span> the share that crit (every crit is a swing that lands, so <span class="math inline">\(c\)</span> is part of <span class="math inline">\(L\)</span>). A crit gives <span class="math inline">\(m = 2\)</span> times a normal swing’s rage, so the rage of an average swing, as a share of a normal one, is</p>
+<p><span class="math display">\[
+\underbrace{L}_{\text{every landed swing}} \; + \; \underbrace{(m - 1)\,c}_{\text{the extra from crits}}
+\]</span></p>
+<p>With 30% crit on your sheet (25.2% against the boss) and 7.5% hit, 74% of your main-hand swings land, so the crit bonus adds 34% to your main hand’s rage. Every extra 1% of crit adds about 1.4% more.</p>
+<p>This sum leaves out Flurry, Windfury, Unbridled Wrath and Reckless Swings, which the simulations include. Flurry matters here: more crits mean more Flurry, so more swings, and that rage grows with crit too, with or without the crit rule. Reckless Swings gives the same rage whatever your crit.</p>
+</div>
+<div id="step-2-how-much-rage-you-have" class="section level2" number="4.3">
+<h2>
+<span class="header-section-number">4.3</span> Step 2: how much rage you have<a class="anchor" aria-label="anchor" href="#step-2-how-much-rage-you-have"><i class="fas fa-link"></i></a>
+</h2>
+<p>Figure <a href="rage-on-crit.html#fig:crit-lines">4.1</a> shows the full simulation, at 7.5% hit, across every crit level. The dashed line is the 7.4 rage per second that Bloodthirst and Whirlwind use when you press them on cooldown (from the <a href="scaling.html#scaling">How Damage Scales chapter</a>): below it, you can’t keep both on cooldown, let alone Heroic Strike.</p>
+<div class="figure">
+<span style="display:block;" id="fig:crit-lines"></span>
+<img src="marrow_eternal_compendium_files/figure-html/crit-lines-1.png" alt="Rage per second against crit, at 7.5% hit from gear, from the full fight simulation. Dark blue: today's Forever. Light blue: the same game with no crit bonus, so the gap between them is what the crit rule adds. Classic's rage depends on attack power, so it's shown at two levels. The dashed line is the 7.4 rage per second that Bloodthirst and Whirlwind use." width="672"><p class="caption">
+Figure 4.1: Rage per second against crit, at 7.5% hit from gear, from the full fight simulation. Dark blue: today’s Forever. Light blue: the same game with no crit bonus, so the gap between them is what the crit rule adds. Classic’s rage depends on attack power, so it’s shown at two levels. The dashed line is the 7.4 rage per second that Bloodthirst and Whirlwind use.
+</p>
+</div>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:unnamed-chunk-34">Table 4.1: </span>Rage per second at three gear points, in today’s Forever and in Classic. The crit bonus column is what today’s rule adds over a crit giving no extra rage, and its share of the total.</caption>
+<colgroup>
+<col width="20%">
+<col width="4%">
+<col width="12%">
+<col width="22%">
+<col width="4%">
+<col width="35%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Gear</th>
+<th align="left">Forever</th>
+<th align="left">From the crit bonus</th>
+<th align="left">Left after Bloodthirst and Whirlwind</th>
+<th align="left">Classic</th>
+<th align="left">Time waiting for rage for Bloodthirst (Forever / Classic)</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Early: 1250 AP, 20% crit, 5% hit</td>
+<td align="left">8.40</td>
+<td align="left">0.80 (10%)</td>
+<td align="left">1.00</td>
+<td align="left">6.24</td>
+<td align="left">0.3% / 8.2%</td>
+</tr>
+<tr class="even">
+<td align="left">Mid: 2000 AP, 30% crit, 7.5% hit</td>
+<td align="left">9.23</td>
+<td align="left">1.19 (13%)</td>
+<td align="left">1.83</td>
+<td align="left">8.68</td>
+<td align="left">0.1% / 1%</td>
+</tr>
+<tr class="odd">
+<td align="left">Late: 2750 AP, 40% crit, 10% hit</td>
+<td align="left">9.92</td>
+<td align="left">1.58 (16%)</td>
+<td align="left">2.52</td>
+<td align="left">10.90</td>
+<td align="left">0% / 0.5%</td>
+</tr>
+</tbody>
+</table></div>
+<p>What the simulation shows:</p>
+<ul>
+<li>
+<strong>Today’s Forever covers Bloodthirst and Whirlwind with any gear in our range.</strong> Across the whole grid it has 7.61 to 10.30 rage per second, above the 7.4 the two use, even with 15% crit and no hit. With no crit bonus it would fall a little short at the lowest gear (7.07), so it’s the crit rule that keeps both covered everywhere, on top of the high floor from Reckless Swings, Flurry and Dual Wield Specialization’s off-hand bonus. Past that, the rage the crit rule adds goes to Heroic Strike.</li>
+<li>
+<strong>The crit bonus is where the growth comes from.</strong> It adds 0.45 to 1.72 rage per second across the grid. At 7.5% hit, going from 15% to 45% crit adds 1.70 rage per second, against 0.60 with no crit bonus, which comes from Flurry alone.</li>
+<li>
+<strong>Classic starts lower and ends higher.</strong> Classic’s rage grows with attack power as well as crit, so it starts well below Forever at early gear and passes it by late gear. At 30% crit and 7.5% hit, it passes Forever at about 2,300 attack power. At early gear, a Classic warrior is waiting for rage for Bloodthirst 8.2% of the time, against 0.3% in Forever.</li>
+</ul>
+</div>
+<div id="step-3-crit-and-hit-together" class="section level2" number="4.4">
+<h2>
+<span class="header-section-number">4.4</span> Step 3: crit and hit together<a class="anchor" aria-label="anchor" href="#step-3-crit-and-hit-together"><i class="fas fa-link"></i></a>
+</h2>
+<p>Crit isn’t the only thing that matters. Hit makes more of your swings land, and every swing that lands gives rage. Figure <a href="rage-on-crit.html#fig:crit-contour">4.2</a> shows rage per second over every combination of the two, like a map where darker means more rage.</p>
+<div class="figure">
+<span style="display:block;" id="fig:crit-contour"></span>
+<img src="marrow_eternal_compendium_files/figure-html/crit-contour-1.png" alt="Rage per second for every combination of crit and hit from gear, at 2000 attack power. Darker means more rage, and the thin white lines are steps of 0.5 rage per second. The white dotted box is 5 to 10% hit, where most warriors will be." width="960"><p class="caption">
+Figure 4.2: Rage per second for every combination of crit and hit from gear, at 2000 attack power. Darker means more rage, and the thin white lines are steps of 0.5 rage per second. The white dotted box is 5 to 10% hit, where most warriors will be.
+</p>
+</div>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:unnamed-chunk-36">Table 4.2: </span>Rage per second left for Heroic Strike in today’s Forever, after the 7.4 that Bloodthirst and Whirlwind use, at 2000 attack power.</caption>
+<thead><tr class="header">
+<th align="left">Hit from gear</th>
+<th align="left">15% crit</th>
+<th align="left">30% crit</th>
+<th align="left">45% crit</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">0%</td>
+<td align="left">0.21</td>
+<td align="left">1.23</td>
+<td align="left">1.85</td>
+</tr>
+<tr class="even">
+<td align="left">5%</td>
+<td align="left">0.64</td>
+<td align="left">1.60</td>
+<td align="left">2.36</td>
+</tr>
+<tr class="odd">
+<td align="left">7.5%</td>
+<td align="left">0.84</td>
+<td align="left">1.83</td>
+<td align="left">2.55</td>
+</tr>
+<tr class="even">
+<td align="left">10%</td>
+<td align="left">0.92</td>
+<td align="left">1.98</td>
+<td align="left">2.66</td>
+</tr>
+</tbody>
+</table></div>
+<p>With any gear in our range, you have rage to spare for Heroic Strike, and both stats add to it. At 30% crit, going from no hit to 10% adds 0.75 rage per second. At 7.5% hit, going from 15% to 45% crit adds 1.70.</p>
+<p>The crit rule doesn’t make hit worth more, though. With no crit bonus, the same 10% of hit adds 0.78. That’s the attack table: your crit chance is a share of <em>all</em> your swings, so more hit turns misses into normal hits, not into crits (until you reach the ceiling in Step 4).</p>
+<p>Figure <a href="rage-on-crit.html#fig:crit-map-pick">4.3</a> puts your own gear on the map. Set your crit and hit with the sliders: a red ring marks your gear on both maps, and the line above reads out your rage per second in each game.</p>
+<div class="figure">
+<span style="display:block;" id="fig:crit-map-pick"></span>
+<div class="plotly html-widget html-fill-item" id="htmlwidget-8f836166d559454ecd73" style="width:100%;height:528px;"></div>
+<script type="application/json" data-for="htmlwidget-8f836166d559454ecd73">{"x":{"visdat":{"664469b323ff":["function () ","plotlyVisDat"]},"cur_data":"664469b323ff","attrs":{"664469b323ff":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"heatmap","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"z":[[7.6093194444444592,8.0057246666666817,8.3976614444444611,8.6337032222222394,8.8897295555555722,9.0521965555555735,9.2498414444444634],[7.8292673333333491,8.2151235555555715,8.4856465555555722,8.8275152222222406,9.0888256666666845,9.3208031111111307,9.4800977777777984],[8.0354444444444617,8.4017728888889067,8.6539474444444622,9.0029907777777964,9.3242413333333527,9.5636626666666871,9.7627970000000222],[8.2441682222222408,8.60680111111113,8.9127578888889065,9.2280208888889081,9.5323647777777989,9.7816611111111325,9.9450518888889103],[8.3233583333333527,8.6662241111111307,9.0415938888889098,9.3793063333333553,9.6065497777777988,9.922766888888912,10.05938666666669],[8.4198902222222429,8.8250708888889093,9.1500268888889096,9.460619333333355,9.7842698888889128,10.000085111111135,10.215496111111134],[8.5591262222222433,8.9188708888889092,9.2507597777777999,9.4804884444444664,9.7974191111111342,10.035771555555581,10.298381111111135]],"xaxis":"x","yaxis":"y","colorscale":[[0,"#f8f1e9"],[0.14285714285714285,"#eedcc6"],[0.2857142857142857,"#e2c39f"],[0.42857142857142855,"#c69b6d"],[0.5714285714285714,"#b27d4c"],[0.71428571428571419,"#8f5a2a"],[0.8571428571428571,"#6b3f1c"],[1,"#4a2a12"]],"zmin":4.7383880026110887,"zmax":12.056904285536854,"zsmooth":"best","showscale":false,"colorbar":{"title":{"text":"Rage per<br>second"},"thickness":14,"len":0.59999999999999998,"y":0.56000000000000005},"hovertemplate":"Forever<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.2f} rage per second<extra><\/extra>","inherit":true},"664469b323ff.1":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"contour","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"z":[[7.6093194444444592,8.0057246666666817,8.3976614444444611,8.6337032222222394,8.8897295555555722,9.0521965555555735,9.2498414444444634],[7.8292673333333491,8.2151235555555715,8.4856465555555722,8.8275152222222406,9.0888256666666845,9.3208031111111307,9.4800977777777984],[8.0354444444444617,8.4017728888889067,8.6539474444444622,9.0029907777777964,9.3242413333333527,9.5636626666666871,9.7627970000000222],[8.2441682222222408,8.60680111111113,8.9127578888889065,9.2280208888889081,9.5323647777777989,9.7816611111111325,9.9450518888889103],[8.3233583333333527,8.6662241111111307,9.0415938888889098,9.3793063333333553,9.6065497777777988,9.922766888888912,10.05938666666669],[8.4198902222222429,8.8250708888889093,9.1500268888889096,9.460619333333355,9.7842698888889128,10.000085111111135,10.215496111111134],[8.5591262222222433,8.9188708888889092,9.2507597777777999,9.4804884444444664,9.7974191111111342,10.035771555555581,10.298381111111135]],"xaxis":"x","yaxis":"y","contours":{"coloring":"none","start":5,"end":14,"size":0.5},"line":{"color":"white","width":0.59999999999999998},"showscale":false,"hoverinfo":"skip","inherit":true},"664469b323ff.2":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"heatmap","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"z":[[6.7517416431038049,7.1983323570104449,7.6037540177503402,8.0529216192119417,8.1023138030142459,8.2155302210973851,8.2361350493426482],[6.9781600343630936,7.4342713624094934,7.8508141835526315,8.1975434917522563,8.5312248777429378,8.5730077465071002,8.6707404518741917],[7.2075683134357735,7.6882523799033606,8.0700520036627648,8.5169832365595166,8.8581551154533553,8.9893810945665749,9.0994237844142507],[7.461107452309113,7.884712827631021,8.2872069230955638,8.6774213094918764,9.0574731071809129,9.3329004021024602,9.4014186088874592],[7.6505517571459869,8.0735201297522217,8.4588332151212278,8.8375352650155357,9.1624353600570103,9.5555033103155544,9.7020592686560043],[7.7608776021512984,8.2040518031380039,8.5614816498614132,8.9056142086130361,9.3314621219476255,9.6516406375277111,9.9301166052681467],[7.9139406741968337,8.2756213364357905,8.7283245796125506,9.0240488626488666,9.4152797090014637,9.784450230363646,10.075860444319158]],"xaxis":"x2","yaxis":"y2","colorscale":[[0,"#f8f1e9"],[0.14285714285714285,"#eedcc6"],[0.2857142857142857,"#e2c39f"],[0.42857142857142855,"#c69b6d"],[0.5714285714285714,"#b27d4c"],[0.71428571428571419,"#8f5a2a"],[0.8571428571428571,"#6b3f1c"],[1,"#4a2a12"]],"zmin":4.7383880026110887,"zmax":12.056904285536854,"zsmooth":"best","showscale":true,"colorbar":{"title":{"text":"Rage per<br>second"},"thickness":14,"len":0.59999999999999998,"y":0.56000000000000005},"hovertemplate":"Classic<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.2f} rage per second<extra><\/extra>","inherit":true},"664469b323ff.3":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"contour","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"z":[[6.7517416431038049,7.1983323570104449,7.6037540177503402,8.0529216192119417,8.1023138030142459,8.2155302210973851,8.2361350493426482],[6.9781600343630936,7.4342713624094934,7.8508141835526315,8.1975434917522563,8.5312248777429378,8.5730077465071002,8.6707404518741917],[7.2075683134357735,7.6882523799033606,8.0700520036627648,8.5169832365595166,8.8581551154533553,8.9893810945665749,9.0994237844142507],[7.461107452309113,7.884712827631021,8.2872069230955638,8.6774213094918764,9.0574731071809129,9.3329004021024602,9.4014186088874592],[7.6505517571459869,8.0735201297522217,8.4588332151212278,8.8375352650155357,9.1624353600570103,9.5555033103155544,9.7020592686560043],[7.7608776021512984,8.2040518031380039,8.5614816498614132,8.9056142086130361,9.3314621219476255,9.6516406375277111,9.9301166052681467],[7.9139406741968337,8.2756213364357905,8.7283245796125506,9.0240488626488666,9.4152797090014637,9.784450230363646,10.075860444319158]],"xaxis":"x2","yaxis":"y2","contours":{"coloring":"none","start":5,"end":14,"size":0.5},"line":{"color":"white","width":0.59999999999999998},"showscale":false,"hoverinfo":"skip","inherit":true},"664469b323ff.4":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter","mode":"markers","x":30,"y":7.5,"xaxis":"x","yaxis":"y","hoverinfo":"skip","marker":{"symbol":"circle-open","size":18,"color":"#d1312a","line":{"width":3}},"inherit":true},"664469b323ff.5":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter","mode":"markers","x":30,"y":7.5,"xaxis":"x2","yaxis":"y2","hoverinfo":"skip","marker":{"symbol":"circle-open","size":18,"color":"#d1312a","line":{"width":3}},"inherit":true}},"layout":{"margin":{"b":10,"l":60,"t":10,"r":10},"xaxis":{"domain":[0,0.41999999999999998],"automargin":true,"anchor":"y","title":"Crit (%)","range":[15,45]},"xaxis2":{"domain":[0.47999999999999998,0.90000000000000002],"anchor":"y2","title":"Crit (%)","range":[15,45]},"yaxis":{"domain":[0.23999999999999999,0.82000000000000006],"automargin":true,"anchor":"x","title":"Hit from gear (%)","range":[0,15]},"yaxis2":{"domain":[0.23999999999999999,0.82000000000000006],"anchor":"x2","title":"","range":[0,15]},"shapes":[{"type":"line","xref":"x","yref":"y","x0":15,"x1":45,"y0":5,"y1":5,"line":{"color":"white","width":1.5,"dash":"dot"}},{"type":"line","xref":"x","yref":"y","x0":15,"x1":45,"y0":10,"y1":10,"line":{"color":"white","width":1.5,"dash":"dot"}},{"type":"line","xref":"x2","yref":"y2","x0":15,"x1":45,"y0":5,"y1":5,"line":{"color":"white","width":1.5,"dash":"dot"}},{"type":"line","xref":"x2","yref":"y2","x0":15,"x1":45,"y0":10,"y1":10,"line":{"color":"white","width":1.5,"dash":"dot"}}],"annotations":[{"text":"<b>Forever<\/b>","x":0.20999999999999999,"y":0.82000000000000006,"xref":"paper","yref":"paper","showarrow":false,"xanchor":"center","yanchor":"bottom"},{"text":"<b>Classic<\/b>","x":0.68999999999999995,"y":0.82000000000000006,"xref":"paper","yref":"paper","showarrow":false,"xanchor":"center","yanchor":"bottom"},{"text":"","x":0,"y":1,"xref":"paper","yref":"paper","showarrow":false,"xanchor":"left","yanchor":"top","align":"left","font":{"size":13}}],"showlegend":false,"sliders":[{"active":3,"currentvalue":{"prefix":"Crit: ","suffix":"%"},"steps":[{"method":"skip","label":"15","args":[]},{"method":"skip","label":"20","args":[]},{"method":"skip","label":"25","args":[]},{"method":"skip","label":"30","args":[]},{"method":"skip","label":"35","args":[]},{"method":"skip","label":"40","args":[]},{"method":"skip","label":"45","args":[]}],"x":0,"len":0.42999999999999999,"y":0.089999999999999997,"pad":{"t":0}},{"active":3,"currentvalue":{"prefix":"Hit from gear: ","suffix":"%"},"steps":[{"method":"skip","label":"0","args":[]},{"method":"skip","label":"2.5","args":[]},{"method":"skip","label":"5","args":[]},{"method":"skip","label":"7.5","args":[]},{"method":"skip","label":"10","args":[]},{"method":"skip","label":"12.5","args":[]},{"method":"skip","label":"15","args":[]}],"x":0.47999999999999998,"len":0.42999999999999999,"y":0.089999999999999997,"pad":{"t":0}}],"scene":{"zaxis":{"title":[]}},"hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"colorbar":{"title":{"text":"Rage per<br>second"},"ticklen":2,"thickness":14,"len":0.59999999999999998,"y":0.56000000000000005},"colorscale":[[0,"#f8f1e9"],[0.14285714285714285,"#eedcc6"],[0.2857142857142857,"#e2c39f"],[0.42857142857142855,"#c69b6d"],[0.5714285714285714,"#b27d4c"],[0.71428571428571419,"#8f5a2a"],[0.8571428571428571,"#6b3f1c"],[1,"#4a2a12"]],"showscale":false,"type":"heatmap","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"z":[[7.6093194444444592,8.0057246666666817,8.3976614444444611,8.6337032222222394,8.8897295555555722,9.0521965555555735,9.2498414444444634],[7.8292673333333491,8.2151235555555715,8.4856465555555722,8.8275152222222406,9.0888256666666845,9.3208031111111307,9.4800977777777984],[8.0354444444444617,8.4017728888889067,8.6539474444444622,9.0029907777777964,9.3242413333333527,9.5636626666666871,9.7627970000000222],[8.2441682222222408,8.60680111111113,8.9127578888889065,9.2280208888889081,9.5323647777777989,9.7816611111111325,9.9450518888889103],[8.3233583333333527,8.6662241111111307,9.0415938888889098,9.3793063333333553,9.6065497777777988,9.922766888888912,10.05938666666669],[8.4198902222222429,8.8250708888889093,9.1500268888889096,9.460619333333355,9.7842698888889128,10.000085111111135,10.215496111111134],[8.5591262222222433,8.9188708888889092,9.2507597777777999,9.4804884444444664,9.7974191111111342,10.035771555555581,10.298381111111135]],"xaxis":"x","yaxis":"y","zmin":4.7383880026110887,"zmax":12.056904285536854,"zsmooth":"best","hovertemplate":"Forever<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.2f} rage per second<extra><\/extra>","frame":null},{"colorbar":{"title":"","ticklen":2},"colorscale":[["0","rgba(68,1,84,1)"],["0.0416666666666666","rgba(70,19,97,1)"],["0.0833333333333334","rgba(72,32,111,1)"],["0.125","rgba(71,45,122,1)"],["0.166666666666667","rgba(68,58,128,1)"],["0.208333333333333","rgba(64,70,135,1)"],["0.25","rgba(60,82,138,1)"],["0.291666666666667","rgba(56,93,140,1)"],["0.333333333333333","rgba(49,104,142,1)"],["0.375","rgba(46,114,142,1)"],["0.416666666666667","rgba(42,123,142,1)"],["0.458333333333334","rgba(38,133,141,1)"],["0.5","rgba(37,144,140,1)"],["0.541666666666667","rgba(33,154,138,1)"],["0.583333333333333","rgba(39,164,133,1)"],["0.625","rgba(47,174,127,1)"],["0.666666666666667","rgba(53,183,121,1)"],["0.708333333333333","rgba(79,191,110,1)"],["0.75","rgba(98,199,98,1)"],["0.791666666666667","rgba(119,207,85,1)"],["0.833333333333333","rgba(147,214,70,1)"],["0.875","rgba(172,220,52,1)"],["0.916666666666667","rgba(199,225,42,1)"],["0.958333333333333","rgba(226,228,40,1)"],["1","rgba(253,231,37,1)"]],"showscale":false,"type":"contour","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"z":[[7.6093194444444592,8.0057246666666817,8.3976614444444611,8.6337032222222394,8.8897295555555722,9.0521965555555735,9.2498414444444634],[7.8292673333333491,8.2151235555555715,8.4856465555555722,8.8275152222222406,9.0888256666666845,9.3208031111111307,9.4800977777777984],[8.0354444444444617,8.4017728888889067,8.6539474444444622,9.0029907777777964,9.3242413333333527,9.5636626666666871,9.7627970000000222],[8.2441682222222408,8.60680111111113,8.9127578888889065,9.2280208888889081,9.5323647777777989,9.7816611111111325,9.9450518888889103],[8.3233583333333527,8.6662241111111307,9.0415938888889098,9.3793063333333553,9.6065497777777988,9.922766888888912,10.05938666666669],[8.4198902222222429,8.8250708888889093,9.1500268888889096,9.460619333333355,9.7842698888889128,10.000085111111135,10.215496111111134],[8.5591262222222433,8.9188708888889092,9.2507597777777999,9.4804884444444664,9.7974191111111342,10.035771555555581,10.298381111111135]],"xaxis":"x","yaxis":"y","contours":{"coloring":"none","start":5,"end":14,"size":0.5},"line":{"color":"white","width":0.59999999999999998},"hoverinfo":"skip","frame":null},{"colorbar":{"title":{"text":"Rage per<br>second"},"ticklen":2,"thickness":14,"len":0.59999999999999998,"y":0.56000000000000005},"colorscale":[[0,"#f8f1e9"],[0.14285714285714285,"#eedcc6"],[0.2857142857142857,"#e2c39f"],[0.42857142857142855,"#c69b6d"],[0.5714285714285714,"#b27d4c"],[0.71428571428571419,"#8f5a2a"],[0.8571428571428571,"#6b3f1c"],[1,"#4a2a12"]],"showscale":true,"type":"heatmap","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"z":[[6.7517416431038049,7.1983323570104449,7.6037540177503402,8.0529216192119417,8.1023138030142459,8.2155302210973851,8.2361350493426482],[6.9781600343630936,7.4342713624094934,7.8508141835526315,8.1975434917522563,8.5312248777429378,8.5730077465071002,8.6707404518741917],[7.2075683134357735,7.6882523799033606,8.0700520036627648,8.5169832365595166,8.8581551154533553,8.9893810945665749,9.0994237844142507],[7.461107452309113,7.884712827631021,8.2872069230955638,8.6774213094918764,9.0574731071809129,9.3329004021024602,9.4014186088874592],[7.6505517571459869,8.0735201297522217,8.4588332151212278,8.8375352650155357,9.1624353600570103,9.5555033103155544,9.7020592686560043],[7.7608776021512984,8.2040518031380039,8.5614816498614132,8.9056142086130361,9.3314621219476255,9.6516406375277111,9.9301166052681467],[7.9139406741968337,8.2756213364357905,8.7283245796125506,9.0240488626488666,9.4152797090014637,9.784450230363646,10.075860444319158]],"xaxis":"x2","yaxis":"y2","zmin":4.7383880026110887,"zmax":12.056904285536854,"zsmooth":"best","hovertemplate":"Classic<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.2f} rage per second<extra><\/extra>","frame":null},{"colorbar":{"title":"","ticklen":2},"colorscale":[["0","rgba(68,1,84,1)"],["0.0416666666666666","rgba(70,19,97,1)"],["0.0833333333333334","rgba(72,32,111,1)"],["0.125","rgba(71,45,122,1)"],["0.166666666666667","rgba(68,58,128,1)"],["0.208333333333333","rgba(64,70,135,1)"],["0.25","rgba(60,82,138,1)"],["0.291666666666667","rgba(56,93,140,1)"],["0.333333333333333","rgba(49,104,142,1)"],["0.375","rgba(46,114,142,1)"],["0.416666666666667","rgba(42,123,142,1)"],["0.458333333333334","rgba(38,133,141,1)"],["0.5","rgba(37,144,140,1)"],["0.541666666666667","rgba(33,154,138,1)"],["0.583333333333333","rgba(39,164,133,1)"],["0.625","rgba(47,174,127,1)"],["0.666666666666667","rgba(53,183,121,1)"],["0.708333333333333","rgba(79,191,110,1)"],["0.75","rgba(98,199,98,1)"],["0.791666666666667","rgba(119,207,85,1)"],["0.833333333333333","rgba(147,214,70,1)"],["0.875","rgba(172,220,52,1)"],["0.916666666666667","rgba(199,225,42,1)"],["0.958333333333333","rgba(226,228,40,1)"],["1","rgba(253,231,37,1)"]],"showscale":false,"type":"contour","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"z":[[6.7517416431038049,7.1983323570104449,7.6037540177503402,8.0529216192119417,8.1023138030142459,8.2155302210973851,8.2361350493426482],[6.9781600343630936,7.4342713624094934,7.8508141835526315,8.1975434917522563,8.5312248777429378,8.5730077465071002,8.6707404518741917],[7.2075683134357735,7.6882523799033606,8.0700520036627648,8.5169832365595166,8.8581551154533553,8.9893810945665749,9.0994237844142507],[7.461107452309113,7.884712827631021,8.2872069230955638,8.6774213094918764,9.0574731071809129,9.3329004021024602,9.4014186088874592],[7.6505517571459869,8.0735201297522217,8.4588332151212278,8.8375352650155357,9.1624353600570103,9.5555033103155544,9.7020592686560043],[7.7608776021512984,8.2040518031380039,8.5614816498614132,8.9056142086130361,9.3314621219476255,9.6516406375277111,9.9301166052681467],[7.9139406741968337,8.2756213364357905,8.7283245796125506,9.0240488626488666,9.4152797090014637,9.784450230363646,10.075860444319158]],"xaxis":"x2","yaxis":"y2","contours":{"coloring":"none","start":5,"end":14,"size":0.5},"line":{"color":"white","width":0.59999999999999998},"hoverinfo":"skip","frame":null},{"type":"scatter","mode":"markers","x":[30],"y":[7.5],"xaxis":"x","yaxis":"y","hoverinfo":"skip","marker":{"color":"#d1312a","symbol":"circle-open","size":18,"line":{"color":"rgba(148,103,189,1)","width":3}},"error_y":{"color":"rgba(148,103,189,1)"},"error_x":{"color":"rgba(148,103,189,1)"},"line":{"color":"rgba(148,103,189,1)"},"frame":null},{"type":"scatter","mode":"markers","x":[30],"y":[7.5],"xaxis":"x2","yaxis":"y2","hoverinfo":"skip","marker":{"color":"#d1312a","symbol":"circle-open","size":18,"line":{"color":"rgba(140,86,75,1)","width":3}},"error_y":{"color":"rgba(140,86,75,1)"},"error_x":{"color":"rgba(140,86,75,1)"},"line":{"color":"rgba(140,86,75,1)"},"frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":{"render":[{"code":"\n    function(el, x, d) {\n      var state = {c: d.c0, h: d.h0};\n      function update() {\n        var ci = d.crits.indexOf(state.c), hi = d.hits.indexOf(state.h);\n        var parts = d.models.map(function(m, k) {\n          var v = d.z[k][hi][ci];\n          return m + ' <b>' + v.toFixed(2) + '<\/b>';\n        });\n        var ann = el.layout.annotations.slice();\n        ann[ann.length - 1] = Object.assign({}, ann[ann.length - 1], {text: '<b>Your rage per second<\/b> at ' + state.c + '% crit and ' + state.h + '% hit<br>' +\n          parts.join(' &#183; ')});\n        var xs = d.markers.map(function() { return [state.c]; }), ys = d.markers.map(function() { return [state.h]; });\n        Plotly.update(el, {x: xs, y: ys}, {annotations: ann}, d.markers);\n      }\n      el.on('plotly_sliderchange', function(e) {\n        var v = parseFloat(e.step.label);\n        if (e.slider._index === 0) state.c = v; else state.h = v;\n        update();\n      });\n      update();\n    }","data":{"c0":30,"h0":7.5,"crits":[15,20,25,30,35,40,45],"hits":[0,2.5,5,7.5,10,12.5,15],"models":["Forever","Classic"],"z":[[[7.6093194444444592,8.0057246666666817,8.3976614444444611,8.6337032222222394,8.8897295555555722,9.0521965555555735,9.2498414444444634],[7.8292673333333491,8.2151235555555715,8.4856465555555722,8.8275152222222406,9.0888256666666845,9.3208031111111307,9.4800977777777984],[8.0354444444444617,8.4017728888889067,8.6539474444444622,9.0029907777777964,9.3242413333333527,9.5636626666666871,9.7627970000000222],[8.2441682222222408,8.60680111111113,8.9127578888889065,9.2280208888889081,9.5323647777777989,9.7816611111111325,9.9450518888889103],[8.3233583333333527,8.6662241111111307,9.0415938888889098,9.3793063333333553,9.6065497777777988,9.922766888888912,10.05938666666669],[8.4198902222222429,8.8250708888889093,9.1500268888889096,9.460619333333355,9.7842698888889128,10.000085111111135,10.215496111111134],[8.5591262222222433,8.9188708888889092,9.2507597777777999,9.4804884444444664,9.7974191111111342,10.035771555555581,10.298381111111135]],[[6.7517416431038049,7.1983323570104449,7.6037540177503402,8.0529216192119417,8.1023138030142459,8.2155302210973851,8.2361350493426482],[6.9781600343630936,7.4342713624094934,7.8508141835526315,8.1975434917522563,8.5312248777429378,8.5730077465071002,8.6707404518741917],[7.2075683134357735,7.6882523799033606,8.0700520036627648,8.5169832365595166,8.8581551154533553,8.9893810945665749,9.0994237844142507],[7.461107452309113,7.884712827631021,8.2872069230955638,8.6774213094918764,9.0574731071809129,9.3329004021024602,9.4014186088874592],[7.6505517571459869,8.0735201297522217,8.4588332151212278,8.8375352650155357,9.1624353600570103,9.5555033103155544,9.7020592686560043],[7.7608776021512984,8.2040518031380039,8.5614816498614132,8.9056142086130361,9.3314621219476255,9.6516406375277111,9.9301166052681467],[7.9139406741968337,8.2756213364357905,8.7283245796125506,9.0240488626488666,9.4152797090014637,9.784450230363646,10.075860444319158]]],"markers":[4,5]}}]}}</script><p class="caption">
+Figure 4.3: Figure <a href="rage-on-crit.html#fig:crit-contour">4.2</a> with your gear on it. Move the crit and hit sliders, and the red ring moves on both maps, while the line above reads out your rage per second in each game. At 2000 attack power.
+</p>
+</div>
+</div>
+<div id="step-4-attack-power-doesnt-matter-and-theres-a-ceiling" class="section level2" number="4.5">
+<h2>
+<span class="header-section-number">4.5</span> Step 4: attack power doesn’t matter, and there’s a ceiling<a class="anchor" aria-label="anchor" href="#step-4-attack-power-doesnt-matter-and-theres-a-ceiling"><i class="fas fa-link"></i></a>
+</h2>
+<div id="attack-power" class="section level3" number="4.5.1">
+<h3>
+<span class="header-section-number">4.5.1</span> Attack power<a class="anchor" aria-label="anchor" href="#attack-power"><i class="fas fa-link"></i></a>
+</h3>
+<p>In Classic, rage came from damage, so attack power gave you rage too. In Forever, rage per swing doesn’t depend on damage at all, and the crit rule doesn’t change that: a crit gives twice the <em>rage</em> of a normal swing, not rage based on its damage. Figure <a href="rage-on-crit.html#fig:crit-ap">4.4</a> shows it.</p>
+<div class="figure">
+<span style="display:block;" id="fig:crit-ap"></span>
+<img src="marrow_eternal_compendium_files/figure-html/crit-ap-1.png" alt="Rage per second for every combination of attack power and crit, at 7.5% hit. In Forever, the colour and the thin white lines (steps of 0.5 rage per second) run straight across: going from 1000 to 3000 attack power changes nothing, and only crit moves your rage. In Classic, rage climbs with attack power as well as crit, because it comes from damage." width="960"><p class="caption">
+Figure 4.4: Rage per second for every combination of attack power and crit, at 7.5% hit. In Forever, the colour and the thin white lines (steps of 0.5 rage per second) run straight across: going from 1000 to 3000 attack power changes nothing, and only crit moves your rage. In Classic, rage climbs with attack power as well as crit, because it comes from damage.
+</p>
+</div>
+<p>Across the whole grid, attack power moves Forever’s rage by 0.00 rage per second, which is to say not at all, and Classic’s by up to 4.1. This is why Forever’s rage can’t run away the way Classic’s did: in Classic, every upgrade made you hit harder, which gave you more rage, which let you hit harder again. In Forever, only crit and hit can give you more rage, and both run into a ceiling.</p>
+</div>
+<div id="the-ceiling" class="section level3" number="4.5.2">
+<h3>
+<span class="header-section-number">4.5.2</span> The ceiling<a class="anchor" aria-label="anchor" href="#the-ceiling"><i class="fas fa-link"></i></a>
+</h3>
+<p>Every line in Figure <a href="rage-on-crit.html#fig:crit-lines">4.1</a> flattens out after about 35 to 40% crit on the character sheet, Classic’s included. At 7.5% hit, today’s Forever gains 1.29 rage per second from 15% to 35% crit, and only 0.41 from 35% to 45%. That isn’t a rule anyone wrote. It comes from the attack table.</p>
+<p>Every white swing gets exactly one result from a single roll: a miss, a dodge, a glancing blow, a crit or a normal hit. Those shares have to add up to 100%. Against a level 63 boss, 40% of white swings are glancing blows, which can’t crit, so a white swing can crit at most</p>
+<p><span class="math display">\[
+c_{\max} \; = \; 1 \; - \; \text{miss} \; - \; \text{dodge} \; - \; \underbrace{0.40}_{\text{glancing}}
+\]</span></p>
+<p>of the time. Past that, more crit doesn’t give a single extra crit on a white swing, so it gives no more rage either. Since the boss takes 4.8% off your crit first, your character sheet reaches the ceiling at about 4.8% above it.</p>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:unnamed-chunk-37">Table 4.3: </span>The most a white swing can crit against a level 63 boss, at each level of hit. The off hand has more room, because Furious Precision gives it 10% more hit.</caption>
+<thead><tr class="header">
+<th align="left">Hit from gear</th>
+<th align="left">Main hand</th>
+<th align="left">Off hand</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">0%</td>
+<td align="left">26.5%</td>
+<td align="left">36.5%</td>
+</tr>
+<tr class="even">
+<td align="left">5%</td>
+<td align="left">31.5%</td>
+<td align="left">41.5%</td>
+</tr>
+<tr class="odd">
+<td align="left">7.5%</td>
+<td align="left">34%</td>
+<td align="left">44%</td>
+</tr>
+<tr class="even">
+<td align="left">10%</td>
+<td align="left">36.5%</td>
+<td align="left">46.5%</td>
+</tr>
+<tr class="odd">
+<td align="left">15%</td>
+<td align="left">41.5%</td>
+<td align="left">51.5%</td>
+</tr>
+</tbody>
+</table></div>
+<p>With 7.5% hit, the main hand can’t crit more than 34% of the time (about 38.8% on your character sheet), and the ceiling moves up with hit: every 1% of hit gives 1% more room for crits. So Forever’s rage already has a cap. It’s set by the attack table, not by the crit rule, and it sits near the top of the gear we expect.</p>
+</div>
+</div>
+<div id="step-5-how-it-feels" class="section level2" number="4.6">
+<h2>
+<span class="header-section-number">4.6</span> Step 5: how it feels<a class="anchor" aria-label="anchor" href="#step-5-how-it-feels"><i class="fas fa-link"></i></a>
+</h2>
+<p>Averages hide something every Fury warrior knows: rage comes in streaks. You can get four Heroic Strikes in a row, then none for a minute. Heroic Strikes per minute can’t tell those two apart, so we’ll look at the <strong>time between one Heroic Strike and the next</strong>. (The <em>average</em> time between them is just 60 divided by the number per minute, so it tells us nothing new. What we need is how spread out those waits are.)</p>
+<p>We’ll use one number for the bad streaks: the <strong>1-in-10 wait</strong>, the wait that 1 in 10 gaps between Heroic Strikes is longer than. If it’s 20 seconds, then 9 times out of 10, your next Heroic Strike comes within 20 seconds of the last one.</p>
+<div class="figure">
+<span style="display:block;" id="fig:crit-p90"></span>
+<img src="marrow_eternal_compendium_files/figure-html/crit-p90-1.png" alt="The long waits: 1 in 10 gaps between Heroic Strikes is longer than this, for every combination of crit and hit, at 2000 attack power. Darker means longer droughts (waits of 60 seconds or more all share the darkest colour)." width="960"><p class="caption">
+Figure 4.5: The long waits: 1 in 10 gaps between Heroic Strikes is longer than this, for every combination of crit and hit, at 2000 attack power. Darker means longer droughts (waits of 60 seconds or more all share the darkest colour).
+</p>
+</div>
+<p>Figure <a href="rage-on-crit.html#fig:crit-p90-3d">4.6</a> shows the same thing in 3D, with attack power on the slider. Here the height and colour are the 1-in-10 wait, so higher and darker is worse, and the contour lines underneath are steps of 10 seconds. Forever’s waits don’t change with attack power, but Classic’s fall as attack power climbs, because more damage means more rage.</p>
+<div class="figure">
+<span style="display:block;" id="fig:crit-p90-3d"></span>
+<div class="plotly html-widget html-fill-item" id="htmlwidget-0d7db73d03839427d3b7" style="width:100%;height:576px;"></div>
+<script type="application/json" data-for="htmlwidget-0d7db73d03839427d3b7">{"x":{"visdat":{"6644d757ebc":["function () ","plotlyVisDat"]},"cur_data":"6644d757ebc","attrs":{"6644d757ebc":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"z":[[44.665000000000049,27.597999999999963,19.153999999999975,15.919999999999995,13.184000000000003,11.590000000000028,10.669999999999973],[40.484000000000002,25.002000000000031,18.488000000000014,15.550000000000011,13.007999999999994,10.899999999999983,9.6900000000000368],[35.810000000000002,22.760000000000012,17.975999999999921,14.606000000000027,11.610000000000003,10.670000000000012,9.0500000000000114],[34.099999999999994,22.241999999999969,16.887999999999991,13.704999999999956,11.449999999999989,9.5300000000000011,8.938000000000013],[29.718000000000011,19.914000000000016,15.453999999999972,12.25,10.840000000000032,9.0699999999999932,8.6599999999999966],[26.790000000000006,17.663000000000039,14.393000000000001,11.71999999999993,9.6159999999999961,8.930000000000005,8.3100000000000023],[20.712999999999965,16.876000000000001,13.349999999999994,11.46999999999999,9.4179999999999637,8.8800000000000114,7.3290000000000113]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene","name":"Forever","colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"cmin":0,"cmax":120,"showscale":false,"visible":false,"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005},"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Forever<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","inherit":true},"6644d757ebc.1":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"z":[[120,120,120,97.107692307692673,98.799486534068024,88.357875710145436,92.141333310635986],[120,120,120,97.576121980930083,65.769230769230717,71.69538461538481,62.695384615384569],[120,120,120,94.81538461538463,59.68933268257333,55.503118214589918,55.494634623088992],[120,120,120,92.734615384615495,58.520769230769226,43.490265546475499,41.86433374564993],[120,120,120,73.918461538461543,51.415384615384568,35.649230769230762,33.437950561141122],[120,120,105.17307692307696,72.126923076923163,46.749230769230905,29.972307692307407,24.230769230769283],[120,120,96.796905935679092,53.575677265166611,37.602307692307775,27.357692307692247,22.015384615384733]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene2","name":"Classic","colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"cmin":0,"cmax":120,"showscale":true,"visible":false,"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005},"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Classic<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","inherit":true},"6644d757ebc.2":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"z":[[44.665000000000049,27.597999999999963,19.153999999999975,15.919999999999995,13.184000000000003,11.590000000000028,10.669999999999973],[40.484000000000002,25.002000000000031,18.488000000000014,15.550000000000011,13.007999999999994,10.899999999999983,9.6900000000000368],[35.810000000000002,22.760000000000012,17.975999999999921,14.606000000000027,11.610000000000003,10.670000000000012,9.0500000000000114],[34.099999999999994,22.241999999999969,16.887999999999991,13.704999999999956,11.449999999999989,9.5300000000000011,8.938000000000013],[29.718000000000011,19.914000000000016,15.453999999999972,12.25,10.840000000000032,9.0699999999999932,8.6599999999999966],[26.790000000000006,17.663000000000039,14.393000000000001,11.71999999999993,9.6159999999999961,8.930000000000005,8.3100000000000023],[20.712999999999965,16.876000000000001,13.349999999999994,11.46999999999999,9.4179999999999637,8.8800000000000114,7.3290000000000113]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene","name":"Forever","colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"cmin":0,"cmax":120,"showscale":false,"visible":false,"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005},"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Forever<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","inherit":true},"6644d757ebc.3":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"z":[[120,120,93.420000000000115,55.204615384615394,45.219999999999892,46.275068961110371,47.976923076923242],[120,120,76.345384615384589,48.957004160898059,36.253006680021997,36.649169676109018,36.4707692307692],[120,120,70.310536970235489,48.678461538461519,32.397692307692239,28.906153846154069,30.573076923077053],[120,118.86615384615412,69.481879308441734,47.203574090043787,31.472307692307641,24.143076923076986,23.146153846153766],[120,93.541538461538636,58.008461538461695,39.185815265151078,28.038461538461604,21.618461538461521,18.609230769230717],[120,78.720000000000041,48.12692307692366,35.690769230769256,23.653846153846189,19.306153846153901,14.33076923076942],[120,66.62076923076927,45.616153846153722,29.863846153846303,22.730769230769077,17.053846153846166,13.084615384615461]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene2","name":"Classic","colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"cmin":0,"cmax":120,"showscale":true,"visible":false,"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005},"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Classic<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","inherit":true},"6644d757ebc.4":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"z":[[44.665000000000049,27.597999999999963,19.153999999999975,15.919999999999995,13.184000000000003,11.590000000000028,10.669999999999973],[40.484000000000002,25.002000000000031,18.488000000000014,15.550000000000011,13.007999999999994,10.899999999999983,9.6900000000000368],[35.810000000000002,22.760000000000012,17.975999999999921,14.606000000000027,11.610000000000003,10.670000000000012,9.0500000000000114],[34.099999999999994,22.241999999999969,16.887999999999991,13.704999999999956,11.449999999999989,9.5300000000000011,8.938000000000013],[29.718000000000011,19.914000000000016,15.453999999999972,12.25,10.840000000000032,9.0699999999999932,8.6599999999999966],[26.790000000000006,17.663000000000039,14.393000000000001,11.71999999999993,9.6159999999999961,8.930000000000005,8.3100000000000023],[20.712999999999965,16.876000000000001,13.349999999999994,11.46999999999999,9.4179999999999637,8.8800000000000114,7.3290000000000113]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene","name":"Forever","colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"cmin":0,"cmax":120,"showscale":false,"visible":false,"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005},"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Forever<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","inherit":true},"6644d757ebc.5":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"z":[[120,78.009230769230939,49.880769230769388,33.623076923076837,28.548978161249099,27.655015273280735,27.415384615384639],[120,72.027875350197277,46.069577005297873,30.230769230769198,23.469230769230933,23.044615384615302,22.725086388376994],[111.84461538461535,69.334884697218499,39.021382873241862,25.968064200138855,19.993846153846206,19.673076923076877,17.861538461538544],[110.22280768056177,61.203736438835136,35.93221386526352,26.51538461538469,20.873861612656817,15.784615384615552,16.130769230769261],[100.29862995451037,52.25538461538472,33.553846153846116,23.261538461538521,18.163846153846265,13.1307692307692,13.084615384615319],[77.815384615384573,40.18876029106282,29.28461538461579,21.791538461538487,16.772307692307702,13.084615384615319,11.630769230769261],[62.983076923077121,36.235384615384689,24.99538461538458,19.264615384615333,14.653846153845961,11.873076923076887,11.007692307692366]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene2","name":"Classic","colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"cmin":0,"cmax":120,"showscale":true,"visible":false,"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005},"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Classic<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","inherit":true},"6644d757ebc.6":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"z":[[44.665000000000049,27.597999999999963,19.153999999999975,15.919999999999995,13.184000000000003,11.590000000000028,10.669999999999973],[40.484000000000002,25.002000000000031,18.488000000000014,15.550000000000011,13.007999999999994,10.899999999999983,9.6900000000000368],[35.810000000000002,22.760000000000012,17.975999999999921,14.606000000000027,11.610000000000003,10.670000000000012,9.0500000000000114],[34.099999999999994,22.241999999999969,16.887999999999991,13.704999999999956,11.449999999999989,9.5300000000000011,8.938000000000013],[29.718000000000011,19.914000000000016,15.453999999999972,12.25,10.840000000000032,9.0699999999999932,8.6599999999999966],[26.790000000000006,17.663000000000039,14.393000000000001,11.71999999999993,9.6159999999999961,8.930000000000005,8.3100000000000023],[20.712999999999965,16.876000000000001,13.349999999999994,11.46999999999999,9.4179999999999637,8.8800000000000114,7.3290000000000113]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene","name":"Forever","colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"cmin":0,"cmax":120,"showscale":false,"visible":false,"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005},"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Forever<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","inherit":true},"6644d757ebc.7":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"z":[[90.638739915868442,48.147487666498129,32.192307692307566,22.139999999999858,21.775384615384546,20.886923076923164,20.561538461538404],[78.299640447358257,46.491825638755834,28.689230769230829,21.438461538461365,16.781538461538553,16.430769230769108,15.784615384615449],[72.027425667573311,41.029333692369633,24.715384615384671,19.730769230769297,14.330769230769249,13.084615384615404,13.084615384615399],[63.079392620189324,35.383334941163184,23.884615384615408,19.107692307692311,13.5,11.967692307692388,11.653846153846189],[54.212307692307725,30.824615384615392,22.246008181671545,17.141538461538442,12.971538461538488,11.630769230769175,11.007692307692366],[39.456538155763774,24.507692307692331,19.197692307692371,13.726153846153945,11.630769230769374,11.007692307692366,10.384615384615401],[35.594575382059979,24.013846153846139,17.976923076922972,13.546153846153786,11.630769230769261,10.915384615384539,9.5538461538461661]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene2","name":"Classic","colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"cmin":0,"cmax":120,"showscale":true,"visible":false,"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005},"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Classic<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","inherit":true},"6644d757ebc.8":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"z":[[44.665000000000049,27.597999999999963,19.153999999999975,15.919999999999995,13.184000000000003,11.590000000000028,10.669999999999973],[40.484000000000002,25.002000000000031,18.488000000000014,15.550000000000011,13.007999999999994,10.899999999999983,9.6900000000000368],[35.810000000000002,22.760000000000012,17.975999999999921,14.606000000000027,11.610000000000003,10.670000000000012,9.0500000000000114],[34.099999999999994,22.241999999999969,16.887999999999991,13.704999999999956,11.449999999999989,9.5300000000000011,8.938000000000013],[29.718000000000011,19.914000000000016,15.453999999999972,12.25,10.840000000000032,9.0699999999999932,8.6599999999999966],[26.790000000000006,17.663000000000039,14.393000000000001,11.71999999999993,9.6159999999999961,8.930000000000005,8.3100000000000023],[20.712999999999965,16.876000000000001,13.349999999999994,11.46999999999999,9.4179999999999637,8.8800000000000114,7.3290000000000113]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene","name":"Forever","colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"cmin":0,"cmax":120,"showscale":false,"visible":true,"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005},"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Forever<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","inherit":true},"6644d757ebc.9":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"z":[[47.456778077690686,31.072538034489053,23.044615384615369,16.407692307692344,14.953846153846168,13.707692307692412,13.707692307692355],[44.6651127593463,29.907692307692287,21.184615384615284,15.572307692307689,12.738461538461525,12.461538461538566,11.769230769230717],[42.572307692307632,24.623076923076923,18.886153846153526,13.199999999999648,11.630769230769261,11.630769230769175,11.007692307692366],[35.862940153470348,24.507692307692366,18.484615384615296,13.636153846153924,11.630769230769261,11.007692307692306,11.007692307692253],[30.623076923077008,21.985384615384518,15.25507099150559,12.253846153846155,11.206153846153773,10.38461538461533,9.5538461538461092],[25.753846153846062,19.107692307692332,13.947692307692279,12.253846153846126,10.776923076923083,9.5538461538462798,8.9307692307692434],[23.769230769230756,17.653846153846089,12.76785897264693,11.630769230769246,10.384615384615472,8.9307692307693287,8.3076923076923777]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene2","name":"Classic","colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"cmin":0,"cmax":120,"showscale":true,"visible":true,"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005},"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Classic<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","inherit":true},"6644d757ebc.10":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"z":[[44.665000000000049,27.597999999999963,19.153999999999975,15.919999999999995,13.184000000000003,11.590000000000028,10.669999999999973],[40.484000000000002,25.002000000000031,18.488000000000014,15.550000000000011,13.007999999999994,10.899999999999983,9.6900000000000368],[35.810000000000002,22.760000000000012,17.975999999999921,14.606000000000027,11.610000000000003,10.670000000000012,9.0500000000000114],[34.099999999999994,22.241999999999969,16.887999999999991,13.704999999999956,11.449999999999989,9.5300000000000011,8.938000000000013],[29.718000000000011,19.914000000000016,15.453999999999972,12.25,10.840000000000032,9.0699999999999932,8.6599999999999966],[26.790000000000006,17.663000000000039,14.393000000000001,11.71999999999993,9.6159999999999961,8.930000000000005,8.3100000000000023],[20.712999999999965,16.876000000000001,13.349999999999994,11.46999999999999,9.4179999999999637,8.8800000000000114,7.3290000000000113]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene","name":"Forever","colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"cmin":0,"cmax":120,"showscale":false,"visible":false,"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005},"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Forever<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","inherit":true},"6644d757ebc.11":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"z":[[33.983076923076929,24.507692307692309,17.390769230769223,12.369230769230814,12.032307692307587,12,11.630769230769261],[30.0957280665178,20.967692307692289,16.407692307692329,12.64482064555915,11.261538461538402,11.007692307692366,11.007692307692366],[29.284615384615364,20.397692307692253,13.846153846153811,12.253846153846098,11.007692307692253,10.384615384615472,9.5884615384614449],[24.489230769230673,18.380769230769157,13.292307692307634,11.630769230769261,10.453846153845973,9.5538461538461661,9.2999999999999972],[22.546153846153913,16.416923076923254,12.849230769230727,11.630769230769175,10.17692307692306,8.9307692307692719,8.3076923076923777],[20.100000000000023,13.499999999999943,12.253846153846151,10.961538461538378,9.5538461538461661,8.7182410776184991,7.4769230769230717],[17.653846153846075,12.876923076923049,11.630769230769261,10.17692307692306,8.9307692307692719,8.1230769230768605,6.8538461538461775]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene2","name":"Classic","colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"cmin":0,"cmax":120,"showscale":true,"visible":false,"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005},"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Classic<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","inherit":true},"6644d757ebc.12":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"z":[[44.665000000000049,27.597999999999963,19.153999999999975,15.919999999999995,13.184000000000003,11.590000000000028,10.669999999999973],[40.484000000000002,25.002000000000031,18.488000000000014,15.550000000000011,13.007999999999994,10.899999999999983,9.6900000000000368],[35.810000000000002,22.760000000000012,17.975999999999921,14.606000000000027,11.610000000000003,10.670000000000012,9.0500000000000114],[34.099999999999994,22.241999999999969,16.887999999999991,13.704999999999956,11.449999999999989,9.5300000000000011,8.938000000000013],[29.718000000000011,19.914000000000016,15.453999999999972,12.25,10.840000000000032,9.0699999999999932,8.6599999999999966],[26.790000000000006,17.663000000000039,14.393000000000001,11.71999999999993,9.6159999999999961,8.930000000000005,8.3100000000000023],[20.712999999999965,16.876000000000001,13.349999999999994,11.46999999999999,9.4179999999999637,8.8800000000000114,7.3290000000000113]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene","name":"Forever","colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"cmin":0,"cmax":120,"showscale":false,"visible":false,"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005},"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Forever<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","inherit":true},"6644d757ebc.13":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"z":[[24.623076923076894,18.086389752090042,13.361538461538203,11.630769230769261,11.007692307692253,11.007692307692253,10.38461538461538],[23.667692307692246,17.030769230769238,12.581360113025076,11.072307692307803,10.176923076923032,9.5538461538461661,9.5538461538461661],[21.810000000000024,14.953846153846143,12.253846153846169,10.541538461538437,9.5538461538461661,8.9307692307692719,8.9307692307692719],[19.730769230769248,13.698461538461533,11.750769230769032,10.259999999999909,9.1223076923076256,8.307692307692264,8.3076923076923777],[17.653846153846175,12.876923076923021,11.399999999999977,9.971538461538465,8.9307692307692719,7.4769230769231854,7.4584615384615018],[14.953846153846117,12.233076923076974,10.199999999999989,9.5538461538461661,8.4923076923075946,7.4769230769230433,6.8538461538461775],[12.876923076923092,11.884615384615337,10.17692307692306,9.4654555729958272,7.6061538461537932,7.1076923076923633,6.5735609498304077]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene2","name":"Classic","colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"cmin":0,"cmax":120,"showscale":true,"visible":false,"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005},"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Classic<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","inherit":true},"6644d757ebc.14":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"z":[[44.665000000000049,27.597999999999963,19.153999999999975,15.919999999999995,13.184000000000003,11.590000000000028,10.669999999999973],[40.484000000000002,25.002000000000031,18.488000000000014,15.550000000000011,13.007999999999994,10.899999999999983,9.6900000000000368],[35.810000000000002,22.760000000000012,17.975999999999921,14.606000000000027,11.610000000000003,10.670000000000012,9.0500000000000114],[34.099999999999994,22.241999999999969,16.887999999999991,13.704999999999956,11.449999999999989,9.5300000000000011,8.938000000000013],[29.718000000000011,19.914000000000016,15.453999999999972,12.25,10.840000000000032,9.0699999999999932,8.6599999999999966],[26.790000000000006,17.663000000000039,14.393000000000001,11.71999999999993,9.6159999999999961,8.930000000000005,8.3100000000000023],[20.712999999999965,16.876000000000001,13.349999999999994,11.46999999999999,9.4179999999999637,8.8800000000000114,7.3290000000000113]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene","name":"Forever","colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"cmin":0,"cmax":120,"showscale":false,"visible":false,"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005},"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Forever<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","inherit":true},"6644d757ebc.15":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"z":[[20.353846153846064,14.330769230769249,12.043846153846166,10.176923076923231,9.9230769230769091,9.5538461538461643,9.3069230769230948],[18.276923076923314,12.876923076923092,11.630769230769202,10.17692307692306,8.9307692307692719,8.9307692307692719,8.9307692307691866],[17.653846153846132,12.876923076923021,10.954143173081045,9.5538461538461661,8.930769230769215,8.3076923076923777,8.0999999999999197],[16.199999999999932,12.253846153846098,10.5461538461538,9.5538461538461661,8.1138461538462003,7.4769230769230717,7.2230769230769312],[13.5,11.630769230769261,10.17692307692306,9.0670113454816121,7.6153846153845279,6.8538461538461775,6.8538461538461206],[12.876923076923021,10.800000000000182,9.5538461538461661,8.9307692307691866,7.2692307692307168,6.8538461538461775,6.2307692307692832],[12.115384615384544,10.753846153846162,9.5538461538461661,8.2569230769232913,6.8538461538462343,6.6692307692307171,6.2307692307692406]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene2","name":"Classic","colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"cmin":0,"cmax":120,"showscale":true,"visible":false,"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005},"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Classic<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","inherit":true},"6644d757ebc.16":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"z":[[44.665000000000049,27.597999999999963,19.153999999999975,15.919999999999995,13.184000000000003,11.590000000000028,10.669999999999973],[40.484000000000002,25.002000000000031,18.488000000000014,15.550000000000011,13.007999999999994,10.899999999999983,9.6900000000000368],[35.810000000000002,22.760000000000012,17.975999999999921,14.606000000000027,11.610000000000003,10.670000000000012,9.0500000000000114],[34.099999999999994,22.241999999999969,16.887999999999991,13.704999999999956,11.449999999999989,9.5300000000000011,8.938000000000013],[29.718000000000011,19.914000000000016,15.453999999999972,12.25,10.840000000000032,9.0699999999999932,8.6599999999999966],[26.790000000000006,17.663000000000039,14.393000000000001,11.71999999999993,9.6159999999999961,8.930000000000005,8.3100000000000023],[20.712999999999965,16.876000000000001,13.349999999999994,11.46999999999999,9.4179999999999637,8.8800000000000114,7.3290000000000113]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene","name":"Forever","colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"cmin":0,"cmax":120,"showscale":false,"visible":false,"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005},"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Forever<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","inherit":true},"6644d757ebc.17":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"z":[[16.292307692307578,12.253846153846098,10.799999999999955,9.5538461538461661,8.9307692307692719,8.9307692307692719,8.3076923076923777],[14.215384615384643,12.188571253472432,10.176923076923231,8.9307692307693287,8.3076923076923777,8.3076923076923777,7.4769230769230717],[12.876923076923276,11.630769230769261,9.6923076923077023,8.9307692307693287,7.4769230769230859,7.1330769230767848,6.8538461538461775],[12.623076923076894,11.007692307692366,9.5538461538461661,8.9307692307692434,7.4769230769230433,6.8538461538461775,6.8538461538461775],[12,10.176923076923231,9.5538461538461661,8.0999999999999659,7.223076923076917,6.8538461538461206,6.2307692307692832],[11.101450541972271,10.17692307692306,8.9307692307692719,7.4769230769230717,6.8538461538461775,6.2307692307692832,6.230769230769198],[10.799999999999955,9.5538461538461661,8.9307692307691866,7.4769230769230433,6.8538461538461526,6.2307692307692299,5.4207692307690625]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene2","name":"Classic","colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"cmin":0,"cmax":120,"showscale":true,"visible":false,"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005},"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Classic<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","inherit":true}},"layout":{"margin":{"b":0,"l":0,"t":30,"r":0},"scene":{"domain":{"x":[0,0.44],"y":[0.14000000000000001,0.92000000000000004]},"xaxis":{"title":"Crit (%)"},"yaxis":{"title":"Hit (%)"},"zaxis":{"title":"","range":[0,126]},"camera":{"eye":{"x":1.6000000000000001,"y":-1.5,"z":0.80000000000000004}},"aspectmode":"manual","aspectratio":{"x":1.2,"y":1,"z":0.69999999999999996}},"scene2":{"domain":{"x":[0.46000000000000002,0.90000000000000002],"y":[0.14000000000000001,0.92000000000000004]},"xaxis":{"title":"Crit (%)"},"yaxis":{"title":"Hit (%)"},"zaxis":{"title":"","range":[0,126]},"camera":{"eye":{"x":1.6000000000000001,"y":-1.5,"z":0.80000000000000004}},"aspectmode":"manual","aspectratio":{"x":1.2,"y":1,"z":0.69999999999999996}},"annotations":[{"text":"<b>Forever<\/b>","x":0.01,"y":1,"xref":"paper","yref":"paper","showarrow":false,"xanchor":"left","yanchor":"top","font":{"size":14}},{"text":"<b>Classic<\/b>","x":0.47000000000000003,"y":1,"xref":"paper","yref":"paper","showarrow":false,"xanchor":"left","yanchor":"top","font":{"size":14}}],"showlegend":false,"sliders":[{"active":4,"currentvalue":{"prefix":"Attack power: "},"steps":[{"method":"restyle","label":"1000","args":["visible",[true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]]},{"method":"restyle","label":"1250","args":["visible",[false,false,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false]]},{"method":"restyle","label":"1500","args":["visible",[false,false,false,false,true,true,false,false,false,false,false,false,false,false,false,false,false,false]]},{"method":"restyle","label":"1750","args":["visible",[false,false,false,false,false,false,true,true,false,false,false,false,false,false,false,false,false,false]]},{"method":"restyle","label":"2000","args":["visible",[false,false,false,false,false,false,false,false,true,true,false,false,false,false,false,false,false,false]]},{"method":"restyle","label":"2250","args":["visible",[false,false,false,false,false,false,false,false,false,false,true,true,false,false,false,false,false,false]]},{"method":"restyle","label":"2500","args":["visible",[false,false,false,false,false,false,false,false,false,false,false,false,true,true,false,false,false,false]]},{"method":"restyle","label":"2750","args":["visible",[false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,false,false]]},{"method":"restyle","label":"3000","args":["visible",[false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true]]}],"y":0.080000000000000002,"len":0.88,"pad":{"t":10}}],"hovermode":"closest","legend":{"yanchor":"top","y":0.11111111111111116}},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"ticklen":2,"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005},"colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"showscale":false,"z":[[44.665000000000049,27.597999999999963,19.153999999999975,15.919999999999995,13.184000000000003,11.590000000000028,10.669999999999973],[40.484000000000002,25.002000000000031,18.488000000000014,15.550000000000011,13.007999999999994,10.899999999999983,9.6900000000000368],[35.810000000000002,22.760000000000012,17.975999999999921,14.606000000000027,11.610000000000003,10.670000000000012,9.0500000000000114],[34.099999999999994,22.241999999999969,16.887999999999991,13.704999999999956,11.449999999999989,9.5300000000000011,8.938000000000013],[29.718000000000011,19.914000000000016,15.453999999999972,12.25,10.840000000000032,9.0699999999999932,8.6599999999999966],[26.790000000000006,17.663000000000039,14.393000000000001,11.71999999999993,9.6159999999999961,8.930000000000005,8.3100000000000023],[20.712999999999965,16.876000000000001,13.349999999999994,11.46999999999999,9.4179999999999637,8.8800000000000114,7.3290000000000113]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene","name":"Forever","cmin":0,"cmax":120,"visible":false,"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Forever<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","frame":null},{"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"ticklen":2,"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005,"lenmode":"fraction","yanchor":"top"},"colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"showscale":true,"z":[[120,120,120,97.107692307692673,98.799486534068024,88.357875710145436,92.141333310635986],[120,120,120,97.576121980930083,65.769230769230717,71.69538461538481,62.695384615384569],[120,120,120,94.81538461538463,59.68933268257333,55.503118214589918,55.494634623088992],[120,120,120,92.734615384615495,58.520769230769226,43.490265546475499,41.86433374564993],[120,120,120,73.918461538461543,51.415384615384568,35.649230769230762,33.437950561141122],[120,120,105.17307692307696,72.126923076923163,46.749230769230905,29.972307692307407,24.230769230769283],[120,120,96.796905935679092,53.575677265166611,37.602307692307775,27.357692307692247,22.015384615384733]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene2","name":"Classic","cmin":0,"cmax":120,"visible":false,"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Classic<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","frame":null},{"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"ticklen":2,"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005},"colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"showscale":false,"z":[[44.665000000000049,27.597999999999963,19.153999999999975,15.919999999999995,13.184000000000003,11.590000000000028,10.669999999999973],[40.484000000000002,25.002000000000031,18.488000000000014,15.550000000000011,13.007999999999994,10.899999999999983,9.6900000000000368],[35.810000000000002,22.760000000000012,17.975999999999921,14.606000000000027,11.610000000000003,10.670000000000012,9.0500000000000114],[34.099999999999994,22.241999999999969,16.887999999999991,13.704999999999956,11.449999999999989,9.5300000000000011,8.938000000000013],[29.718000000000011,19.914000000000016,15.453999999999972,12.25,10.840000000000032,9.0699999999999932,8.6599999999999966],[26.790000000000006,17.663000000000039,14.393000000000001,11.71999999999993,9.6159999999999961,8.930000000000005,8.3100000000000023],[20.712999999999965,16.876000000000001,13.349999999999994,11.46999999999999,9.4179999999999637,8.8800000000000114,7.3290000000000113]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene","name":"Forever","cmin":0,"cmax":120,"visible":false,"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Forever<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","frame":null},{"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"ticklen":2,"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005,"lenmode":"fraction","yanchor":"top"},"colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"showscale":true,"z":[[120,120,93.420000000000115,55.204615384615394,45.219999999999892,46.275068961110371,47.976923076923242],[120,120,76.345384615384589,48.957004160898059,36.253006680021997,36.649169676109018,36.4707692307692],[120,120,70.310536970235489,48.678461538461519,32.397692307692239,28.906153846154069,30.573076923077053],[120,118.86615384615412,69.481879308441734,47.203574090043787,31.472307692307641,24.143076923076986,23.146153846153766],[120,93.541538461538636,58.008461538461695,39.185815265151078,28.038461538461604,21.618461538461521,18.609230769230717],[120,78.720000000000041,48.12692307692366,35.690769230769256,23.653846153846189,19.306153846153901,14.33076923076942],[120,66.62076923076927,45.616153846153722,29.863846153846303,22.730769230769077,17.053846153846166,13.084615384615461]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene2","name":"Classic","cmin":0,"cmax":120,"visible":false,"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Classic<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","frame":null},{"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"ticklen":2,"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005},"colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"showscale":false,"z":[[44.665000000000049,27.597999999999963,19.153999999999975,15.919999999999995,13.184000000000003,11.590000000000028,10.669999999999973],[40.484000000000002,25.002000000000031,18.488000000000014,15.550000000000011,13.007999999999994,10.899999999999983,9.6900000000000368],[35.810000000000002,22.760000000000012,17.975999999999921,14.606000000000027,11.610000000000003,10.670000000000012,9.0500000000000114],[34.099999999999994,22.241999999999969,16.887999999999991,13.704999999999956,11.449999999999989,9.5300000000000011,8.938000000000013],[29.718000000000011,19.914000000000016,15.453999999999972,12.25,10.840000000000032,9.0699999999999932,8.6599999999999966],[26.790000000000006,17.663000000000039,14.393000000000001,11.71999999999993,9.6159999999999961,8.930000000000005,8.3100000000000023],[20.712999999999965,16.876000000000001,13.349999999999994,11.46999999999999,9.4179999999999637,8.8800000000000114,7.3290000000000113]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene","name":"Forever","cmin":0,"cmax":120,"visible":false,"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Forever<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","frame":null},{"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"ticklen":2,"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005,"lenmode":"fraction","yanchor":"top"},"colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"showscale":true,"z":[[120,78.009230769230939,49.880769230769388,33.623076923076837,28.548978161249099,27.655015273280735,27.415384615384639],[120,72.027875350197277,46.069577005297873,30.230769230769198,23.469230769230933,23.044615384615302,22.725086388376994],[111.84461538461535,69.334884697218499,39.021382873241862,25.968064200138855,19.993846153846206,19.673076923076877,17.861538461538544],[110.22280768056177,61.203736438835136,35.93221386526352,26.51538461538469,20.873861612656817,15.784615384615552,16.130769230769261],[100.29862995451037,52.25538461538472,33.553846153846116,23.261538461538521,18.163846153846265,13.1307692307692,13.084615384615319],[77.815384615384573,40.18876029106282,29.28461538461579,21.791538461538487,16.772307692307702,13.084615384615319,11.630769230769261],[62.983076923077121,36.235384615384689,24.99538461538458,19.264615384615333,14.653846153845961,11.873076923076887,11.007692307692366]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene2","name":"Classic","cmin":0,"cmax":120,"visible":false,"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Classic<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","frame":null},{"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"ticklen":2,"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005},"colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"showscale":false,"z":[[44.665000000000049,27.597999999999963,19.153999999999975,15.919999999999995,13.184000000000003,11.590000000000028,10.669999999999973],[40.484000000000002,25.002000000000031,18.488000000000014,15.550000000000011,13.007999999999994,10.899999999999983,9.6900000000000368],[35.810000000000002,22.760000000000012,17.975999999999921,14.606000000000027,11.610000000000003,10.670000000000012,9.0500000000000114],[34.099999999999994,22.241999999999969,16.887999999999991,13.704999999999956,11.449999999999989,9.5300000000000011,8.938000000000013],[29.718000000000011,19.914000000000016,15.453999999999972,12.25,10.840000000000032,9.0699999999999932,8.6599999999999966],[26.790000000000006,17.663000000000039,14.393000000000001,11.71999999999993,9.6159999999999961,8.930000000000005,8.3100000000000023],[20.712999999999965,16.876000000000001,13.349999999999994,11.46999999999999,9.4179999999999637,8.8800000000000114,7.3290000000000113]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene","name":"Forever","cmin":0,"cmax":120,"visible":false,"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Forever<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","frame":null},{"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"ticklen":2,"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005,"lenmode":"fraction","yanchor":"top"},"colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"showscale":true,"z":[[90.638739915868442,48.147487666498129,32.192307692307566,22.139999999999858,21.775384615384546,20.886923076923164,20.561538461538404],[78.299640447358257,46.491825638755834,28.689230769230829,21.438461538461365,16.781538461538553,16.430769230769108,15.784615384615449],[72.027425667573311,41.029333692369633,24.715384615384671,19.730769230769297,14.330769230769249,13.084615384615404,13.084615384615399],[63.079392620189324,35.383334941163184,23.884615384615408,19.107692307692311,13.5,11.967692307692388,11.653846153846189],[54.212307692307725,30.824615384615392,22.246008181671545,17.141538461538442,12.971538461538488,11.630769230769175,11.007692307692366],[39.456538155763774,24.507692307692331,19.197692307692371,13.726153846153945,11.630769230769374,11.007692307692366,10.384615384615401],[35.594575382059979,24.013846153846139,17.976923076922972,13.546153846153786,11.630769230769261,10.915384615384539,9.5538461538461661]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene2","name":"Classic","cmin":0,"cmax":120,"visible":false,"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Classic<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","frame":null},{"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"ticklen":2,"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005},"colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"showscale":false,"z":[[44.665000000000049,27.597999999999963,19.153999999999975,15.919999999999995,13.184000000000003,11.590000000000028,10.669999999999973],[40.484000000000002,25.002000000000031,18.488000000000014,15.550000000000011,13.007999999999994,10.899999999999983,9.6900000000000368],[35.810000000000002,22.760000000000012,17.975999999999921,14.606000000000027,11.610000000000003,10.670000000000012,9.0500000000000114],[34.099999999999994,22.241999999999969,16.887999999999991,13.704999999999956,11.449999999999989,9.5300000000000011,8.938000000000013],[29.718000000000011,19.914000000000016,15.453999999999972,12.25,10.840000000000032,9.0699999999999932,8.6599999999999966],[26.790000000000006,17.663000000000039,14.393000000000001,11.71999999999993,9.6159999999999961,8.930000000000005,8.3100000000000023],[20.712999999999965,16.876000000000001,13.349999999999994,11.46999999999999,9.4179999999999637,8.8800000000000114,7.3290000000000113]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene","name":"Forever","cmin":0,"cmax":120,"visible":true,"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Forever<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","frame":null},{"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"ticklen":2,"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005,"lenmode":"fraction","yanchor":"top"},"colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"showscale":true,"z":[[47.456778077690686,31.072538034489053,23.044615384615369,16.407692307692344,14.953846153846168,13.707692307692412,13.707692307692355],[44.6651127593463,29.907692307692287,21.184615384615284,15.572307692307689,12.738461538461525,12.461538461538566,11.769230769230717],[42.572307692307632,24.623076923076923,18.886153846153526,13.199999999999648,11.630769230769261,11.630769230769175,11.007692307692366],[35.862940153470348,24.507692307692366,18.484615384615296,13.636153846153924,11.630769230769261,11.007692307692306,11.007692307692253],[30.623076923077008,21.985384615384518,15.25507099150559,12.253846153846155,11.206153846153773,10.38461538461533,9.5538461538461092],[25.753846153846062,19.107692307692332,13.947692307692279,12.253846153846126,10.776923076923083,9.5538461538462798,8.9307692307692434],[23.769230769230756,17.653846153846089,12.76785897264693,11.630769230769246,10.384615384615472,8.9307692307693287,8.3076923076923777]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene2","name":"Classic","cmin":0,"cmax":120,"visible":true,"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Classic<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","frame":null},{"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"ticklen":2,"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005},"colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"showscale":false,"z":[[44.665000000000049,27.597999999999963,19.153999999999975,15.919999999999995,13.184000000000003,11.590000000000028,10.669999999999973],[40.484000000000002,25.002000000000031,18.488000000000014,15.550000000000011,13.007999999999994,10.899999999999983,9.6900000000000368],[35.810000000000002,22.760000000000012,17.975999999999921,14.606000000000027,11.610000000000003,10.670000000000012,9.0500000000000114],[34.099999999999994,22.241999999999969,16.887999999999991,13.704999999999956,11.449999999999989,9.5300000000000011,8.938000000000013],[29.718000000000011,19.914000000000016,15.453999999999972,12.25,10.840000000000032,9.0699999999999932,8.6599999999999966],[26.790000000000006,17.663000000000039,14.393000000000001,11.71999999999993,9.6159999999999961,8.930000000000005,8.3100000000000023],[20.712999999999965,16.876000000000001,13.349999999999994,11.46999999999999,9.4179999999999637,8.8800000000000114,7.3290000000000113]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene","name":"Forever","cmin":0,"cmax":120,"visible":false,"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Forever<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","frame":null},{"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"ticklen":2,"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005,"lenmode":"fraction","yanchor":"top"},"colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"showscale":true,"z":[[33.983076923076929,24.507692307692309,17.390769230769223,12.369230769230814,12.032307692307587,12,11.630769230769261],[30.0957280665178,20.967692307692289,16.407692307692329,12.64482064555915,11.261538461538402,11.007692307692366,11.007692307692366],[29.284615384615364,20.397692307692253,13.846153846153811,12.253846153846098,11.007692307692253,10.384615384615472,9.5884615384614449],[24.489230769230673,18.380769230769157,13.292307692307634,11.630769230769261,10.453846153845973,9.5538461538461661,9.2999999999999972],[22.546153846153913,16.416923076923254,12.849230769230727,11.630769230769175,10.17692307692306,8.9307692307692719,8.3076923076923777],[20.100000000000023,13.499999999999943,12.253846153846151,10.961538461538378,9.5538461538461661,8.7182410776184991,7.4769230769230717],[17.653846153846075,12.876923076923049,11.630769230769261,10.17692307692306,8.9307692307692719,8.1230769230768605,6.8538461538461775]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene2","name":"Classic","cmin":0,"cmax":120,"visible":false,"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Classic<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","frame":null},{"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"ticklen":2,"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005},"colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"showscale":false,"z":[[44.665000000000049,27.597999999999963,19.153999999999975,15.919999999999995,13.184000000000003,11.590000000000028,10.669999999999973],[40.484000000000002,25.002000000000031,18.488000000000014,15.550000000000011,13.007999999999994,10.899999999999983,9.6900000000000368],[35.810000000000002,22.760000000000012,17.975999999999921,14.606000000000027,11.610000000000003,10.670000000000012,9.0500000000000114],[34.099999999999994,22.241999999999969,16.887999999999991,13.704999999999956,11.449999999999989,9.5300000000000011,8.938000000000013],[29.718000000000011,19.914000000000016,15.453999999999972,12.25,10.840000000000032,9.0699999999999932,8.6599999999999966],[26.790000000000006,17.663000000000039,14.393000000000001,11.71999999999993,9.6159999999999961,8.930000000000005,8.3100000000000023],[20.712999999999965,16.876000000000001,13.349999999999994,11.46999999999999,9.4179999999999637,8.8800000000000114,7.3290000000000113]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene","name":"Forever","cmin":0,"cmax":120,"visible":false,"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Forever<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","frame":null},{"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"ticklen":2,"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005,"lenmode":"fraction","yanchor":"top"},"colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"showscale":true,"z":[[24.623076923076894,18.086389752090042,13.361538461538203,11.630769230769261,11.007692307692253,11.007692307692253,10.38461538461538],[23.667692307692246,17.030769230769238,12.581360113025076,11.072307692307803,10.176923076923032,9.5538461538461661,9.5538461538461661],[21.810000000000024,14.953846153846143,12.253846153846169,10.541538461538437,9.5538461538461661,8.9307692307692719,8.9307692307692719],[19.730769230769248,13.698461538461533,11.750769230769032,10.259999999999909,9.1223076923076256,8.307692307692264,8.3076923076923777],[17.653846153846175,12.876923076923021,11.399999999999977,9.971538461538465,8.9307692307692719,7.4769230769231854,7.4584615384615018],[14.953846153846117,12.233076923076974,10.199999999999989,9.5538461538461661,8.4923076923075946,7.4769230769230433,6.8538461538461775],[12.876923076923092,11.884615384615337,10.17692307692306,9.4654555729958272,7.6061538461537932,7.1076923076923633,6.5735609498304077]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene2","name":"Classic","cmin":0,"cmax":120,"visible":false,"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Classic<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","frame":null},{"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"ticklen":2,"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005},"colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"showscale":false,"z":[[44.665000000000049,27.597999999999963,19.153999999999975,15.919999999999995,13.184000000000003,11.590000000000028,10.669999999999973],[40.484000000000002,25.002000000000031,18.488000000000014,15.550000000000011,13.007999999999994,10.899999999999983,9.6900000000000368],[35.810000000000002,22.760000000000012,17.975999999999921,14.606000000000027,11.610000000000003,10.670000000000012,9.0500000000000114],[34.099999999999994,22.241999999999969,16.887999999999991,13.704999999999956,11.449999999999989,9.5300000000000011,8.938000000000013],[29.718000000000011,19.914000000000016,15.453999999999972,12.25,10.840000000000032,9.0699999999999932,8.6599999999999966],[26.790000000000006,17.663000000000039,14.393000000000001,11.71999999999993,9.6159999999999961,8.930000000000005,8.3100000000000023],[20.712999999999965,16.876000000000001,13.349999999999994,11.46999999999999,9.4179999999999637,8.8800000000000114,7.3290000000000113]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene","name":"Forever","cmin":0,"cmax":120,"visible":false,"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Forever<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","frame":null},{"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"ticklen":2,"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005,"lenmode":"fraction","yanchor":"top"},"colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"showscale":true,"z":[[20.353846153846064,14.330769230769249,12.043846153846166,10.176923076923231,9.9230769230769091,9.5538461538461643,9.3069230769230948],[18.276923076923314,12.876923076923092,11.630769230769202,10.17692307692306,8.9307692307692719,8.9307692307692719,8.9307692307691866],[17.653846153846132,12.876923076923021,10.954143173081045,9.5538461538461661,8.930769230769215,8.3076923076923777,8.0999999999999197],[16.199999999999932,12.253846153846098,10.5461538461538,9.5538461538461661,8.1138461538462003,7.4769230769230717,7.2230769230769312],[13.5,11.630769230769261,10.17692307692306,9.0670113454816121,7.6153846153845279,6.8538461538461775,6.8538461538461206],[12.876923076923021,10.800000000000182,9.5538461538461661,8.9307692307691866,7.2692307692307168,6.8538461538461775,6.2307692307692832],[12.115384615384544,10.753846153846162,9.5538461538461661,8.2569230769232913,6.8538461538462343,6.6692307692307171,6.2307692307692406]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene2","name":"Classic","cmin":0,"cmax":120,"visible":false,"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Classic<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","frame":null},{"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"ticklen":2,"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005},"colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"showscale":false,"z":[[44.665000000000049,27.597999999999963,19.153999999999975,15.919999999999995,13.184000000000003,11.590000000000028,10.669999999999973],[40.484000000000002,25.002000000000031,18.488000000000014,15.550000000000011,13.007999999999994,10.899999999999983,9.6900000000000368],[35.810000000000002,22.760000000000012,17.975999999999921,14.606000000000027,11.610000000000003,10.670000000000012,9.0500000000000114],[34.099999999999994,22.241999999999969,16.887999999999991,13.704999999999956,11.449999999999989,9.5300000000000011,8.938000000000013],[29.718000000000011,19.914000000000016,15.453999999999972,12.25,10.840000000000032,9.0699999999999932,8.6599999999999966],[26.790000000000006,17.663000000000039,14.393000000000001,11.71999999999993,9.6159999999999961,8.930000000000005,8.3100000000000023],[20.712999999999965,16.876000000000001,13.349999999999994,11.46999999999999,9.4179999999999637,8.8800000000000114,7.3290000000000113]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene","name":"Forever","cmin":0,"cmax":120,"visible":false,"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Forever<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","frame":null},{"colorbar":{"title":{"text":"1-in-10 wait (sec)"},"ticklen":2,"len":0.59999999999999998,"thickness":14,"y":0.55000000000000004,"x":0.93000000000000005,"lenmode":"fraction","yanchor":"top"},"colorscale":[[0,"#f8f1e9"],[0.25,"#e2c39f"],[0.5,"#d98a5f"],[0.75,"#d1312a"],[1,"#7a1c16"]],"showscale":true,"z":[[16.292307692307578,12.253846153846098,10.799999999999955,9.5538461538461661,8.9307692307692719,8.9307692307692719,8.3076923076923777],[14.215384615384643,12.188571253472432,10.176923076923231,8.9307692307693287,8.3076923076923777,8.3076923076923777,7.4769230769230717],[12.876923076923276,11.630769230769261,9.6923076923077023,8.9307692307693287,7.4769230769230859,7.1330769230767848,6.8538461538461775],[12.623076923076894,11.007692307692366,9.5538461538461661,8.9307692307692434,7.4769230769230433,6.8538461538461775,6.8538461538461775],[12,10.176923076923231,9.5538461538461661,8.0999999999999659,7.223076923076917,6.8538461538461206,6.2307692307692832],[11.101450541972271,10.17692307692306,8.9307692307692719,7.4769230769230717,6.8538461538461775,6.2307692307692832,6.230769230769198],[10.799999999999955,9.5538461538461661,8.9307692307691866,7.4769230769230433,6.8538461538461526,6.2307692307692299,5.4207692307690625]],"type":"surface","x":[15,20,25,30,35,40,45],"y":[0,2.5,5,7.5,10,12.5,15],"scene":"scene2","name":"Classic","cmin":0,"cmax":120,"visible":false,"contours":{"z":{"show":true,"start":0,"end":120,"size":10,"color":"#525252","width":1,"project":{"z":true}}},"hovertemplate":"Classic<br>Crit %{x}%<br>Hit %{y}%<br>%{z:.0f} sec<extra><\/extra>","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script><p class="caption">
+Figure 4.6: The 1-in-10 wait between Heroic Strikes (height and colour, capped at 120 seconds) by crit and hit (the floor), with attack power on the slider, in each game. Higher and darker is a longer drought.
+</p>
+</div>
+<p>Figure <a href="rage-on-crit.html#fig:crit-wait">4.7</a> zooms in on our three gear points. Each line shows how likely it is that your next Heroic Strike has come within a given number of seconds of the last one.</p>
+<div class="figure">
+<span style="display:block;" id="fig:crit-wait"></span>
+<img src="marrow_eternal_compendium_files/figure-html/crit-wait-1.png" alt="How long until your next Heroic Strike, at three gear points. Each line is the chance that the next Heroic Strike has gone off within x seconds of the last one: higher and further left is steadier. Where a line crosses the dotted line, 9 in 10 waits are shorter than that." width="960"><p class="caption">
+Figure 4.7: How long until your next Heroic Strike, at three gear points. Each line is the chance that the next Heroic Strike has gone off within x seconds of the last one: higher and further left is steadier. Where a line crosses the dotted line, 9 in 10 waits are shorter than that.
+</p>
+</div>
+<div class="inline-table"><table style="width:100%;" class="table table-sm">
+<caption>
+<span id="tab:unnamed-chunk-38">Table 4.4: </span>Heroic Strikes and the waits between them at the three gear points.</caption>
+<colgroup>
+<col width="6%">
+<col width="30%">
+<col width="27%">
+<col width="22%">
+<col width="13%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Gear</th>
+<th align="left">Rules</th>
+<th align="left">Heroic Strikes per minute</th>
+<th align="left">Typical wait (median)</th>
+<th align="left">1-in-10 wait</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Early</td>
+<td align="left">Forever today</td>
+<td align="left">5.7</td>
+<td align="left">7 sec</td>
+<td align="left">23 sec</td>
+</tr>
+<tr class="even">
+<td align="left">Early</td>
+<td align="left">Forever today, no crit bonus</td>
+<td align="left">2.2</td>
+<td align="left">13 sec</td>
+<td align="left">62 sec</td>
+</tr>
+<tr class="odd">
+<td align="left">Early</td>
+<td align="left">Classic</td>
+<td align="left">1.0</td>
+<td align="left">13 sec</td>
+<td align="left">120 sec</td>
+</tr>
+<tr class="even">
+<td align="left">Mid</td>
+<td align="left">Forever today</td>
+<td align="left">9.1</td>
+<td align="left">4 sec</td>
+<td align="left">14 sec</td>
+</tr>
+<tr class="odd">
+<td align="left">Mid</td>
+<td align="left">Forever today, no crit bonus</td>
+<td align="left">3.4</td>
+<td align="left">11 sec</td>
+<td align="left">37 sec</td>
+</tr>
+<tr class="even">
+<td align="left">Mid</td>
+<td align="left">Classic</td>
+<td align="left">8.5</td>
+<td align="left">5 sec</td>
+<td align="left">14 sec</td>
+</tr>
+<tr class="odd">
+<td align="left">Late</td>
+<td align="left">Forever today</td>
+<td align="left">12.4</td>
+<td align="left">4 sec</td>
+<td align="left">9 sec</td>
+</tr>
+<tr class="even">
+<td align="left">Late</td>
+<td align="left">Forever today, no crit bonus</td>
+<td align="left">4.5</td>
+<td align="left">9 sec</td>
+<td align="left">27 sec</td>
+</tr>
+<tr class="odd">
+<td align="left">Late</td>
+<td align="left">Classic</td>
+<td align="left">15.5</td>
+<td align="left">3 sec</td>
+<td align="left">7 sec</td>
+</tr>
+</tbody>
+</table></div>
+<p>What stands out:</p>
+<ul>
+<li>
+<strong>The crit bonus makes rage steadier.</strong> With no crit bonus, today’s Forever would Heroic Strike 3.4 times a minute at mid gear, and 1 in 10 waits would be longer than 37 seconds. With it, that’s 9.1 times a minute and 14 seconds. More rage means shorter droughts.</li>
+<li>
+<strong>Forever is much steadier than Classic at early gear.</strong> 1 in 10 waits is longer than 23 seconds in Forever, against 120 in Classic. By mid gear the two are about the same (14 and 14 seconds). At late gear Classic is a little steadier (7 against 9), because at high attack power it’s queueing Heroic Strike almost every swing.</li>
+</ul>
+</div>
+<div id="checking-our-simulator-against-boreds-spreadsheet" class="section level2" number="4.7">
+<h2>
+<span class="header-section-number">4.7</span> Checking our simulator against Bored’s spreadsheet<a class="anchor" aria-label="anchor" href="#checking-our-simulator-against-boreds-spreadsheet"><i class="fas fa-link"></i></a>
+</h2>
+<p>Bored’s <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vQLlq64gK7zXzv3HD5VRjT__BzzIiPwzu2zvz5JQtIJcKDU_Tskpd1M0Nf1r3NsM77hdR5-D_7xlpo9/pubhtml">Forever rage spreadsheet</a>, which the community uses to plan rage, added the 30 September rule (crits give 75% more rage) that day. It works out rage per second with a formula, where we play out fights, so the two make a good check on each other. The spreadsheet’s formula, for each hand, is</p>
+<p><span class="math display">\[
+\text{base rage} \times (1 + 0.75\,\text{crit}) \times (1 - \text{miss} - \text{dodge}) \times \text{attack speed} \times \text{Windfury},
+\]</span></p>
+<p>plus Unbridled Wrath. Our version of that formula matches every row of the spreadsheet. Our simulator, given the spreadsheet’s assumptions and no Heroic Strike, comes out close to it, and a little above at high crit (the last paragraph of this section explains why). The other differences come from the assumptions, and Table <a href="rage-on-crit.html#tab:crit-sheet">4.5</a> swaps them for ours one at a time. (The spreadsheet models the 30 September rule on the 1 October build, so this check uses that rule too. <a href="rules-history.html#crit-rework">How the Rules Changed</a> has the rule versions.)</p>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:crit-sheet">Table 4.5: </span>Rage per second in Bored’s spreadsheet, and in our simulator as we swap the spreadsheet’s assumptions for ours one at a time (each row keeps the changes above it).</caption>
+<colgroup>
+<col width="36%">
+<col width="10%">
+<col width="10%">
+<col width="20%">
+<col width="20%">
+</colgroup>
+<thead><tr class="header">
+<th align="left"></th>
+<th align="left">No hit, 25% crit</th>
+<th align="left">9% hit, 30% crit</th>
+<th align="left">12% hit, 6% expertise, 40% crit</th>
+<th align="left">18% hit, 6% expertise, 45% crit</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">The spreadsheet</td>
+<td align="left">6.36</td>
+<td align="left">7.40</td>
+<td align="left">8.73</td>
+<td align="left">9.55</td>
+</tr>
+<tr class="even">
+<td align="left">Our simulator, the sheet’s assumptions, no Heroic Strike</td>
+<td align="left">6.41</td>
+<td align="left">7.50</td>
+<td align="left">9.05</td>
+<td align="left">9.96</td>
+</tr>
+<tr class="odd">
+<td align="left">… with Heroic Strike</td>
+<td align="left">6.09</td>
+<td align="left">6.95</td>
+<td align="left">7.87</td>
+<td align="left">8.28</td>
+</tr>
+<tr class="even">
+<td align="left">… Windfury with a 1.5 sec cooldown</td>
+<td align="left">6.10</td>
+<td align="left">6.96</td>
+<td align="left">7.89</td>
+<td align="left">8.28</td>
+</tr>
+<tr class="odd">
+<td align="left">… no extra 3% attack speed</td>
+<td align="left">5.96</td>
+<td align="left">6.80</td>
+<td align="left">7.72</td>
+<td align="left">8.11</td>
+</tr>
+<tr class="even">
+<td align="left">… our miss table</td>
+<td align="left">5.97</td>
+<td align="left">6.85</td>
+<td align="left">7.72</td>
+<td align="left">8.12</td>
+</tr>
+<tr class="odd">
+<td align="left">… Anger Management</td>
+<td align="left">6.37</td>
+<td align="left">7.21</td>
+<td align="left">8.13</td>
+<td align="left">8.54</td>
+</tr>
+<tr class="even">
+<td align="left">… a 2.0 speed off hand (our assumptions)</td>
+<td align="left">6.43</td>
+<td align="left">7.25</td>
+<td align="left">8.18</td>
+<td align="left">8.57</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>
+<strong>Heroic Strike</strong> makes the biggest difference, and more the better your gear (-0.3 rage per second in the first column, -1.7 in the last). In Forever, Heroic Strike replaces a white swing, and that swing’s rage is lost. The spreadsheet counts that as part of Heroic Strike’s cost (22 rage each, not 12), where we count it as rage you never got. Both are right; they just book it in different places.</li>
+<li>
+<strong>Anger Management</strong>, which we include and the spreadsheet leaves out (it notes it’s worth 20 rage a minute): +0.4 rage per second.</li>
+<li>
+<strong>The extra 3% attack speed</strong> from enchants, which the spreadsheet includes and we don’t: about -0.2 rage per second.</li>
+<li>
+<strong>Windfury’s cooldown, the miss table</strong> (the tooltips’ 27.6% white miss against our 27%) <strong>and the off hand’s speed</strong> each move it by less than 0.1.</li>
+</ul>
+<p>So at low gear, our assumptions land almost exactly on the spreadsheet (6.43 against 6.36), with Anger Management making up for the attack speed. At high gear we come out lower, almost all of it from Heroic Strike.</p>
+<p>Two smaller things in the spreadsheet are worth knowing about. It applies the crit bonus only to swings that land, but on the attack table, crit is a share of <em>all</em> swings, so it undercounts crit rage a little. That’s why our simulator, with the spreadsheet’s assumptions, comes out a little above it at high crit. And it takes Flurry as up 80% of the time, where in the simulation Flurry’s uptime grows with crit (well below 80% at 25% crit, about 80% at 45%). Neither changes the picture.</p>
+</div>
+<div id="where-the-numbers-come-from-1" class="section level2" number="4.8">
+<h2>
+<span class="header-section-number">4.8</span> Where the numbers come from<a class="anchor" aria-label="anchor" href="#where-the-numbers-come-from-1"><i class="fas fa-link"></i></a>
+</h2>
+<ul>
+<li>
+<strong>Announced:</strong> the crit bonus (twice a normal swing’s rage, in both hands), Dual Wield Specialization’s +50% off-hand rage, Furious Precision’s off-hand hit, and the 2 November talents (Flurry’s 30%, Improved Whirlwind and Reckless Swings).</li>
+<li>
+<strong>Measured:</strong> the rage per swing for each hand, that it doesn’t depend on damage, and that a hasted swing gives the full rage (the <a href="rage.html#rage">Rage Generation chapter</a>).</li>
+<li>
+<strong>From wowsims:</strong> today’s Forever at every gear point, including the Heroic Strike waits (from its combat logs), the attack table against a level 63 boss with its crit suppression, and what Windfury Totem’s strike gives.</li>
+<li>
+<strong>Assumed:</strong> Windfury itself, since it needs a shaman in the group.</li>
+<li>
+<strong>Our guesses:</strong> the gear ranges, and the rotation, with Heroic Strike queued at 60 rage.</li>
+</ul>
+<p>The most useful logs for this chapter would come from level 60 dual wielders, with their gear posted, to replace our guessed gear ranges with real ones.</p>
+</div>
+<div id="conclusion-1" class="section level2" number="4.9">
+<h2>
+<span class="header-section-number">4.9</span> Conclusion<a class="anchor" aria-label="anchor" href="#conclusion-1"><i class="fas fa-link"></i></a>
+</h2>
+<ol style="list-style-type: decimal">
+<li>
+<strong>Crit is Forever’s rage stat now.</strong> A crit gives twice a normal swing’s rage, which adds 0.45 to 1.72 rage per second across our gear range, 5% to 18% of the total. Without the rule, crit would only add rage through Flurry.</li>
+<li>
+<strong>Any gear covers Bloodthirst and Whirlwind.</strong> Today’s warrior has at least 7.61 rage per second in our grid, against the 7.4 the two use. Reckless Swings, Flurry and the off-hand bonus nearly cover them on their own, so the crit bonus goes to Heroic Strike.</li>
+<li>
+<strong>Hit gives rage, but the crit rule doesn’t make it worth more.</strong> It turns misses into normal hits, not into crits.</li>
+<li>
+<strong>Attack power still gives no rage</strong>, so Forever’s rage can’t run away like Classic’s did. Forever starts ahead of Classic, and Classic passes it at about 2,300 attack power (at 30% crit and 7.5% hit).</li>
+<li>
+<strong>There’s already a ceiling.</strong> A white swing can’t crit more than the attack table leaves room for (about 34% for the main hand at 7.5% hit, or 38.8% on the character sheet), so rage flattens out after about 35 to 40% crit.</li>
+<li>
+<strong>The crit bonus makes the rotation steadier.</strong> At mid gear, the 1-in-10 wait between Heroic Strikes is 14 seconds, against 37 with no crit bonus. At early gear, Forever is much steadier than Classic.</li>
+</ol>
+<p>Today’s Forever comes from wowsims, which follows the game’s rules; Classic and the no-crit-bonus line come from our simplified simulator. The gear ranges are our guesses, so the exact numbers are there to illustrate what’s happening, not to predict your own. The shapes are the part to take away.</p>
+</div>
+<div id="crit-changelog" class="section level2" number="4.10">
+<h2>
+<span class="header-section-number">4.10</span> Changelog<a class="anchor" aria-label="anchor" href="#crit-changelog"><i class="fas fa-link"></i></a>
+</h2>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:unnamed-chunk-40">Table 4.6: </span>Rage on Crit chapter versions, newest first.</caption>
+<colgroup>
+<col width="1%">
+<col width="1%">
+<col width="96%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Version</th>
+<th align="left">Date</th>
+<th align="left">What changed</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">4.0.0</td>
+<td align="left">2026-11-18</td>
+<td align="left">Today’s game is now simmed in wowsims (github.com/wowsims/forever), the community simulator, which the book follows as the source of truth: every rage map, the Heroic Strike waits and the gear-point table for today’s Forever. The attack table follows wowsims for every set of rules: a boss three levels up takes 4.8% off your crit (the chapter used to assume no crit suppression), and Forever’s glancing blows do 70% damage. Classic, the older versions and the no-crit-bonus line stay on our simulator, a simplified model.</td>
+</tr>
+<tr class="even">
+<td align="left">3.0.0</td>
+<td align="left">2026-11-17</td>
+<td align="left">Rebuilt on today’s game (the 2 Nov build: crits x2, off hand x1.5, Flurry 30%, Improved Whirlwind and Reckless Swings) against Classic, at every crit, hit and attack power, with today’s game without the crit bonus to show what the rule adds. The comparison of the rule versions (v0, v1 and v2 on the 1 Oct build) moved to How the Rules Changed, and the two design ideas were taken out. The check against Bored’s spreadsheet stays.</td>
+</tr>
+<tr class="odd">
+<td align="left">2.1.0</td>
+<td align="left">2026-11-04</td>
+<td align="left">Added Since 2 November: Blizzard’s 2 Nov notes gave Fury Flurry 3/3 at 30%, Improved Whirlwind and Reckless Swings. The crit rules are unchanged, so the versions stay on the build they were announced for (1 Oct to 2 Nov), and today’s game is simulated alongside them at every crit and hit.</td>
+</tr>
+<tr class="even">
+<td align="left">2.0.0</td>
+<td align="left">2026-10-28</td>
+<td align="left">v2 is in the game: Blizzard’s 1 Oct development notes give crits 100% more rage, and the hotfixed talent tree gives Dual Wield Specialization +50% off-hand rage, with its off-hand hit moved to Furious Precision. The rest of the book now uses v2. Every version is simulated on today’s build otherwise (Bloodthirst at 45% of attack power, a 100 rage cap without Boundless Rage, Whirlwind for 22 rage with Raging Blows, and a queued Heroic Strike no longer raising off-hand hit), and the rage Bloodthirst and Whirlwind need comes from the How Damage Scales chapter’s rage blocks.</td>
+</tr>
+<tr class="odd">
+<td align="left">1.0.0</td>
+<td align="left">2026-10-01</td>
+<td align="left">First version: three versions of Forever’s rage (v0 before 30 September; v1, the 30 September change, where crits give 75% more rage and Dual Wield Specialization no longer adds off-hand rage; and v2, the fix Zirene announced, where crits give 100% more and the off hand 50% more) against Classic, at every crit, hit and attack power. Where the ceiling comes from, how long you wait between Heroic Strikes, an interactive map for your own gear, a check against Bored’s rage spreadsheet, and two design ideas.</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="scaling.html"><span class="header-section-number">3</span> How Damage Scales</a></div>
+<div class="next"><a href="flurry.html"><span class="header-section-number">5</span> Flurry</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#rage-on-crit"><span class="header-section-number">4</span> Rage on Crit</a></li>
+<li><a class="nav-link" href="#our-warrior-1"><span class="header-section-number">4.1</span> Our warrior</a></li>
+<li><a class="nav-link" href="#step-1-one-swing-1"><span class="header-section-number">4.2</span> Step 1: one swing</a></li>
+<li><a class="nav-link" href="#step-2-how-much-rage-you-have"><span class="header-section-number">4.3</span> Step 2: how much rage you have</a></li>
+<li><a class="nav-link" href="#step-3-crit-and-hit-together"><span class="header-section-number">4.4</span> Step 3: crit and hit together</a></li>
+<li>
+<a class="nav-link" href="#step-4-attack-power-doesnt-matter-and-theres-a-ceiling"><span class="header-section-number">4.5</span> Step 4: attack power doesn’t matter, and there’s a ceiling</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#attack-power"><span class="header-section-number">4.5.1</span> Attack power</a></li>
+<li><a class="nav-link" href="#the-ceiling"><span class="header-section-number">4.5.2</span> The ceiling</a></li>
+</ul>
+</li>
+<li><a class="nav-link" href="#step-5-how-it-feels"><span class="header-section-number">4.6</span> Step 5: how it feels</a></li>
+<li><a class="nav-link" href="#checking-our-simulator-against-boreds-spreadsheet"><span class="header-section-number">4.7</span> Checking our simulator against Bored’s spreadsheet</a></li>
+<li><a class="nav-link" href="#where-the-numbers-come-from-1"><span class="header-section-number">4.8</span> Where the numbers come from</a></li>
+<li><a class="nav-link" href="#conclusion-1"><span class="header-section-number">4.9</span> Conclusion</a></li>
+<li><a class="nav-link" href="#crit-changelog"><span class="header-section-number">4.10</span> Changelog</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+          
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Marrow’s Eternal Compendium of Dragonslaying</strong>" was written by Marrow. It was last built on 2026-12-01.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>3 How Damage Scales | Marrow’s Eternal Compendium of Dragonslaying</title>
+<meta name="author" content="Marrow">
+<meta name="description" content="Version 3.0.0 (2026-11-18). This chapter simulates a level 60 warrior. The rage each swing gives in Forever is measured (see the Rage Generation chapter), and the rest comes from Blizzard’s notes,...">
+<meta name="generator" content="bookdown 0.48 with bs4_book()">
+<meta property="og:title" content="3 How Damage Scales | Marrow’s Eternal Compendium of Dragonslaying">
+<meta property="og:type" content="book">
+<meta property="og:description" content="Version 3.0.0 (2026-11-18). This chapter simulates a level 60 warrior. The rage each swing gives in Forever is measured (see the Rage Generation chapter), and the rest comes from Blizzard’s notes,...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="3 How Damage Scales | Marrow’s Eternal Compendium of Dragonslaying">
+<meta name="twitter:description" content="Version 3.0.0 (2026-11-18). This chapter simulates a level 60 warrior. The rage each swing gives in Forever is measured (see the Rage Generation chapter), and the rest comes from Blizzard’s notes,...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.4.9/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.4.9/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.8.0/transition.js"></script><script src="libs/bs3compat-0.8.0/tabs.js"></script><script src="libs/bs3compat-0.8.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="libs/htmltools-fill-0.5.8.1/fill.css" rel="stylesheet">
+<script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script><script src="libs/plotly-binding-4.12.1/plotly.js"></script><script src="libs/typedarray-0.1/typedarray.min.js"></script><link href="libs/crosstalk-1.2.1/css/crosstalk.min.css" rel="stylesheet">
+<script src="libs/crosstalk-1.2.1/js/crosstalk.min.js"></script><link href="libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="libs/plotly-main-2.25.2/plotly-latest.min.js"></script><!-- Ko-fi support link: a quiet button under the table of contents, and a short note at the end of each chapter.
+         A plain link instead of Ko-fi's widget script, so no third-party code loads and it matches the theme. --><script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var url = "https://ko-fi.com/K2K82BNAQK";
+
+      // 1. Left sidebar, under the table of contents
+      var toc = document.querySelector(".sidebar-book nav, .book-toc");
+      if (toc) {
+        var side = document.createElement("a");
+        side.className = "kofi-side";
+        side.href = url; side.target = "_blank"; side.rel = "noopener";
+        side.innerHTML = "<span aria-hidden='true'>&#9749;</span> Support me on Ko-fi";
+        toc.insertAdjacentElement("afterend", side);
+      }
+
+      // 2. End of each chapter, just above the previous/next links (not on the 404 page)
+      var nav = document.querySelector(".chapter-nav");
+      if (nav) {
+        var note = document.createElement("div");
+        note.className = "kofi-note";
+        note.innerHTML = "<p>Found this chapter useful? The book is free, and tips keep the testing going.</p>" +
+          "<a href='" + url + "' target='_blank' rel='noopener'><span aria-hidden='true'>&#9749;</span> Support me on Ko-fi</a>";
+        nav.insertAdjacentElement("beforebegin", note);
+      }
+    });
+    </script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<link rel="stylesheet" href="theme/marrow.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">Marrow’s Eternal Compendium of Dragonslaying</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html"><span class="header-section-number">1</span> Preamble</a></li>
+<li class="book-part">The rules</li>
+<li><a class="" href="rage.html"><span class="header-section-number">2</span> Rage Generation</a></li>
+<li class="book-part">At level 60</li>
+<li><a class="active" href="scaling.html"><span class="header-section-number">3</span> How Damage Scales</a></li>
+<li><a class="" href="rage-on-crit.html"><span class="header-section-number">4</span> Rage on Crit</a></li>
+<li><a class="" href="flurry.html"><span class="header-section-number">5</span> Flurry</a></li>
+<li><a class="" href="abilities.html"><span class="header-section-number">6</span> Abilities: Classic vs Forever</a></li>
+<li class="book-part">Reference</li>
+<li><a class="" href="known-bugs.html"><span class="header-section-number">7</span> Known Bugs</a></li>
+<li><a class="" href="rules-history.html"><span class="header-section-number">8</span> How the Rules Changed</a></li>
+<li><a class="" href="contributors.html"><span class="header-section-number">9</span> Contributors</a></li>
+</ul>
+
+        <div class="book-extra">
+          
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="scaling" class="section level1" number="3">
+<h1>
+<span class="header-section-number">3</span> How Damage Scales<a class="anchor" aria-label="anchor" href="#scaling"><i class="fas fa-link"></i></a>
+</h1>
+<p><em>Version 3.0.0 (2026-11-18). This chapter simulates a level 60 warrior. The rage each swing gives in Forever is measured (see the <a href="rage.html#rage">Rage Generation chapter</a>), and the rest comes from Blizzard’s notes, the game’s tooltips, the Classic simulators and our guesses about gear. See the <a href="scaling.html#scaling-changelog">changelog</a>.</em></p>
+<p>When you get a better weapon, how much more damage do you do? For most classes the answer is simple: a weapon that’s 10% better makes every hit about 10% bigger. Warriors are different, because a warrior’s damage comes in two parts: the damage of the swings themselves, and the damage of the abilities that rage pays for.</p>
+<p>In Classic, a better weapon improved both parts, and it did so twice over for the second one: your abilities hit harder, <em>and</em> your bigger hits gave you more rage to spend on them. In Forever, rage doesn’t depend on how hard you hit (that’s the main finding of the Rage Generation chapter), so a better weapon still makes every hit and every ability stronger, but it no longer gives you more rage. (Since 1 October it does depend on how often you crit, which this chapter holds fixed until the end.)</p>
+<p>This chapter builds up what that difference means, one step at a time: from a single swing, to the rage it gives, to what that rage buys, and finally to a whole fight. Along the way we’ll write it down as a formula. The formula turns out to be simple enough to check against our fight simulator, and it explains why the two games scale so differently.</p>
+<div id="our-warrior" class="section level2" number="3.1">
+<h2>
+<span class="header-section-number">3.1</span> Our warrior<a class="anchor" aria-label="anchor" href="#our-warrior"><i class="fas fa-link"></i></a>
+</h2>
+<p>We’ll use the same warrior as the rest of the book: level 60, dual wielding a 2.7 speed main hand and a 2 speed off hand, with the most popular 17/34/0 Fury build in each game, fighting a boss. In Forever that’s the tree from Blizzard’s 2 November notes, the one the game launched with: Flurry 3/3 (30% attack speed), Improved Whirlwind 2/2 and Reckless Swings, on top of Dual Wield Specialization, Furious Precision, Unbridled Wrath, Anger Management and Bloodthirst. (Raging Blows, which took 3 rage off Whirlwind on the 1 October build, isn’t in the launch tree, so Whirlwind costs 25.)</p>
+<p>To keep things simple, we’ll measure gear with a single number: the <strong>main-hand weapon’s DPS</strong> (its average damage per second, as shown on the tooltip). The off hand has the same DPS, and attack power rises along with the weapon, following our rough guesses for each phase. Crit stays at 28% on the character sheet the whole way, so that the only thing that changes is how hard you hit. Crit and haste get their own section at the end.</p>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:unnamed-chunk-18">Table 3.1: </span>The gear phases. Between and around them, attack power follows the straight line through these guesses.</caption>
+<thead><tr class="header">
+<th align="left">Phase</th>
+<th align="right">Main-hand weapon DPS</th>
+<th align="right">Attack power (our guess)</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Pre-BiS</td>
+<td align="right">42.0</td>
+<td align="right">1000</td>
+</tr>
+<tr class="even">
+<td align="left">Phase 1</td>
+<td align="right">51.0</td>
+<td align="right">1150</td>
+</tr>
+<tr class="odd">
+<td align="left">Phase 2</td>
+<td align="right">58.0</td>
+<td align="right">1300</td>
+</tr>
+<tr class="even">
+<td align="left">Phase 3</td>
+<td align="right">65.5</td>
+<td align="right">1400</td>
+</tr>
+<tr class="odd">
+<td align="left">Phase 4</td>
+<td align="right">73.0</td>
+<td align="right">1500</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two more assumptions, the same in both games:</p>
+<ul>
+<li>
+<strong>No world buffs.</strong> They won’t be in Forever, so we leave them out of Classic too, which keeps the comparison fair. It’s worth remembering, though, that in real Classic raids world buffs made warriors hit much harder, and so gave them much more rage.</li>
+<li>
+<strong>Unbridled Wrath works as its tooltip says</strong>: 1 rage on 60% of landed white hits and Heroic Strikes in Forever, and 40% of landed white hits in Classic. wowsims’ launch logs measure 58.8% at 5/5 (EV-0148). In the beta it only procs on about 36% of hits because of a bug, but the developers have confirmed a fix (see <a href="known-bugs.html#bug-ubw">BUG-1</a>), so we use the fixed value.</li>
+</ul>
+<p>This chapter is built on other people’s work. The rage each Forever swing gives comes from combat logs shared by Tarch, Ryqenz (Zomd Aya), Siax, Budder, Ceece and elvenfresh (see the <a href="rage.html#rage">Rage Generation chapter</a>). The talents, and the numbers for Bloodthirst, Whirlwind and Heroic Strike, are the beta client’s tooltips as read by Chris Baldwin’s <a href="https://talentsforever.com">talentsforever.com</a>. Classic’s rage formula comes from a <a href="https://www.bluetracker.gg/wow/topic/eu-en/83678537-the-new-rage-formula-by-kalgan/">blue post by Kalgan</a>, and the Classic mechanics in our fight simulator (the attack table, crit suppression, rage refunds and Deep Wounds) follow GuybrushGit’s <a href="https://github.com/GuybrushGit/WarriorSim">WarriorSim</a>, timhul’s <a href="https://github.com/timhul/ClassicSim">ClassicSim</a> and the <a href="https://github.com/magey/classic-warrior/wiki">Classic warrior wiki</a> run by magey. Everyone is credited in the <a href="contributors.html#contributors">Contributors</a> chapter.</p>
+</div>
+<div id="step-1-one-swing" class="section level2" number="3.2">
+<h2>
+<span class="header-section-number">3.2</span> Step 1: one swing<a class="anchor" aria-label="anchor" href="#step-1-one-swing"><i class="fas fa-link"></i></a>
+</h2>
+<p>Everything starts with a single white swing (a normal auto attack). In both games, a normal hit does:</p>
+<p><span class="math display">\[\begin{equation}
+Damage = \left(\text{weapon DPS} + \frac{AP}{14}\right) \times \text{weapon speed} \times \text{armor}
+\end{equation}\]</span></p>
+<ul>
+<li>
+<strong>weapon DPS × weapon speed</strong> is the weapon’s average hit.</li>
+<li>
+<strong>AP / 14 × weapon speed</strong> is what attack power adds: 1 damage for every 14 attack power, for each second of weapon speed.</li>
+<li>
+<strong>armor</strong> is the share of the damage the boss’s armor lets through, about 75% with Sunder Armor and Faerie Fire up.</li>
+</ul>
+<p>This is the Classic formula, and we assume Forever uses the same one. The logs agree with its attack power part (attack power adds damage at the Classic rate), but the logged hits come out lower than the formula gives, which is still an open question (see <a href="scaling.html#scaling-hit-gap">Why are the logged hits smaller?</a>). What matters here is its shape. Every piece is either added or multiplied by a fixed number, so <strong>the damage of a swing grows in a straight line with your gear</strong>, in both games.</p>
+<p>The rage that swing gives is where the two games split:</p>
+<ul>
+<li>
+<strong>Classic:</strong> <span class="math inline">\(Rage = 7.5 \times Damage / C\)</span>, where <span class="math inline">\(C = 230.6\)</span> at level 60 (from <a href="https://www.bluetracker.gg/wow/topic/eu-en/83678537-the-new-rage-formula-by-kalgan/">Kalgan’s blue post</a>). A bigger hit gives more rage, in a straight line.</li>
+<li>
+<strong>Forever:</strong> <span class="math inline">\(Rage = rate \times \text{weapon speed}\)</span>, which is <span class="math inline">\(3.46 \times 2.7 = 9.3\)</span> rage for our main hand, however hard it hits. A crit gives twice that, but how hard the crit hits doesn’t matter either.</li>
+</ul>
+<div class="figure">
+<span style="display:block;" id="fig:scaling-swing"></span>
+<img src="marrow_eternal_compendium_files/figure-html/scaling-swing-1.png" alt="One normal (not critical) main-hand hit, as the weapon gets better. Left: its damage grows in a straight line, the same in both games. Right: in Classic that bigger hit also gives more rage, while in Forever the rage stays the same. They give the same rage at about 55 weapon DPS, between phases 1 and 2." width="864"><p class="caption">
+Figure 3.1: One normal (not critical) main-hand hit, as the weapon gets better. Left: its damage grows in a straight line, the same in both games. Right: in Classic that bigger hit also gives more rage, while in Forever the rage stays the same. They give the same rage at about 55 weapon DPS, between phases 1 and 2.
+</p>
+</div>
+<p>So both games turn a swing into rage along a straight line, which is where the idea that rage “scales linearly” comes from. But they’re straight lines in different things. <strong>Classic’s rage follows your damage. Forever’s follows your weapon speed</strong>, which doesn’t change when you upgrade to a better weapon of the same speed. That’s why Forever’s line is flat.</p>
+<p>With a fresh level 60’s weapon, a Forever swing gives more rage than a Classic one; with a well-geared one, it’s the other way round. But that’s only one swing. What really matters is what the rage turns into.</p>
+</div>
+<div id="step-2-what-rage-buys" class="section level2" number="3.3">
+<h2>
+<span class="header-section-number">3.3</span> Step 2: what rage buys<a class="anchor" aria-label="anchor" href="#step-2-what-rage-buys"><i class="fas fa-link"></i></a>
+</h2>
+<p>Rage isn’t worth anything until you spend it. Our rotation spends it in a fixed order:</p>
+<ol style="list-style-type: decimal">
+<li>
+<strong>Bloodthirst</strong>, whenever it’s ready (every 6 seconds, for 30 rage).</li>
+<li>
+<strong>Whirlwind</strong>, whenever it’s ready and Bloodthirst isn’t about to come back, which works out to about 5 a minute in Classic and 6.5 in Forever, where Improved Whirlwind cuts its cooldown to 8 seconds and adds 30% to its damage. It costs 25 rage in Forever (25 in Classic).</li>
+<li>
+<strong>Heroic Strike</strong>, with whatever is left.</li>
+<li>Anything beyond that is wasted when the rage bar is full.</li>
+</ol>
+<p>For each of these we can work out its <strong>damage per rage</strong>: how much damage it adds for each point of rage you spend on it. Heroic Strike needs a little care, because it replaces a white swing. What it really adds is its damage <em>minus</em> the damage of the swing it replaces, and what it really costs is its 12 rage <em>plus</em> the rage that swing would have given.</p>
+<p>A good way to picture all this is as a row of blocks, one per ability. Each block is as wide as the rage per second that ability can use, and as tall as its damage per rage. Your rage fills the blocks from the left, and the area you manage to fill is the damage your rage turns into each second.</p>
+<div class="figure">
+<span style="display:block;" id="fig:scaling-blocks"></span>
+<img src="marrow_eternal_compendium_files/figure-html/scaling-blocks-1.png" alt="What each point of rage buys with phase 2 gear. Each block is one ability: as wide as the rage per second it can use, and as tall as the damage it adds for each point of rage. Rage fills the blocks from the left (the dashed line is how much rage you get each second), and the filled area is the damage your rage turns into each second. Classic's rage runs out just before the end of Whirlwind. Forever's covers Bloodthirst and Whirlwind and reaches a little way into Heroic Strike." width="672"><p class="caption">
+Figure 3.2: What each point of rage buys with phase 2 gear. Each block is one ability: as wide as the rage per second it can use, and as tall as the damage it adds for each point of rage. Rage fills the blocks from the left (the dashed line is how much rage you get each second), and the filled area is the damage your rage turns into each second. Classic’s rage runs out just before the end of Whirlwind. Forever’s covers Bloodthirst and Whirlwind and reaches a little way into Heroic Strike.
+</p>
+</div>
+<p>A few things are worth noticing:</p>
+<ul>
+<li>
+<strong>The blocks are in a different order of height.</strong> In Classic, Bloodthirst is the best use of rage (18 damage per rage, against 13.3 for Whirlwind). In Forever it’s Whirlwind, which now hits with both weapons (26.9 against 19.5). The <a href="abilities.html#abilities">Abilities chapter</a> goes into this.</li>
+<li>
+<strong>Heroic Strike is the wide, low block at the end</strong> in both games: it can take a lot of rage (up to one per main-hand swing), but it gives the least for it: about 12 damage per rage in Classic and 11 in Forever.</li>
+<li>
+<strong>The dashed line is where the story of this chapter happens.</strong> With phase 2 gear, Classic gets 6.6 rage a second and Forever 9.3. In Forever that line never moves. In Classic, it moves right every time your gear gets better.</li>
+</ul>
+</div>
+<div id="scaling-formula" class="section level2" number="3.4">
+<h2>
+<span class="header-section-number">3.4</span> Step 3: the formula<a class="anchor" aria-label="anchor" href="#scaling-formula"><i class="fas fa-link"></i></a>
+</h2>
+<p>Putting the two steps together, your damage per second is your white damage plus the filled area:</p>
+<p><span class="math display" id="eq:scaling-d">\[\begin{equation}
+D(g) = W(g) + \int_0^{R(g)} \eta(\rho, g)\, d\rho
+\tag{3.1}
+\end{equation}\]</span></p>
+<p>That looks more intimidating than it is. Here’s what each piece means:</p>
+<ul>
+<li>
+<span class="math inline">\(g\)</span> is your gear, here the main-hand weapon’s DPS.</li>
+<li>
+<span class="math inline">\(D(g)\)</span> is your total damage per second.</li>
+<li>
+<span class="math inline">\(W(g)\)</span> is the damage per second of your white swings.</li>
+<li>
+<span class="math inline">\(R(g)\)</span> is how much rage you get per second: the dashed line in Figure <a href="scaling.html#fig:scaling-blocks">3.2</a>.</li>
+<li>
+<span class="math inline">\(\rho\)</span> (the Greek letter rho, which looks a bit like a p) is a position along the bottom axis of Figure <a href="scaling.html#fig:scaling-blocks">3.2</a>: how many points of rage per second we’ve counted so far.</li>
+<li>
+<span class="math inline">\(\eta(\rho, g)\)</span> (the Greek letter eta) is the height of the blocks at that position: the damage per rage of whichever ability that point of rage goes to.</li>
+<li>
+<span class="math inline">\(d\rho\)</span> (read “d-rho”) is the width of a very thin slice of the bottom axis, a sliver of rage per second. So <span class="math inline">\(\eta(\rho, g)\, d\rho\)</span> is a thin strip, its height times its width: the damage that sliver of rage buys.</li>
+<li>The integral sign, <span class="math inline">\(\int_0^{R}\)</span>, means “add up all the strips”, from the first one (<span class="math inline">\(\rho = 0\)</span>) to the last one you have (<span class="math inline">\(\rho = R\)</span>). Together they make the filled area. Since the blocks are flat, it’s the same as adding up width × height for each filled block.</li>
+</ul>
+<p>This is a model of an <em>average</em> second of fighting: it knows nothing about cooldowns lining up badly, lucky streaks of crits or rage piling up at the cap. So before we lean on it, we should check it against the fight simulator, which plays every swing out:</p>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:unnamed-chunk-21">Table 3.2: </span>Damage per second from the formula, against the average of 200 simulated three-minute fights at each phase in our simulator, and for today’s Forever in wowsims (200 fights each). Deep Wounds is left out of all three, since it doesn’t use rage. Classic can’t be run in wowsims, which only simulates today’s game.</caption>
+<colgroup>
+<col width="12%">
+<col width="12%">
+<col width="21%">
+<col width="12%">
+<col width="16%">
+<col width="25%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Phase</th>
+<th align="left">Game</th>
+<th align="right">Our simulator</th>
+<th align="right">Formula</th>
+<th align="left">Difference</th>
+<th align="left">wowsims</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Pre-BiS</td>
+<td align="left">Classic</td>
+<td align="right">198</td>
+<td align="right">207</td>
+<td align="left">+4.3%</td>
+<td align="left"></td>
+</tr>
+<tr class="even">
+<td align="left">Pre-BiS</td>
+<td align="left">Forever</td>
+<td align="right">293</td>
+<td align="right">292</td>
+<td align="left">-0.1%</td>
+<td align="left">273 (ours +7.2%)</td>
+</tr>
+<tr class="odd">
+<td align="left">Phase 1</td>
+<td align="left">Classic</td>
+<td align="right">244</td>
+<td align="right">250</td>
+<td align="left">+2.4%</td>
+<td align="left"></td>
+</tr>
+<tr class="even">
+<td align="left">Phase 1</td>
+<td align="left">Forever</td>
+<td align="right">338</td>
+<td align="right">338</td>
+<td align="left">-0.1%</td>
+<td align="left">316 (ours +7.1%)</td>
+</tr>
+<tr class="odd">
+<td align="left">Phase 2</td>
+<td align="left">Classic</td>
+<td align="right">277</td>
+<td align="right">285</td>
+<td align="left">+2.9%</td>
+<td align="left"></td>
+</tr>
+<tr class="even">
+<td align="left">Phase 2</td>
+<td align="left">Forever</td>
+<td align="right">373</td>
+<td align="right">373</td>
+<td align="left">-0.1%</td>
+<td align="left">349 (ours +7.0%)</td>
+</tr>
+<tr class="odd">
+<td align="left">Phase 3</td>
+<td align="left">Classic</td>
+<td align="right">318</td>
+<td align="right">324</td>
+<td align="left">+1.8%</td>
+<td align="left"></td>
+</tr>
+<tr class="even">
+<td align="left">Phase 3</td>
+<td align="left">Forever</td>
+<td align="right">411</td>
+<td align="right">410</td>
+<td align="left">-0.2%</td>
+<td align="left">384 (ours +7.0%)</td>
+</tr>
+<tr class="odd">
+<td align="left">Phase 4</td>
+<td align="left">Classic</td>
+<td align="right">359</td>
+<td align="right">362</td>
+<td align="left">+0.9%</td>
+<td align="left"></td>
+</tr>
+<tr class="even">
+<td align="left">Phase 4</td>
+<td align="left">Forever</td>
+<td align="right">449</td>
+<td align="right">448</td>
+<td align="left">-0.2%</td>
+<td align="left">420 (ours +6.9%)</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Simmed with <a href="https://github.com/wowsims/forever/commit/297848d">wowsims forever @297848d</a>, 2026-12-01.</em></p>
+<p>The formula lands within 4.3% of the simulator at every phase, in both games. For today’s Forever we can also check our simulator against wowsims, the community simulator, which plays the same warrior out under the game’s real rules: ours comes out +6.9% to +7.2% from it. Our simulator is a simplified model (no reaction time, a simpler attack queue), and from here on wowsims gives the numbers for today’s game wherever it can; our simulator stays for Classic and for the comparisons wowsims can’t run. It sits a little above it, most of all for Classic at pre-BiS, where rage is shortest: in a real fight, waiting for rage also means abilities come back at awkward moments, which an average can’t see. (Forever’s difference is the same at every phase because its simulated fights play out swing for swing the same with any weapon, so they share the same luck.) Over a whole fight, the lucky and unlucky moments mostly cancel out, so the simple picture of blocks filling up is a good description of what’s really going on. That means we can use it to understand <em>why</em> damage scales the way it does, and use the simulator for the numbers.</p>
+</div>
+<div id="step-4-what-a-better-weapon-changes" class="section level2" number="3.5">
+<h2>
+<span class="header-section-number">3.5</span> Step 4: what a better weapon changes<a class="anchor" aria-label="anchor" href="#step-4-what-a-better-weapon-changes"><i class="fas fa-link"></i></a>
+</h2>
+<p>Now for the real question: what happens to <span class="math inline">\(D\)</span> when <span class="math inline">\(g\)</span> goes up? Look at Equation <a href="scaling.html#eq:scaling-d">(3.1)</a> again. Gear shows up in three places: in the white damage <span class="math inline">\(W(g)\)</span>, in the height of the blocks <span class="math inline">\(\eta(\rho, g)\)</span>, and in where the filling stops, <span class="math inline">\(R(g)\)</span>.</p>
+<div id="calculus-words" class="section level3" number="3.5.1">
+<h3>
+<span class="header-section-number">3.5.1</span> Two words from calculus<a class="anchor" aria-label="anchor" href="#calculus-words"><i class="fas fa-link"></i></a>
+</h3>
+<p>To answer that, we need two ideas from calculus. Both are simpler than they sound.</p>
+<ul>
+<li>A <strong>differential</strong> is a very small change in something. We write it with a <span class="math inline">\(d\)</span> in front: <span class="math inline">\(dg\)</span> is a tiny improvement to your gear (say, a tiny bit more weapon DPS), and <span class="math inline">\(dD\)</span> is the tiny change in your damage that comes with it. The <span class="math inline">\(d\rho\)</span> in Equation <a href="scaling.html#eq:scaling-d">(3.1)</a> is the same idea: a tiny sliver of rage per second.</li>
+<li>A <strong>derivative</strong> is one small change divided by another: how much one thing moves for each bit that another thing moves. <span class="math inline">\(dD/dg\)</span> reads “the change in damage per change in gear”. If <span class="math inline">\(dD/dg = 4\)</span>, then one more point of weapon DPS gives you about 4 more damage per second. It’s the slope of the damage curve: steep where upgrades are worth a lot, flat where they aren’t. When something doesn’t change with gear at all, its derivative is 0.</li>
+</ul>
+<p>You’ll also see a curly <span class="math inline">\(\partial\)</span> in place of <span class="math inline">\(d\)</span>. It means the same thing, a small change, but with everything else held still. <span class="math inline">\(\partial \eta / \partial g\)</span> asks how much taller a block gets when your gear improves, <em>without</em> moving where your rage runs out.</p>
+</div>
+<div id="what-a-better-weapon-does-to-the-formula" class="section level3" number="3.5.2">
+<h3>
+<span class="header-section-number">3.5.2</span> What a better weapon does to the formula<a class="anchor" aria-label="anchor" href="#what-a-better-weapon-does-to-the-formula"><i class="fas fa-link"></i></a>
+</h3>
+<p>Taking the derivative of Equation <a href="scaling.html#eq:scaling-d">(3.1)</a> needs one standard rule of calculus, the Leibniz rule, because gear changes both what’s inside the integral (the heights) and where it stops (the rage income). It splits the answer into exactly three effects:</p>
+<p><span class="math display" id="eq:scaling-dd">\[\begin{equation}
+\frac{dD}{dg} = \underbrace{\frac{dW}{dg}}_{\text{bigger white hits}} + \underbrace{\int_0^{R} \frac{\partial \eta}{\partial g}\, d\rho}_{\text{every point of rage buys more}} + \underbrace{\eta(R, g) \times \frac{dR}{dg}}_{\text{more points of rage}}
+\tag{3.2}
+\end{equation}\]</span></p>
+<p>Here’s each piece, one at a time:</p>
+<ul>
+<li>
+<span class="math inline">\(\frac{dD}{dg}\)</span>, on the left, is what we’re after: how much more damage per second you get for a small upgrade.</li>
+<li>
+<strong>First term, <span class="math inline">\(\frac{dW}{dg}\)</span>: bigger white hits.</strong> How much your white damage per second goes up. Your swings hit harder, so this is always positive. Same in both games.</li>
+<li>
+<strong>Second term, <span class="math inline">\(\int_0^{R} \frac{\partial \eta}{\partial g}\, d\rho\)</span>: every point of rage buys more.</strong> Inside the integral, <span class="math inline">\(\frac{\partial \eta}{\partial g}\)</span> is how much taller each block gets with better gear: Bloodthirst scales with attack power, and Whirlwind and Heroic Strike with the weapon too. The integral adds that up over all the rage you already have, from <span class="math inline">\(0\)</span> to <span class="math inline">\(R\)</span>. In the blocks picture, it’s the extra area you get by raising the filled blocks, without filling any more of them. Same in both games.</li>
+<li>
+<strong>Third term, <span class="math inline">\(\eta(R, g) \times \frac{dR}{dg}\)</span>: more points of rage.</strong> It has two parts, multiplied. <span class="math inline">\(\frac{dR}{dg}\)</span> is how much your rage income goes up with better gear. <span class="math inline">\(\eta(R, g)\)</span> is the height of the block exactly where your rage runs out, which is what each new point of rage buys, since new rage always goes to the next ability in line. In the blocks picture, it’s the extra area you get by filling a little further to the right.</li>
+</ul>
+<p>The third term is where the two games part ways. In Classic, rage comes from damage, so <span class="math inline">\(dR/dg = 7.5 / C \times\)</span> (the extra white damage per second), which is always positive. <strong>In Forever, rage doesn’t depend on damage at all, so <span class="math inline">\(dR/dg = 0\)</span> and the whole third term disappears.</strong></p>
+<p>Here’s what that looks like for a big upgrade, from a pre-BiS weapon straight to a phase 4 one:</p>
+<div class="figure">
+<span style="display:block;" id="fig:scaling-upgrade"></span>
+<img src="marrow_eternal_compendium_files/figure-html/scaling-upgrade-1.png" alt="Upgrading from a pre-BiS weapon to a phase 4 one, in rage blocks. Light grey: what your rage bought before. Blue: the same rage buys more, because every ability hits harder (both games). Orange: new rage from your bigger hits, spent on the next abilities in line. Only Classic gets any: in Forever, your rage stays where it was." width="672"><p class="caption">
+Figure 3.3: Upgrading from a pre-BiS weapon to a phase 4 one, in rage blocks. Light grey: what your rage bought before. Blue: the same rage buys more, because every ability hits harder (both games). Orange: new rage from your bigger hits, spent on the next abilities in line. Only Classic gets any: in Forever, your rage stays where it was.
+</p>
+</div>
+<p>In Classic, this upgrade adds 76 damage per second through rage: 37 because the rage it already had buys more, and 39 from new rage, which pays for the Whirlwinds it couldn’t afford before and the first Heroic Strikes. In Forever it adds 71, all of it from the rage buying more. That’s how Classic catches up: at pre-BiS, Forever’s rage buys 149 damage per second against Classic’s 73, and at phase 4 it’s 220 against 149.</p>
+</div>
+<div id="what-that-does-to-the-shape" class="section level3" number="3.5.3">
+<h3>
+<span class="header-section-number">3.5.3</span> What that does to the shape<a class="anchor" aria-label="anchor" href="#what-that-does-to-the-shape"><i class="fas fa-link"></i></a>
+</h3>
+<p>We can now say exactly what shape each game’s damage has as gear gets better.</p>
+<p><strong>Forever: a straight line.</strong> White damage grows in a straight line with gear, and so does the height of every block, while the rage income <span class="math inline">\(R\)</span> never moves. So <span class="math inline">\(D(g)\)</span> is a straight line too. In the fight simulator this is exact: with the same random numbers, a Forever fight plays out swing for swing the same with any weapon, and only the damage numbers get bigger.</p>
+<p><strong>Classic: a line that bends upward, then straightens.</strong> Two things grow together here: how much rage you have (<span class="math inline">\(R\)</span> grows in a straight line with gear) and what each point buys (<span class="math inline">\(\eta\)</span> does too). When two things that both grow in a straight line get multiplied, the result curves upward, like the area of a square as its side grows. That’s the quadratic part, and it’s strongest while Classic’s new rage still goes to Bloodthirst and Whirlwind, whose damage per rage keeps growing with gear.</p>
+<p>Once Bloodthirst and Whirlwind are covered, new rage goes to Heroic Strike, and something neat happens: in Classic, Heroic Strike’s damage per rage barely changes with gear. Its real cost is its 12 rage plus the rage of the swing it replaces, and in Classic that swing gives more rage as your gear improves. So both the top and the bottom of</p>
+<p><span class="math display">\[\eta_{HS} = \frac{\text{Heroic Strike's damage} - \text{the swing's damage}}{12 + \text{the swing's rage}}\]</span></p>
+<p>grow with gear, and they roughly cancel out: Classic’s Heroic Strike gives about 12.2 damage per rage at pre-BiS and 12.2 at phase 4, while Forever’s, whose swing always gives the same rage, climbs from 9.9 to 12.2. With a flat block at the margin, the third term of Equation <a href="scaling.html#eq:scaling-dd">(3.2)</a> settles down to a steady extra, and Classic’s damage straightens out into a line that’s steeper than Forever’s. Much further up, when Heroic Strike goes out on every swing and the rage bar fills up, new rage is wasted, <span class="math inline">\(\eta = 0\)</span>, and the extra disappears again. Our warrior never gets that far.</p>
+<p>Where each game’s rage runs out, across all the gear in between, shows all of this at a glance:</p>
+<div class="figure">
+<span style="display:block;" id="fig:scaling-side"></span>
+<img src="marrow_eternal_compendium_files/figure-html/scaling-side-1.png" alt="Where your rage runs out as your gear gets better. The shaded bands are the rage blocks from Figure \@ref(fig:scaling-blocks) stacked up: the first 4.7 rage per second goes to Bloodthirst, the next up to 6.8 to Whirlwind, and anything above that to Heroic Strike. Forever's rage (blue) is the same at every phase, just past the core rotation. Classic's (grey) climbs with gear: it can't afford every Whirlwind until about 60 weapon DPS, and then moves on into Heroic Strike." width="672"><p class="caption">
+Figure 3.4: Where your rage runs out as your gear gets better. The shaded bands are the rage blocks from Figure <a href="scaling.html#fig:scaling-blocks">3.2</a> stacked up: the first 4.7 rage per second goes to Bloodthirst, the next up to 6.8 to Whirlwind, and anything above that to Heroic Strike. Forever’s rage (blue) is the same at every phase, just past the core rotation. Classic’s (grey) climbs with gear: it can’t afford every Whirlwind until about 60 weapon DPS, and then moves on into Heroic Strike.
+</p>
+</div>
+</div>
+</div>
+<div id="the-off-hand-and-dual-wield-specialization" class="section level2" number="3.6">
+<h2>
+<span class="header-section-number">3.6</span> The off hand and Dual Wield Specialization<a class="anchor" aria-label="anchor" href="#the-off-hand-and-dual-wield-specialization"><i class="fas fa-link"></i></a>
+</h2>
+<p>Figure <a href="scaling.html#fig:scaling-side">3.4</a> raises a question: why does Forever’s rage line start above Classic’s? It seems backwards, since Classic is the game remembered for its rage. The answer is almost entirely in one hand.</p>
+<p>Here’s where each game’s rage comes from, split by source:</p>
+<div class="figure">
+<span style="display:block;" id="fig:scaling-sources"></span>
+<img src="marrow_eternal_compendium_files/figure-html/scaling-sources-1.png" alt="Where the rage per second comes from, for our dual wielder against a boss, at three phases. The main hands (blue) are close at pre-BiS, and Classic's pulls ahead as its hits get bigger. The big difference is the off hand (orange): Forever's gives about 1.9 times as much rage as Classic's at pre-BiS, and more than Classic's even at phase 4." width="672"><p class="caption">
+Figure 3.5: Where the rage per second comes from, for our dual wielder against a boss, at three phases. The main hands (blue) are close at pre-BiS, and Classic’s pulls ahead as its hits get bigger. The big difference is the off hand (orange): Forever’s gives about 1.9 times as much rage as Classic’s at pre-BiS, and more than Classic’s even at phase 4.
+</p>
+</div>
+<p>At pre-BiS, Forever’s main hand is ahead (3.9 per second, against 2.7 in Classic), partly because its crits give double rage. The off hands are further apart: 3.2 against 1.7. That one bar is 38% of the gap between the two games. Forever’s new <strong>Reckless Swings</strong> (purple) is another 33%, added on 2 November: every 15 seconds, your next 4 attacks give 5 extra rage each. A dual wielder lands that many attacks well within its 8 seconds, so it’s a steady 1.33 rage per second at every phase, for 25% of your base health each time. It gets its own section <a href="scaling.html#reckless-swings">below</a>.</p>
+<div id="why-the-off-hands-are-so-different" class="section level3" number="3.6.1">
+<h3>
+<span class="header-section-number">3.6.1</span> Why the off hands are so different<a class="anchor" aria-label="anchor" href="#why-the-off-hands-are-so-different"><i class="fas fa-link"></i></a>
+</h3>
+<p>In both games, the off hand starts out at half. In Classic, an off-hand weapon hits for half damage, and since rage follows damage, it gives half the rage. In Forever, the logs show the off hand’s rate is half the main hand’s: 1.73 rage per second of weapon speed, against 3.46.</p>
+<p>Dual Wield Specialization, which every dual-wield Fury build takes, is where the two games part ways. At 5/5:</p>
+<ul>
+<li>
+<strong>In Classic</strong>, it adds 25% to off-hand damage, and nothing else. The off hand’s rage goes up by the same 25%, since it follows damage.</li>
+<li>
+<strong>In Forever</strong>, its tooltip says it adds 25% to off-hand damage and <strong>50% to off-hand rage</strong>. (Until 1 October it was 100%, and it gave 10% off-hand hit too, which has moved to the new Furious Precision talent.)</li>
+</ul>
+<p>For two weapons with the same DPS, that puts the off hand’s rage, compared with the main hand’s, at:</p>
+<p><span class="math display">\[\underbrace{\frac{1}{2} \times 1.25 = \frac{5}{8}}_{\text{Classic}} \qquad \text{against} \qquad \underbrace{\frac{1}{2} \times 1.5 = \frac{3}{4}}_{\text{Forever}}\]</span></p>
+<p>So in Forever the off hand gives three quarters of the main hand’s rage per second, and with Furious Precision’s extra 10% hit it lands more often than the main hand, which brings it close to the main hand’s share. In Classic, the off hand never got past five eighths.</p>
+</div>
+<div id="what-the-talent-is-worth" class="section level3" number="3.6.2">
+<h3>
+<span class="header-section-number">3.6.2</span> What the talent is worth<a class="anchor" aria-label="anchor" href="#what-the-talent-is-worth"><i class="fas fa-link"></i></a>
+</h3>
+<p>We can switch the talent off in the model and see what happens to each game’s rage:</p>
+<div class="figure">
+<span style="display:block;" id="fig:scaling-dws"></span>
+<img src="marrow_eternal_compendium_files/figure-html/scaling-dws-1.png" alt="What Dual Wield Specialization adds to your rage per second (the shaded band between the two lines), in each game. The dashed horizontal line is the 6.8 rage per second that Bloodthirst and Whirlwind use. In Forever, the talent adds 1.1 rage per second at every phase, which is what lifts Forever's rage from around that line to clearly above it. In Classic, it adds only a little, through its bigger off-hand hits." width="864"><p class="caption">
+Figure 3.6: What Dual Wield Specialization adds to your rage per second (the shaded band between the two lines), in each game. The dashed horizontal line is the 6.8 rage per second that Bloodthirst and Whirlwind use. In Forever, the talent adds 1.1 rage per second at every phase, which is what lifts Forever’s rage from around that line to clearly above it. In Classic, it adds only a little, through its bigger off-hand hits.
+</p>
+</div>
+<p>In Forever, Dual Wield Specialization is worth 1.1 rage per second, at every phase. That’s about 40% of all the rage a Classic warrior gains from going from a pre-BiS weapon to a phase 4 one. Take it away, and Forever’s rage (8.2 per second) only just covers Bloodthirst and Whirlwind, about where a phase 2 Classic warrior is. In Classic, the same talent adds 0.4 to 0.6 rage per second, as a side effect of its bigger off-hand hits.</p>
+<p>The formula from Step 3 can also tell us what that rage is worth in damage. Switching the talent off takes away its bigger off-hand hits and its extra rage, and we can split the two by first holding the rage where it would be without the talent:</p>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:unnamed-chunk-26">Table 3.3: </span>What 5/5 Dual Wield Specialization adds to your damage, from the formula, split into its bigger (and, in Forever, more often landing) off-hand hits and the extra rage they give.</caption>
+<colgroup>
+<col width="8%">
+<col width="8%">
+<col width="30%">
+<col width="29%">
+<col width="22%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Phase</th>
+<th align="left">Game</th>
+<th align="left">Damage added by the talent</th>
+<th align="left">From bigger off-hand hits</th>
+<th align="left">From the extra rage</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Pre-BiS</td>
+<td align="left">Classic</td>
+<td align="left">+7%</td>
+<td align="left">+5%</td>
+<td align="left">+2%</td>
+</tr>
+<tr class="even">
+<td align="left">Pre-BiS</td>
+<td align="left">Forever</td>
+<td align="left">+10%</td>
+<td align="left">+6%</td>
+<td align="left">+4%</td>
+</tr>
+<tr class="odd">
+<td align="left">Phase 2</td>
+<td align="left">Classic</td>
+<td align="left">+7%</td>
+<td align="left">+5%</td>
+<td align="left">+2%</td>
+</tr>
+<tr class="even">
+<td align="left">Phase 2</td>
+<td align="left">Forever</td>
+<td align="left">+10%</td>
+<td align="left">+6%</td>
+<td align="left">+4%</td>
+</tr>
+<tr class="odd">
+<td align="left">Phase 4</td>
+<td align="left">Classic</td>
+<td align="left">+7%</td>
+<td align="left">+5%</td>
+<td align="left">+2%</td>
+</tr>
+<tr class="even">
+<td align="left">Phase 4</td>
+<td align="left">Forever</td>
+<td align="left">+9%</td>
+<td align="left">+6%</td>
+<td align="left">+3%</td>
+</tr>
+</tbody>
+</table></div>
+<p>In Classic, Dual Wield Specialization is a damage talent: it adds about 7% to your damage, most of it straight from the bigger off-hand hits. In Forever, it’s the most important rage talent a dual wielder has: it adds about 10% to your damage, and about 37% of that comes from the rage it gives, which pays for the Bloodthirsts and Whirlwinds you couldn’t otherwise afford.</p>
+<p>That’s why the 1 to 2 October hotfixes mattered so much. Blizzard’s 1 October notes first took the off-hand rage bonus away altogether, and the hotfixes gave half of it back: +50% at 5/5, as Zirene, one of Forever’s developers, announced (see <a href="rules-history.html#rules-history">How the Rules Changed</a>).</p>
+</div>
+</div>
+<div id="step-5-the-whole-picture" class="section level2" number="3.7">
+<h2>
+<span class="header-section-number">3.7</span> Step 5: the whole picture<a class="anchor" aria-label="anchor" href="#step-5-the-whole-picture"><i class="fas fa-link"></i></a>
+</h2>
+<p>With all that in place, here’s the answer to the question we started with, from the fight simulator: 200 fights at each weapon, from 35 to 80 weapon DPS. The exact numbers depend on our guesses about gear, so read them as an illustration of the two shapes rather than as predictions.</p>
+<div class="figure">
+<span style="display:block;" id="fig:scaling-dps"></span>
+<img src="marrow_eternal_compendium_files/figure-html/scaling-dps-1.png" alt="Damage per second in simulated fights as the weapon gets better (lines: the typical fight; bands: the middle 90% of fights). Forever's damage climbs in a straight line. Classic's starts lower and climbs faster, but doesn't catch Forever by phase 4: 373 against 462 damage per second there." width="672"><p class="caption">
+Figure 3.7: Damage per second in simulated fights as the weapon gets better (lines: the typical fight; bands: the middle 90% of fights). Forever’s damage climbs in a straight line. Classic’s starts lower and climbs faster, but doesn’t catch Forever by phase 4: 373 against 462 damage per second there.
+</p>
+</div>
+<p>From pre-BiS to phase 4, Forever’s damage goes up by 54% and Classic’s by 80%. Classic starts 31% behind, because a fresh level 60’s small hits don’t give enough rage to pay for every Bloodthirst and Whirlwind, and it closes the gap because every upgrade also pays it in rage, ending 19% behind at phase 4. (Before 1 October, with Forever’s off hand at double rage but no crit bonus and Bloodthirst at 35%, Classic passed Forever between phases 3 and 4.)</p>
+<p>How much of each upgrade comes from each of the three effects in Equation <a href="scaling.html#eq:scaling-dd">(3.2)</a>? The formula can answer that exactly, one extra point of weapon DPS at a time:</p>
+<div class="figure">
+<span style="display:block;" id="fig:scaling-split"></span>
+<img src="marrow_eternal_compendium_files/figure-html/scaling-split-1.png" alt="What one more point of weapon DPS (with the attack power that comes with it) adds to your damage per second, split into the three effects of the formula. Bigger white hits (grey) add the same in both games. In Classic, the other two grow until about 60 weapon DPS, where it can afford every Whirlwind, and then level off, since from there on new rage goes to Heroic Strike, whose damage per rage hardly changes with gear. In Forever only the first two exist, and neither changes with gear." width="672"><p class="caption">
+Figure 3.8: What one more point of weapon DPS (with the attack power that comes with it) adds to your damage per second, split into the three effects of the formula. Bigger white hits (grey) add the same in both games. In Classic, the other two grow until about 60 weapon DPS, where it can afford every Whirlwind, and then level off, since from there on new rage goes to Heroic Strike, whose damage per rage hardly changes with gear. In Forever only the first two exist, and neither changes with gear.
+</p>
+</div>
+<p>In Classic, new rage makes up about 19% of what an upgrade is worth at pre-BiS, 22% at phase 2 and 21% at phase 4: a fairly steady fifth. The total grows until Classic can afford every Whirlwind, and then levels off. That’s the bend and the straightening from Step 4, seen from a different angle: while the total is growing, each upgrade is worth a bit more than the one before, and once it’s flat, every upgrade is worth the same, just more than in Forever. In Forever, the total never changes, and new rage is zero at every phase.</p>
+<p>A handy way to sum all this up is to ask what a 10% upgrade is worth: a weapon and attack power both 10% better.</p>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:unnamed-chunk-29">Table 3.4: </span>Extra damage from gear that’s 10% better (weapon DPS and attack power both up 10%), at each phase, from the formula.</caption>
+<thead><tr class="header">
+<th align="left">Phase</th>
+<th align="left">Classic</th>
+<th align="left">Forever</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Pre-BiS</td>
+<td align="left">+12.5%</td>
+<td align="left">+9.4%</td>
+</tr>
+<tr class="even">
+<td align="left">Phase 1</td>
+<td align="left">+12.8%</td>
+<td align="left">+9.5%</td>
+</tr>
+<tr class="odd">
+<td align="left">Phase 2</td>
+<td align="left">+12.6%</td>
+<td align="left">+9.5%</td>
+</tr>
+<tr class="even">
+<td align="left">Phase 3</td>
+<td align="left">+12.3%</td>
+<td align="left">+9.6%</td>
+</tr>
+<tr class="odd">
+<td align="left">Phase 4</td>
+<td align="left">+12.1%</td>
+<td align="left">+9.6%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>In Forever, 10% better gear gives a little under 10% more damage</strong> (9.4 to 9.6%), since a few things don’t scale with gear at all, like the flat part of Bloodthirst and Heroic Strike’s bonus damage. <strong>In Classic it gives more than 10%</strong> (12.1 to 12.8%), because part of every upgrade comes back as rage. That extra is the whole difference between the two games’ scaling, and it’s Classic’s “loop”: more damage, more rage, more damage.</p>
+</div>
+<div id="what-else-can-move-your-rage" class="section level2" number="3.8">
+<h2>
+<span class="header-section-number">3.8</span> What else can move your rage<a class="anchor" aria-label="anchor" href="#what-else-can-move-your-rage"><i class="fas fa-link"></i></a>
+</h2>
+<p>In Forever, how hard you hit doesn’t give you rage, but <em>how often</em> you swing does: every landed white swing gives the same lump of rage. So anything that adds landed swings moves your rage line to the right, and brings the third term of Equation <a href="scaling.html#eq:scaling-dd">(3.2)</a> back:</p>
+<ul>
+<li>
+<strong>Haste</strong>, from gear, buffs or Flurry. Logs from elvenfresh and Ceece show a hasted swing still gives its full rage (see the <a href="rage.html#haste">Haste section</a> and the <a href="flurry.html#flurry">Flurry chapter</a>), and on average every bit of haste adds the same number of swings, with no breakpoints to reach first (see <a href="flurry.html#haste-breakpoints">Haste breakpoints</a>).</li>
+<li>
+<strong>Hit</strong>, which turns misses into landed swings.</li>
+<li>
+<strong>Extra attacks</strong>, like Windfury Totem, Hand of Justice, Sword Specialization or Thrash Blade.</li>
+</ul>
+<p>All of these give Classic more rage too, since every extra swing is extra damage. The difference is that in Classic they come on top of the rage from damage, and in Forever they’re the only way left to get more, along with crit.</p>
+<p><strong>Crit</strong> is the other way. In Classic, a crit doubles a swing’s damage, so it doubles its rage too. Since 1 October, a crit doubles a Forever swing’s rage as well, though not because of its damage: it’s always exactly twice the lump. So crit is a rage stat in both games, directly and through Flurry’s extra swings (the <a href="flurry.html#flurry">Flurry chapter</a> puts a number on it), and in Forever it’s the only gear stat besides haste, hit and extra attacks that moves your rage. It’s the one place gear and rage are still tied together, and the <a href="rage-on-crit.html#rage-on-crit">Rage on Crit chapter</a> follows it through.</p>
+<p>Windfury Totem makes a good example, since it was a big part of Classic raiding. On a landed main-hand swing or instant attack, it has a 20% chance to give an extra main-hand swing with 315 bonus attack power (at most once every 1.5 seconds), and if a Heroic Strike is queued, the Heroic Strike goes out instead. In Forever the extra strike gives the rage of a main-hand white hit, rolls Unbridled Wrath and uses a Reckless Swings charge like any swing, but uses no Flurry charge (wowsims’ combat logs, EV-0138). Forever’s numbers below come from wowsims; Classic’s from our simulator.</p>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:unnamed-chunk-30">Table 3.5: </span>Windfury Totem at three phases, over 200 simulated fights each: Forever in wowsims, Classic in our simulator (a simplified model).</caption>
+<colgroup>
+<col width="7%">
+<col width="7%">
+<col width="11%">
+<col width="17%">
+<col width="13%">
+<col width="15%">
+<col width="25%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Phase</th>
+<th align="left">Game</th>
+<th align="right">DPS without</th>
+<th align="right">DPS with Windfury</th>
+<th align="left">Damage gained</th>
+<th align="left">Rage per second</th>
+<th align="left">Heroic Strikes per minute</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Pre-BiS</td>
+<td align="left">Classic</td>
+<td align="right">208</td>
+<td align="right">235</td>
+<td align="left">+13.0%</td>
+<td align="left">5.2 to 5.8</td>
+<td align="left">0.1 to 0.4</td>
+</tr>
+<tr class="even">
+<td align="left">Pre-BiS</td>
+<td align="left">Forever</td>
+<td align="right">288</td>
+<td align="right">342</td>
+<td align="left">+18.6%</td>
+<td align="left">8.4 to 9.2</td>
+<td align="left">4.0 to 7.7</td>
+</tr>
+<tr class="odd">
+<td align="left">Phase 2</td>
+<td align="left">Classic</td>
+<td align="right">289</td>
+<td align="right">326</td>
+<td align="left">+12.6%</td>
+<td align="left">6.4 to 7.1</td>
+<td align="left">1.0 to 2.5</td>
+</tr>
+<tr class="even">
+<td align="left">Phase 2</td>
+<td align="left">Forever</td>
+<td align="right">370</td>
+<td align="right">436</td>
+<td align="left">+17.9%</td>
+<td align="left">8.4 to 9.2</td>
+<td align="left">4.0 to 7.7</td>
+</tr>
+<tr class="odd">
+<td align="left">Phase 4</td>
+<td align="left">Classic</td>
+<td align="right">373</td>
+<td align="right">415</td>
+<td align="left">+11.2%</td>
+<td align="left">7.4 to 8.0</td>
+<td align="left">3.4 to 5.6</td>
+</tr>
+<tr class="even">
+<td align="left">Phase 4</td>
+<td align="left">Forever</td>
+<td align="right">446</td>
+<td align="right">524</td>
+<td align="left">+17.5%</td>
+<td align="left">8.4 to 9.2</td>
+<td align="left">4.0 to 7.7</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Simmed with <a href="https://github.com/wowsims/forever/commit/297848d">wowsims forever @297848d</a>, 2026-12-01.</em></p>
+<p>Windfury adds 17 to 19% in Forever and 11 to 13% in Classic, with more rage and more Heroic Strikes in both. What it doesn’t do is change the shape. Its 20% chance doesn’t depend on your weapon, so in Forever it moves your rage line up by the same amount at every phase, and your damage stays a straight line, just a steeper one. Extra swings that come <em>from gear</em> are different, since they tie your rage to your gear again: a Hand of Justice or a faster haste weapon is, in Forever, the closest thing left to Classic’s link between gear and rage.</p>
+</div>
+<div id="reckless-swings" class="section level2" number="3.9">
+<h2>
+<span class="header-section-number">3.9</span> Reckless Swings<a class="anchor" aria-label="anchor" href="#reckless-swings"><i class="fas fa-link"></i></a>
+</h2>
+<p>Reckless Swings is a Fury talent from Blizzard’s <a href="https://us.forums.blizzard.com/en/wow/t/2360696/9">2 November notes</a>, in row 4 of the tree (level 25). It’s a button: it costs 25% of your base health, and for the next 8 seconds, your next 4 melee attacks each give 5 extra rage. It comes back every 15 seconds. It’s the only rage source in the book that’s neither a swing nor a talent that procs from one, and like Anger Management, it doesn’t care about your gear.</p>
+<p><strong>Which attacks use a charge.</strong> The tooltip doesn’t say, but wowsims’ combat logs (EV-0138) do: a landed white swing uses one (Windfury Totem’s strike too), and so does every Heroic Strike, <strong>whether it lands or not</strong>. A missed or dodged white swing uses none, and <strong>Bloodthirst and Whirlwind use none</strong>. Pressing it also takes a 1-second global cooldown. We press it whenever it’s ready, first in the rotation. A dual wielder lands 4 swings in well under 8 seconds, so every charge gets used: 20 rage every 15 seconds or so, or about 1.33 rage per second.</p>
+<div class="inline-table"><table style="width:100%;" class="table table-sm">
+<caption>
+<span id="tab:unnamed-chunk-31">Table 3.6: </span>A Forever dual wielder without and with Reckless Swings, in wowsims, over 200 fights at each phase (each pair of fights starts from the same random seed).</caption>
+<colgroup>
+<col width="10%">
+<col width="21%">
+<col width="34%">
+<col width="14%">
+<col width="18%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Phase</th>
+<th align="left">Rage per second</th>
+<th align="left">Heroic Strikes per minute</th>
+<th align="left">DPS</th>
+<th align="left">Damage gained</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Pre-BiS</td>
+<td align="left">7.4 to 8.4</td>
+<td align="left">1.2 to 4.0</td>
+<td align="left">273 to 288</td>
+<td align="left">+5.5%</td>
+</tr>
+<tr class="even">
+<td align="left">Phase 1</td>
+<td align="left">7.4 to 8.4</td>
+<td align="left">1.2 to 4.0</td>
+<td align="left">318 to 334</td>
+<td align="left">+5.2%</td>
+</tr>
+<tr class="odd">
+<td align="left">Phase 2</td>
+<td align="left">7.4 to 8.4</td>
+<td align="left">1.2 to 4.0</td>
+<td align="left">352 to 370</td>
+<td align="left">+5.0%</td>
+</tr>
+<tr class="even">
+<td align="left">Phase 3</td>
+<td align="left">7.4 to 8.4</td>
+<td align="left">1.2 to 4.0</td>
+<td align="left">389 to 408</td>
+<td align="left">+4.8%</td>
+</tr>
+<tr class="odd">
+<td align="left">Phase 4</td>
+<td align="left">7.4 to 8.4</td>
+<td align="left">1.2 to 4.0</td>
+<td align="left">426 to 446</td>
+<td align="left">+4.7%</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Simmed with <a href="https://github.com/wowsims/forever/commit/297848d">wowsims forever @297848d</a>, 2026-12-01.</em></p>
+<p>The rage columns barely move from phase to phase: Forever’s rage doesn’t depend on gear, and each phase’s fights start from the same random seeds. Two things stand out:</p>
+<ul>
+<li>
+<strong>It gives less rage than it says.</strong> Reckless Swings itself hands out 1.32 rage per second, but your total only goes up by 0.9 at phase 2. Most of that extra rage ends up in Heroic Strike (2.9 more a minute), and in Forever every Heroic Strike replaces a white swing whose rage you never get. Bloodthirst and Whirlwind were already close to covered, so it’s mostly Heroic Strike money.</li>
+<li>
+<strong>It’s worth about the same at every phase</strong>: +4.7% to +5.5% damage. Its rage doesn’t grow with gear, but each Heroic Strike it buys hits harder, so the gain holds steady as a share. That’s a lot for one talent point.</li>
+</ul>
+<div id="how-much-the-charge-rule-matters" class="section level3" number="3.9.1">
+<h3>
+<span class="header-section-number">3.9.1</span> How much the charge rule matters<a class="anchor" aria-label="anchor" href="#how-much-the-charge-rule-matters"><i class="fas fa-link"></i></a>
+</h3>
+<p>Before wowsims’ logs settled it, this chapter assumed Bloodthirst and Whirlwind used charges too. Here’s what each reading of the tooltip would give at phase 2, in our simulator (a simplified model, since wowsims only runs the real rule):</p>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:unnamed-chunk-32">Table 3.7: </span>Reckless Swings under each reading of its tooltip, at phase 2 over 200 fights each in our simulator.</caption>
+<colgroup>
+<col width="49%">
+<col width="15%">
+<col width="14%">
+<col width="18%">
+<col width="2%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Rule</th>
+<th align="left">From Reckless Swings</th>
+<th align="left">All rage per second</th>
+<th align="left">Heroic Strikes per minute</th>
+<th align="left">DPS</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">The real rule (wowsims): landed white swings and every Heroic Strike</td>
+<td align="left">1.33</td>
+<td align="left">8.55</td>
+<td align="left">5.0</td>
+<td align="left">381</td>
+</tr>
+<tr class="even">
+<td align="left">Our old assumption: any landed attack, Bloodthirst and Whirlwind too</td>
+<td align="left">1.33</td>
+<td align="left">8.56</td>
+<td align="left">5.2</td>
+<td align="left">382</td>
+</tr>
+<tr class="odd">
+<td align="left">Only white swings use a charge</td>
+<td align="left">1.32</td>
+<td align="left">8.55</td>
+<td align="left">5.0</td>
+<td align="left">380</td>
+</tr>
+<tr class="even">
+<td align="left">Missed and dodged white swings use a charge too</td>
+<td align="left">1.08</td>
+<td align="left">8.39</td>
+<td align="left">4.6</td>
+<td align="left">377</td>
+</tr>
+<tr class="odd">
+<td align="left">A white crit doubles the extra rage</td>
+<td align="left">1.68</td>
+<td align="left">8.77</td>
+<td align="left">6.0</td>
+<td align="left">385</td>
+</tr>
+<tr class="even">
+<td align="left">Dual Wield Specialization raises it on the off hand</td>
+<td align="left">1.72</td>
+<td align="left">8.82</td>
+<td align="left">6.3</td>
+<td align="left">388</td>
+</tr>
+</tbody>
+</table></div>
+<p>The rage from Reckless Swings itself runs from 1.08 to 1.72 rage per second depending on the rule, and your damage moves by about 11 a second, around 3% at most. The old assumption and the real rule come out close (1.33 against 1.33 rage per second from the talent), because a dual wielder swings often enough to use all 4 charges either way. The one reading that would have hurt, misses using up charges, isn’t how it works.</p>
+</div>
+<div id="what-it-costs" class="section level3" number="3.9.2">
+<h3>
+<span class="header-section-number">3.9.2</span> What it costs<a class="anchor" aria-label="anchor" href="#what-it-costs"><i class="fas fa-link"></i></a>
+</h3>
+<p>25% of your <em>base</em> health is the health you’d have with no Stamina from gear. In Classic, a level 60 warrior’s base health is about 1,700, so if Forever’s is similar, each press costs about 420 health, every 15 seconds: about 28 damage a second for the whole fight, taken by you and healed by your healers. That’s small next to what a boss does to its tank, and on a raid boss most Fury warriors take little damage, so the healers can usually afford it. It matters more on fights with heavy raid damage, and while leveling with no healer, where pressing it on cooldown means eating or bandaging more often. Blood Craze and Gore Drinker give some of it back. The book doesn’t model health at all, so none of this is in the numbers above.</p>
+</div>
+</div>
+<div id="where-the-numbers-come-from" class="section level2" number="3.10">
+<h2>
+<span class="header-section-number">3.10</span> Where the numbers come from<a class="anchor" aria-label="anchor" href="#where-the-numbers-come-from"><i class="fas fa-link"></i></a>
+</h2>
+<ul>
+<li>
+<strong>Measured:</strong> the rage per swing in Forever, and that it doesn’t depend on damage or level (from level 1 to 17). That a hasted swing gives the full rage. From wowsims’ combat logs: which attacks use a Reckless Swings charge, what Windfury Totem’s strike does, and that Heroic Strike rolls Unbridled Wrath.</li>
+<li>
+<strong>From wowsims:</strong> the numbers for today’s game in the phase table, the Windfury table (Forever) and the Reckless Swings table, and the game’s rules wherever our simulator models them (Whirlwind’s 25 rage, glancing blows at 70% damage, Heroic Strike rank 8, Reckless Swings’ global cooldown).</li>
+<li>
+<strong>Announced:</strong> that a crit gives twice the rage, Dual Wield Specialization’s +50% off-hand rage, and the 2 November talents: Flurry’s 30%, Improved Whirlwind and Reckless Swings.</li>
+<li>
+<strong>Assumed from Classic:</strong> that a swing’s damage follows the same formula in Forever (the logs match how attack power adds damage, but the hits come out lower than the formula gives, which is still open), the attack table, and that the rage per swing stays the same up to level 60.</li>
+<li>
+<strong>From tooltips:</strong> Bloodthirst, Whirlwind, Heroic Strike, Improved Whirlwind and Reckless Swings.</li>
+<li>
+<strong>Our guesses:</strong> the gear at each phase, the same in both games, and without world buffs, since Forever won’t have them. In real Classic raids, world buffs made warriors hit much harder, so Classic’s rage line in Figure <a href="scaling.html#fig:scaling-side">3.4</a> would have started higher and climbed faster, and its damage would have bent upward sooner.</li>
+</ul>
+<div id="scaling-hit-gap" class="section level3" number="3.10.1">
+<h3>
+<span class="header-section-number">3.10.1</span> Why are the logged hits smaller?<a class="anchor" aria-label="anchor" href="#scaling-hit-gap"><i class="fas fa-link"></i></a>
+</h3>
+<p>The swings in our logs (from the Rage Generation chapter) hit for less than the Classic damage formula gives. The logs show 380 to 480 attack power at levels 13 to 16, and with the Classic rule (1 damage for every 14 attack power, for each second of weapon speed) that should add about 100 damage to every Battle Axe swing, but the logged Battle Axe hits are only 69 to 88. Nodrak pointed out that the mobs in these logs cast Demoralizing Shout, which lowers the warrior’s attack power, and they do: in Zomd’s Battle Axe log, the Witchwing Slayers put it on Zomd over and over. But the attack power in the logs already includes the debuff (it drops from about 420 to 440 down to 375 to 400 while it’s up), so the debuff doesn’t explain the gap on its own. What the logs do show is that attack power adds damage at the Classic rate: across the logged hits, each point of attack power adds 0.28 damage (give or take 0.02) to a Battle Axe swing, where the Classic rule gives 0.27. It’s the starting point that’s off: the hits are lower than the Classic formula gives at any attack power. So the open question is the base of the formula (the weapon’s damage, or a reduction we haven’t found), not how attack power scales. Logs against mobs that don’t shout, with the weapon’s damage range posted, would settle it.</p>
+<p>Now that the game has launched, the most useful logs for this chapter would show a Bloodthirst and Whirlwind rotation at level 36 or above, with the gear and buffs posted, so we can check the rage income and the damage per rage of each block directly.</p>
+</div>
+</div>
+<div id="conclusion" class="section level2" number="3.11">
+<h2>
+<span class="header-section-number">3.11</span> Conclusion<a class="anchor" aria-label="anchor" href="#conclusion"><i class="fas fa-link"></i></a>
+</h2>
+<p>Here’s what the chapter comes down to:</p>
+<ol style="list-style-type: decimal">
+<li><p><strong>Rage grows in a straight line in both games, but with different things.</strong> In Classic, the rage from a swing follows how hard it hits. In Forever, it follows the weapon’s speed, so a better weapon of the same speed gives exactly the same rage. A Forever swing gives more rage than a Classic one with a weak weapon, and less with a strong one.</p></li>
+<li><p><strong>Forever’s rage doesn’t grow with weapon damage or attack power.</strong> With the same crit, it’s the same at every phase: enough for Bloodthirst and Whirlwind, with about 1.9 rage per second left over for Heroic Strike. Reckless Swings, new on 2 November, is a big part of that: 1.33 rage per second that doesn’t depend on gear at all. Classic’s rage grows with every upgrade, so a better geared Classic warrior can afford more of the rotation, and then more Heroic Strikes on top.</p></li>
+<li><p><strong>Forever’s rage leans on the off hand.</strong> In Classic, the off hand hit for half damage, so it gave about five eighths of the main hand’s rage even with Dual Wield Specialization. In Forever, the talent raises the off hand’s rage by half, to three quarters of the main hand’s, and with Furious Precision’s extra hit it lands more often than the main hand. The talent is worth about 1.1 rage per second, the difference between only just covering Bloodthirst and Whirlwind and having room for Heroic Strike.</p></li>
+<li><p><strong>Damage is your white hits plus what your rage buys.</strong> Picturing rage as filling a row of ability blocks is enough to reproduce what our fight simulator does. It shows that a gear upgrade does three things: it makes your white hits bigger, it makes every point of rage buy more, and it gives you more points of rage. Forever only gets the first two.</p></li>
+<li><p><strong>That third effect is what changes the shape.</strong> Without it, Forever’s damage grows in a straight line with gear. With it, Classic’s damage bends upward while its new rage goes to Bloodthirst and Whirlwind, and straightens out once the new rage goes to Heroic Strike, whose damage per rage in Classic stays about the same as gear improves.</p></li>
+<li><p><strong>In Forever, an upgrade is worth what it looks like.</strong> Gear that’s 10% better gives a little under 10% more damage, since a few parts of your damage don’t scale with gear at all. In Classic, the same upgrade gave more than 10%, because part of it came back as rage.</p></li>
+<li><p><strong>In Forever, a better weapon doesn’t change your rotation.</strong> You press the same abilities just as often with a pre-BiS weapon as with a phase 4 one; only the numbers get bigger. The gear that gives Forever more rage is gear that makes you land more swings (haste, hit and extra attacks) and, since 1 October, crit, which doubles a swing’s rage and speeds you up through Flurry.</p></li>
+</ol>
+<p>The simulations behind this chapter are simplified, and their exact numbers rest on our guesses about gear, so they’re there to illustrate what’s happening, not to predict how a warrior will perform. The shapes are the part to take away: they follow from how each game turns swings into rage.</p>
+</div>
+<div id="scaling-changelog" class="section level2" number="3.12">
+<h2>
+<span class="header-section-number">3.12</span> Changelog<a class="anchor" aria-label="anchor" href="#scaling-changelog"><i class="fas fa-link"></i></a>
+</h2>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:unnamed-chunk-33">Table 3.8: </span>How Damage Scales chapter versions, newest first.</caption>
+<colgroup>
+<col width="1%">
+<col width="1%">
+<col width="97%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Version</th>
+<th align="left">Date</th>
+<th align="left">What changed</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">3.0.0</td>
+<td align="left">2026-11-18</td>
+<td align="left">Today’s game now follows wowsims (github.com/wowsims/forever), the community simulator, as the source of truth. The Reckless Swings and Windfury (Forever) tables are simmed in wowsims, and the formula check has a wowsims column. Our simulator now follows wowsims’ rules: Whirlwind costs 25 (Raging Blows isn’t in the launch tree), glancing blows do 70% damage, Heroic Strike is rank 8, Unbridled Wrath also rolls on Heroic Strike, Windfury Totem’s strike uses no Flurry charge, and Reckless Swings takes a 1 sec global cooldown and gets its charges from landed white swings and every Heroic Strike, not Bloodthirst or Whirlwind (wowsims’ logs). The Reckless Swings rules section now shows how much the old assumption differed.</td>
+</tr>
+<tr class="even">
+<td align="left">2.2.0</td>
+<td align="left">2026-11-04</td>
+<td align="left">Added a Reckless Swings section: what it’s worth at each phase, why it adds less rage than it hands out (most of it goes to Heroic Strikes, which replace white swings), how much the rules its tooltip leaves open matter, and what its health cost means.</td>
+</tr>
+<tr class="odd">
+<td align="left">2.1.0</td>
+<td align="left">2026-11-04</td>
+<td align="left">The 2 Nov tree (Blizzard’s 2 Nov development notes, the launch build): Flurry 3/3 gives 30% (it was 25% at 5/5), Improved Whirlwind cuts Whirlwind’s cooldown to 8 seconds (about 6.5 a minute) and adds 30% to its damage, and Reckless Swings gives a steady 1.33 rage per second. Forever has more rage left for Heroic Strike at every phase, but its damage still grows in a straight line with gear.</td>
+</tr>
+<tr class="even">
+<td align="left">2.0.0</td>
+<td align="left">2026-10-28</td>
+<td align="left">Today’s rules, from Blizzard’s 1 Oct development notes and hotfixes: a crit gives twice a normal swing’s rage, Dual Wield Specialization gives +50% off-hand rage (not +100%) and its off-hand hit moved to Furious Precision, Bloodthirst is back to 45% of attack power, Whirlwind costs 22 with Raging Blows, Boundless Rage is gone, and a queued Heroic Strike no longer raises off-hand hit. Forever’s rage still doesn’t move with weapon damage or attack power, so the shapes stand, but crit is now a rage stat in its own right.</td>
+</tr>
+<tr class="odd">
+<td align="left">1.1.0</td>
+<td align="left">2026-09-25</td>
+<td align="left">Added the off hand and Dual Wield Specialization: Forever’s early rage lead comes almost entirely from its off hand. The talent doubles off-hand rage in Forever (making the off hand as big a rage source as the main hand), where in Classic it only added damage, so it’s worth about a quarter of a Forever dual wielder’s damage, mostly through rage, against a small damage bonus in Classic. It’s untested until level 24.</td>
+</tr>
+<tr class="even">
+<td align="left">1.0.0</td>
+<td align="left">2026-09-25</td>
+<td align="left">First version: how damage grows with gear in each game, built up from one swing to a whole fight. A simple formula (white damage plus the rage-bought damage) matches the fight simulator to within a few percent. Forever’s damage grows in a straight line with gear, while Classic’s grows faster, because part of every upgrade comes back as rage. Windfury Totem adds about the same to both games but doesn’t change the shape.</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="rage.html"><span class="header-section-number">2</span> Rage Generation</a></div>
+<div class="next"><a href="rage-on-crit.html"><span class="header-section-number">4</span> Rage on Crit</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#scaling"><span class="header-section-number">3</span> How Damage Scales</a></li>
+<li><a class="nav-link" href="#our-warrior"><span class="header-section-number">3.1</span> Our warrior</a></li>
+<li><a class="nav-link" href="#step-1-one-swing"><span class="header-section-number">3.2</span> Step 1: one swing</a></li>
+<li><a class="nav-link" href="#step-2-what-rage-buys"><span class="header-section-number">3.3</span> Step 2: what rage buys</a></li>
+<li><a class="nav-link" href="#scaling-formula"><span class="header-section-number">3.4</span> Step 3: the formula</a></li>
+<li>
+<a class="nav-link" href="#step-4-what-a-better-weapon-changes"><span class="header-section-number">3.5</span> Step 4: what a better weapon changes</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#calculus-words"><span class="header-section-number">3.5.1</span> Two words from calculus</a></li>
+<li><a class="nav-link" href="#what-a-better-weapon-does-to-the-formula"><span class="header-section-number">3.5.2</span> What a better weapon does to the formula</a></li>
+<li><a class="nav-link" href="#what-that-does-to-the-shape"><span class="header-section-number">3.5.3</span> What that does to the shape</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#the-off-hand-and-dual-wield-specialization"><span class="header-section-number">3.6</span> The off hand and Dual Wield Specialization</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#why-the-off-hands-are-so-different"><span class="header-section-number">3.6.1</span> Why the off hands are so different</a></li>
+<li><a class="nav-link" href="#what-the-talent-is-worth"><span class="header-section-number">3.6.2</span> What the talent is worth</a></li>
+</ul>
+</li>
+<li><a class="nav-link" href="#step-5-the-whole-picture"><span class="header-section-number">3.7</span> Step 5: the whole picture</a></li>
+<li><a class="nav-link" href="#what-else-can-move-your-rage"><span class="header-section-number">3.8</span> What else can move your rage</a></li>
+<li>
+<a class="nav-link" href="#reckless-swings"><span class="header-section-number">3.9</span> Reckless Swings</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#how-much-the-charge-rule-matters"><span class="header-section-number">3.9.1</span> How much the charge rule matters</a></li>
+<li><a class="nav-link" href="#what-it-costs"><span class="header-section-number">3.9.2</span> What it costs</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#where-the-numbers-come-from"><span class="header-section-number">3.10</span> Where the numbers come from</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#scaling-hit-gap"><span class="header-section-number">3.10.1</span> Why are the logged hits smaller?</a></li></ul>
+</li>
+<li><a class="nav-link" href="#conclusion"><span class="header-section-number">3.11</span> Conclusion</a></li>
+<li><a class="nav-link" href="#scaling-changelog"><span class="header-section-number">3.12</span> Changelog</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+          
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Marrow’s Eternal Compendium of Dragonslaying</strong>" was written by Marrow. It was last built on 2026-12-01.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

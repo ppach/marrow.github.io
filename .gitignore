@@ -34,3 +34,9 @@ eternal/data/__pycache__/
 eternal/data/logs/incoming/
 eternal/data/*.zip
 eternal/data/talents/data.json
+
+# The website (GitHub Pages) is everything under docs/: publish it whole, including the
+# stylesheets and other files the patterns above would otherwise ignore
+!docs/**/*.css
+!docs/**/*.txt
+!docs/**/*.yml

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>7 Known Bugs | Marrow’s Eternal Compendium of Dragonslaying</title>
+<meta name="author" content="Marrow">
+<meta name="description" content="This chapter keeps track of everything we’ve found where the beta doesn’t do what the game says it should - usually a tooltip promising one number while the logs show another. We only list...">
+<meta name="generator" content="bookdown 0.48 with bs4_book()">
+<meta property="og:title" content="7 Known Bugs | Marrow’s Eternal Compendium of Dragonslaying">
+<meta property="og:type" content="book">
+<meta property="og:description" content="This chapter keeps track of everything we’ve found where the beta doesn’t do what the game says it should - usually a tooltip promising one number while the logs show another. We only list...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="7 Known Bugs | Marrow’s Eternal Compendium of Dragonslaying">
+<meta name="twitter:description" content="This chapter keeps track of everything we’ve found where the beta doesn’t do what the game says it should - usually a tooltip promising one number while the logs show another. We only list...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.4.9/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.4.9/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.8.0/transition.js"></script><script src="libs/bs3compat-0.8.0/tabs.js"></script><script src="libs/bs3compat-0.8.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="libs/htmltools-fill-0.5.8.1/fill.css" rel="stylesheet">
+<script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script><script src="libs/plotly-binding-4.12.1/plotly.js"></script><script src="libs/typedarray-0.1/typedarray.min.js"></script><link href="libs/crosstalk-1.2.1/css/crosstalk.min.css" rel="stylesheet">
+<script src="libs/crosstalk-1.2.1/js/crosstalk.min.js"></script><link href="libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="libs/plotly-main-2.25.2/plotly-latest.min.js"></script><!-- Ko-fi support link: a quiet button under the table of contents, and a short note at the end of each chapter.
+         A plain link instead of Ko-fi's widget script, so no third-party code loads and it matches the theme. --><script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var url = "https://ko-fi.com/K2K82BNAQK";
+
+      // 1. Left sidebar, under the table of contents
+      var toc = document.querySelector(".sidebar-book nav, .book-toc");
+      if (toc) {
+        var side = document.createElement("a");
+        side.className = "kofi-side";
+        side.href = url; side.target = "_blank"; side.rel = "noopener";
+        side.innerHTML = "<span aria-hidden='true'>&#9749;</span> Support me on Ko-fi";
+        toc.insertAdjacentElement("afterend", side);
+      }
+
+      // 2. End of each chapter, just above the previous/next links (not on the 404 page)
+      var nav = document.querySelector(".chapter-nav");
+      if (nav) {
+        var note = document.createElement("div");
+        note.className = "kofi-note";
+        note.innerHTML = "<p>Found this chapter useful? The book is free, and tips keep the testing going.</p>" +
+          "<a href='" + url + "' target='_blank' rel='noopener'><span aria-hidden='true'>&#9749;</span> Support me on Ko-fi</a>";
+        nav.insertAdjacentElement("beforebegin", note);
+      }
+    });
+    </script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<link rel="stylesheet" href="theme/marrow.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">Marrow’s Eternal Compendium of Dragonslaying</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html"><span class="header-section-number">1</span> Preamble</a></li>
+<li class="book-part">The rules</li>
+<li><a class="" href="rage.html"><span class="header-section-number">2</span> Rage Generation</a></li>
+<li class="book-part">At level 60</li>
+<li><a class="" href="scaling.html"><span class="header-section-number">3</span> How Damage Scales</a></li>
+<li><a class="" href="rage-on-crit.html"><span class="header-section-number">4</span> Rage on Crit</a></li>
+<li><a class="" href="flurry.html"><span class="header-section-number">5</span> Flurry</a></li>
+<li><a class="" href="abilities.html"><span class="header-section-number">6</span> Abilities: Classic vs Forever</a></li>
+<li class="book-part">Reference</li>
+<li><a class="active" href="known-bugs.html"><span class="header-section-number">7</span> Known Bugs</a></li>
+<li><a class="" href="rules-history.html"><span class="header-section-number">8</span> How the Rules Changed</a></li>
+<li><a class="" href="contributors.html"><span class="header-section-number">9</span> Contributors</a></li>
+</ul>
+
+        <div class="book-extra">
+          
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="known-bugs" class="section level1" number="7">
+<h1>
+<span class="header-section-number">7</span> Known Bugs<a class="anchor" aria-label="anchor" href="#known-bugs"><i class="fas fa-link"></i></a>
+</h1>
+<p>This chapter keeps track of everything we’ve found where the beta doesn’t do what the game says it should - usually a tooltip promising one number while the logs show another. We only list something here when the logs make the case clearly (a p-value well below 0.05 against the tooltip value, over a decent number of events), and each bug gets an ID, the build it was seen on and a status, so we can tell when it gets fixed.</p>
+<div class="inline-table"><table style="width:100%;" class="table table-sm">
+<caption>
+<span id="tab:unnamed-chunk-79">Table 7.1: </span>Known bugs, newest first.</caption>
+<colgroup>
+<col width="5%">
+<col width="47%">
+<col width="5%">
+<col width="9%">
+<col width="26%">
+<col width="5%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">ID</th>
+<th align="left">Bug</th>
+<th align="left">Build</th>
+<th align="left">First seen</th>
+<th align="left">Status</th>
+<th align="left">Report</th>
+</tr></thead>
+<tbody><tr class="odd">
+<td align="left">BUG-1</td>
+<td align="left">Unbridled Wrath procs about 8% per point instead of 12%</td>
+<td align="left">1.60.1</td>
+<td align="left">2026-09-23</td>
+<td align="left">Fixed (Blizzard’s 1 Oct notes)</td>
+<td align="left"><a href="https://github.com/ClassicWoWCommunity/forever-bugs/issues/105">#105</a></td>
+</tr></tbody>
+</table></div>
+<p>If you’ve found something that looks wrong, the best way to report it is to post a log with the talents and gear involved (see the <a href="https://github.com/magey/forever-warrior/discussions">log guidelines</a>), so it can be checked the same way.</p>
+<div id="bug-ubw" class="section level2" number="7.1">
+<h2>
+<span class="header-section-number">7.1</span> BUG-1: Unbridled Wrath procs too rarely<a class="anchor" aria-label="anchor" href="#bug-ubw"><i class="fas fa-link"></i></a>
+</h2>
+<p><strong>What the tooltip says:</strong> Unbridled Wrath gives a 12% chance per talent point to gain rage on a white hit, so 60% at 5/5.</p>
+<p><strong>What the logs show:</strong> about 7.5% per point, so 5/5 only procs on about 36% of landed white hits. That’s roughly Classic’s old value of 8% per point, so it looks like the beta is still using the Classic proc chance while the tooltip shows the new one.</p>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:unnamed-chunk-80">Table 7.2: </span>Unbridled Wrath’s proc chance: tooltip against logs. The full breakdown is in the Rage Generation chapter.</caption>
+<colgroup>
+<col width="14%">
+<col width="15%">
+<col width="16%">
+<col width="15%">
+<col width="18%">
+<col width="19%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Talent points</th>
+<th align="left">Tooltip chance</th>
+<th align="left">Measured chance</th>
+<th align="left">95% interval</th>
+<th align="right">Landed white hits</th>
+<th align="left">p-value vs tooltip</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">1/5</td>
+<td align="left">12%</td>
+<td align="left">7.8%</td>
+<td align="left">6.0% to 10.1%</td>
+<td align="right">679</td>
+<td align="left">0.00048</td>
+</tr>
+<tr class="even">
+<td align="left">2/5</td>
+<td align="left">24%</td>
+<td align="left">15.2%</td>
+<td align="left">12.7% to 18.1%</td>
+<td align="right">677</td>
+<td align="left">2.7e-08</td>
+</tr>
+<tr class="odd">
+<td align="left">3/5</td>
+<td align="left">36%</td>
+<td align="left">24.5%</td>
+<td align="left">19.9% to 29.8%</td>
+<td align="right">286</td>
+<td align="left">3.4e-05</td>
+</tr>
+<tr class="even">
+<td align="left">4/5</td>
+<td align="left">48%</td>
+<td align="left">36.5%</td>
+<td align="left">29.8% to 43.7%</td>
+<td align="right">181</td>
+<td align="left">0.0022</td>
+</tr>
+<tr class="odd">
+<td align="left">5/5</td>
+<td align="left">60%</td>
+<td align="left">36.0%</td>
+<td align="left">33.3% to 38.9%</td>
+<td align="right">1149</td>
+<td align="left">&lt;1e-10</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How sure are we:</strong> very. The tooltip value is rejected at every rank we’ve logged (only just at 1/5, where there are the fewest procs, and overwhelmingly at 5/5), and the procs follow roughly 8% per point from 1/5 to 3/5. The top two ranks come in close together (4/5 has fewer events, so its range is wide), with 5/5 a little under the 40% that 8% per point would give. The rage per proc hasn’t changed between logs: 1 rage with one-handers and 2 with two-handers, at every rank.</p>
+<p><strong>What it costs you:</strong> rage from Unbridled Wrath scales with how many white hits you land, so the bug costs about 14.4 procs for every 60 landed white hits. For a level 60 dual wielder with the weapons from the fight simulation (a 2.7 and a 2 speed weapon, landing about 74% of swings), that’s roughly <strong>9.2 rage per minute</strong> lost, and for a 3.3-speed two-hander (2 rage per proc) about 6.4 rage per minute. Not huge, but for a class that’s already short on rage, it adds up.</p>
+<p><strong>Seen on:</strong> build 1.60.1, in logs from Siax, Zomd Aya and Tarch (Unbridled Wrath at every rank from 1/5 to 5/5).</p>
+<p><strong>Fixed in the live game:</strong> wowsims’ combat logs from after launch (17 to 18 November, with every hotfix up to push 114122) show 5/5 proccing on 58.8% of 2,109 landed white swings, the tooltip’s 60% (<a href="https://github.com/wowsims/forever/blob/master/docs/evidence/EV-0148-unbridled-wrath-rolls-on-swings-alone.md">EV-0148</a>). They also show it rolling on Heroic Strike (61.7% of 402), which the book now follows.</p>
+<p><strong>Status:</strong> fixed. We reported it as <a href="https://github.com/ClassicWoWCommunity/forever-bugs/issues/105">issue #105</a> on the forever-bugs tracker, and on 2026-09-24 it was marked as fixed, with the fix landing in a future beta build. Blizzard’s <a href="https://us.forums.blizzard.com/en/wow/t/2360696/4">1 October development notes</a> list it: “Fixed an issue with Unbridled Rage having a lower proc chance than intended” (the notes call the talent Unbridled Rage). The same notes take away the two-hander’s double rage, so every proc gives 1 rage now. It stays on this list as a record. The rest of the book uses the tooltip’s 60%.</p>
+</div>
+<div id="bugs-changelog" class="section level2" number="7.2">
+<h2>
+<span class="header-section-number">7.2</span> Changelog<a class="anchor" aria-label="anchor" href="#bugs-changelog"><i class="fas fa-link"></i></a>
+</h2>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:unnamed-chunk-81">Table 7.3: </span>Known Bugs chapter versions, newest first.</caption>
+<colgroup>
+<col width="6%">
+<col width="9%">
+<col width="84%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Version</th>
+<th align="left">Date</th>
+<th align="left">What changed</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">1.4.0</td>
+<td align="left">2026-11-18</td>
+<td align="left">BUG-1’s fix confirmed by wowsims’ combat logs from the live game (58.8% at 5/5).</td>
+</tr>
+<tr class="even">
+<td align="left">1.3.0</td>
+<td align="left">2026-11-17</td>
+<td align="left">BUG-1 marked fixed, as Blizzard’s 1 Oct development notes say.</td>
+</tr>
+<tr class="odd">
+<td align="left">1.2.0</td>
+<td align="left">2026-10-28</td>
+<td align="left">BUG-1 reported fixed in Blizzard’s 1 Oct development notes. Waiting for a log to confirm it.</td>
+</tr>
+<tr class="even">
+<td align="left">1.1.0</td>
+<td align="left">2026-09-24</td>
+<td align="left">BUG-1 confirmed by the developers, with a fix coming in a future beta build (forever-bugs issue #105).</td>
+</tr>
+<tr class="odd">
+<td align="left">1.0.0</td>
+<td align="left">2026-09-23</td>
+<td align="left">First version: BUG-1, Unbridled Wrath procs about 7.5% per point instead of 12%.</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="abilities.html"><span class="header-section-number">6</span> Abilities: Classic vs Forever</a></div>
+<div class="next"><a href="rules-history.html"><span class="header-section-number">8</span> How the Rules Changed</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#known-bugs"><span class="header-section-number">7</span> Known Bugs</a></li>
+<li><a class="nav-link" href="#bug-ubw"><span class="header-section-number">7.1</span> BUG-1: Unbridled Wrath procs too rarely</a></li>
+<li><a class="nav-link" href="#bugs-changelog"><span class="header-section-number">7.2</span> Changelog</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+          
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Marrow’s Eternal Compendium of Dragonslaying</strong>" was written by Marrow. It was last built on 2026-12-01.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

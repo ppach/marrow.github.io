@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>6 Abilities: Classic vs Forever | Marrow’s Eternal Compendium of Dragonslaying</title>
+<meta name="author" content="Marrow">
+<meta name="description" content="Version 4.0.0 (2026-11-18). The numbers come from the game’s tooltips, read by talentsforever.com, with the Warrior changes from Blizzard’s 1 Oct and 2 Nov development notes. The Classic...">
+<meta name="generator" content="bookdown 0.48 with bs4_book()">
+<meta property="og:title" content="6 Abilities: Classic vs Forever | Marrow’s Eternal Compendium of Dragonslaying">
+<meta property="og:type" content="book">
+<meta property="og:description" content="Version 4.0.0 (2026-11-18). The numbers come from the game’s tooltips, read by talentsforever.com, with the Warrior changes from Blizzard’s 1 Oct and 2 Nov development notes. The Classic...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="6 Abilities: Classic vs Forever | Marrow’s Eternal Compendium of Dragonslaying">
+<meta name="twitter:description" content="Version 4.0.0 (2026-11-18). The numbers come from the game’s tooltips, read by talentsforever.com, with the Warrior changes from Blizzard’s 1 Oct and 2 Nov development notes. The Classic...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.4.9/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.4.9/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.8.0/transition.js"></script><script src="libs/bs3compat-0.8.0/tabs.js"></script><script src="libs/bs3compat-0.8.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="libs/htmltools-fill-0.5.8.1/fill.css" rel="stylesheet">
+<script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script><script src="libs/plotly-binding-4.12.1/plotly.js"></script><script src="libs/typedarray-0.1/typedarray.min.js"></script><link href="libs/crosstalk-1.2.1/css/crosstalk.min.css" rel="stylesheet">
+<script src="libs/crosstalk-1.2.1/js/crosstalk.min.js"></script><link href="libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="libs/plotly-main-2.25.2/plotly-latest.min.js"></script><!-- Ko-fi support link: a quiet button under the table of contents, and a short note at the end of each chapter.
+         A plain link instead of Ko-fi's widget script, so no third-party code loads and it matches the theme. --><script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var url = "https://ko-fi.com/K2K82BNAQK";
+
+      // 1. Left sidebar, under the table of contents
+      var toc = document.querySelector(".sidebar-book nav, .book-toc");
+      if (toc) {
+        var side = document.createElement("a");
+        side.className = "kofi-side";
+        side.href = url; side.target = "_blank"; side.rel = "noopener";
+        side.innerHTML = "<span aria-hidden='true'>&#9749;</span> Support me on Ko-fi";
+        toc.insertAdjacentElement("afterend", side);
+      }
+
+      // 2. End of each chapter, just above the previous/next links (not on the 404 page)
+      var nav = document.querySelector(".chapter-nav");
+      if (nav) {
+        var note = document.createElement("div");
+        note.className = "kofi-note";
+        note.innerHTML = "<p>Found this chapter useful? The book is free, and tips keep the testing going.</p>" +
+          "<a href='" + url + "' target='_blank' rel='noopener'><span aria-hidden='true'>&#9749;</span> Support me on Ko-fi</a>";
+        nav.insertAdjacentElement("beforebegin", note);
+      }
+    });
+    </script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<link rel="stylesheet" href="theme/marrow.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">Marrow’s Eternal Compendium of Dragonslaying</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html"><span class="header-section-number">1</span> Preamble</a></li>
+<li class="book-part">The rules</li>
+<li><a class="" href="rage.html"><span class="header-section-number">2</span> Rage Generation</a></li>
+<li class="book-part">At level 60</li>
+<li><a class="" href="scaling.html"><span class="header-section-number">3</span> How Damage Scales</a></li>
+<li><a class="" href="rage-on-crit.html"><span class="header-section-number">4</span> Rage on Crit</a></li>
+<li><a class="" href="flurry.html"><span class="header-section-number">5</span> Flurry</a></li>
+<li><a class="active" href="abilities.html"><span class="header-section-number">6</span> Abilities: Classic vs Forever</a></li>
+<li class="book-part">Reference</li>
+<li><a class="" href="known-bugs.html"><span class="header-section-number">7</span> Known Bugs</a></li>
+<li><a class="" href="rules-history.html"><span class="header-section-number">8</span> How the Rules Changed</a></li>
+<li><a class="" href="contributors.html"><span class="header-section-number">9</span> Contributors</a></li>
+</ul>
+
+        <div class="book-extra">
+          
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="abilities" class="section level1" number="6">
+<h1>
+<span class="header-section-number">6</span> Abilities: Classic vs Forever<a class="anchor" aria-label="anchor" href="#abilities"><i class="fas fa-link"></i></a>
+</h1>
+<p><em>Version 4.0.0 (2026-11-18). The numbers come from the game’s tooltips, read by <a href="https://talentsforever.com">talentsforever.com</a>, with the Warrior changes from Blizzard’s 1 Oct and 2 Nov development notes.</em></p>
+<p>The <a href="https://01a0bad7-106c-87b4-a48f-17061469cc4d.share.connect.posit.cloud/">Classic compendium</a> compared abilities by their damage per rage: how much damage you get for each point of rage you spend. That’s even more important in Forever, where most of your rage is a fixed income that only crit can raise, so every point has to go where it does the most damage. This chapter starts with the two abilities at the heart of a Fury rotation, Bloodthirst and Whirlwind, and both of them changed.</p>
+<p>Unlike the Classic compendium, we won’t give one damage per rage number for each ability. A single cast can miss, hit or crit, a fight is made of a few dozen casts, and your gear changes over the phases, so we look at the whole range of outcomes and let the simulations do the averaging.</p>
+<div id="what-changed" class="section level2" number="6.1">
+<h2>
+<span class="header-section-number">6.1</span> What changed<a class="anchor" aria-label="anchor" href="#what-changed"><i class="fas fa-link"></i></a>
+</h2>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:unnamed-chunk-56">Table 6.1: </span>Bloodthirst and Whirlwind in the two games, from the game’s tooltips (via talentsforever.com) and Blizzard’s 1 Oct and 2 Nov development notes.</caption>
+<colgroup>
+<col width="7%">
+<col width="26%">
+<col width="65%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Ability</th>
+<th align="left">Classic</th>
+<th align="left">Forever</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Bloodthirst</td>
+<td align="left">45% of attack power, and heals you for 10-20 on your next 5 hits</td>
+<td align="left">45% of attack power + 48 (rank 4), and 10% movement speed for 10 sec</td>
+</tr>
+<tr class="even">
+<td align="left">Whirlwind</td>
+<td align="left">Main-hand weapon damage, to up to 4 enemies</td>
+<td align="left">Damage from both weapons, to up to 4 enemies</td>
+</tr>
+<tr class="odd">
+<td align="left">Cost and cooldown</td>
+<td align="left">Bloodthirst 30 rage, 6 sec. Whirlwind 25 rage, 10 sec</td>
+<td align="left">The same (Raging Blows, which took Whirlwind to 22 on the 1 Oct build, isn’t in the launch tree)</td>
+</tr>
+<tr class="even">
+<td align="left">Talents</td>
+<td align="left">None for either</td>
+<td align="left">Improved Whirlwind (Fury, row 6, new on 2 Nov): Whirlwind’s cooldown 2 sec shorter, and 30% more damage to the closest enemy. Bloodthirst now needs Death Wish</td>
+</tr>
+</tbody>
+</table></div>
+<p>So Bloodthirst keeps Classic’s attack power scaling and gets a small flat bonus on top, which makes it a little stronger than Classic’s at any attack power. (For most of September the beta had it at 35%, and earlier versions of this chapter were built on that; the 1 Oct rework put it back to 45%.) Whirlwind changed much more: it hits with both weapons, with no talent needed, Raging Blows makes it 3 rage cheaper, and since 2 November Improved Whirlwind makes it 30% stronger and lets you press it every 8 seconds instead of 10. In a fight against one boss, that boss is always the closest enemy, so we give both hands the full 30%. The off-hand hit should be affected by the usual half damage for off-hand attacks, and by Dual Wield Specialization’s +25% off-hand damage, which the most popular Fury build takes anyway.</p>
+<p>A few things we’re assuming, since the tooltips don’t say:</p>
+<ul>
+<li>
+<strong>Whirlwind uses a normalised weapon speed</strong> (2.4 for one-handers) for its attack power bonus, like Classic did, for both hands.</li>
+<li>
+<strong>Whirlwind’s off-hand hit rolls separately</strong>, so the main hand can crit while the off hand misses.</li>
+<li>
+<strong>Yellow attacks</strong> miss 1% of the time (they don’t get the dual wield penalty), get dodged 6.5% of the time, and crit for 2.2x damage (double damage, plus Impale 2/2) on a separate roll.</li>
+</ul>
+<p>We’ll use the same warrior as the rest of the book, a level 60 dual wielder against a boss, with the popular 17/34/0 build in each game. Since both abilities scale with attack power, and Whirlwind with the weapon too, we need gear for each phase. The gear is the same as in the <a href="scaling.html#scaling">Scaling chapter</a>: the weapon DPS for each phase, with our rough guesses for attack power and crit, which are not measured values:</p>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:unnamed-chunk-57">Table 6.2: </span>Gear at each phase.</caption>
+<colgroup>
+<col width="11%">
+<col width="33%">
+<col width="29%">
+<col width="26%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Phase</th>
+<th align="right">Weapon DPS (both hands)</th>
+<th align="right">Attack power (guess)</th>
+<th align="left">Sheet crit (guess)</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Pre-BiS</td>
+<td align="right">42.0</td>
+<td align="right">1000</td>
+<td align="left">20%</td>
+</tr>
+<tr class="even">
+<td align="left">Phase 1</td>
+<td align="right">51.0</td>
+<td align="right">1150</td>
+<td align="left">25%</td>
+</tr>
+<tr class="odd">
+<td align="left">Phase 2</td>
+<td align="right">58.0</td>
+<td align="right">1300</td>
+<td align="left">28%</td>
+</tr>
+<tr class="even">
+<td align="left">Phase 3</td>
+<td align="right">65.5</td>
+<td align="right">1400</td>
+<td align="left">30%</td>
+</tr>
+<tr class="odd">
+<td align="left">Phase 4</td>
+<td align="right">73.0</td>
+<td align="right">1500</td>
+<td align="left">32%</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div id="one-cast-at-a-time" class="section level2" number="6.2">
+<h2>
+<span class="header-section-number">6.2</span> One cast at a time<a class="anchor" aria-label="anchor" href="#one-cast-at-a-time"><i class="fas fa-link"></i></a>
+</h2>
+<p>Before looking at whole fights, it’s worth looking at what a single cast can do. Each cast either misses, hits or crits, so its damage per rage isn’t one number but a handful of possible outcomes, each with its own chance. Here are 20,000 simulated casts of each ability with phase 2 gear:</p>
+<div class="figure">
+<span style="display:block;" id="fig:unnamed-chunk-59"></span>
+<img src="marrow_eternal_compendium_files/figure-html/unnamed-chunk-59-1.png" alt="Average damage per rage of one cast with phase 2 gear, from 20,000 simulated casts of each ability, going from Classic (grey) to Forever (blue). Bloodthirst gets a little better and Whirlwind more than twice as good, so they swap places." width="672"><p class="caption">
+Figure 6.1: Average damage per rage of one cast with phase 2 gear, from 20,000 simulated casts of each ability, going from Classic (grey) to Forever (blue). Bloodthirst gets a little better and Whirlwind more than twice as good, so they swap places.
+</p>
+</div>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:unnamed-chunk-60">Table 6.3: </span>Damage per rage of single casts with phase 2 gear.</caption>
+<colgroup>
+<col width="9%">
+<col width="13%">
+<col width="27%">
+<col width="25%">
+<col width="23%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Game</th>
+<th align="left">Ability</th>
+<th align="right">Average damage per rage</th>
+<th align="left">Casts that do nothing</th>
+<th align="left">Middle 90% of casts</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Classic</td>
+<td align="left">Bloodthirst</td>
+<td align="right">17.3</td>
+<td align="left">8%</td>
+<td align="left">0 to 32</td>
+</tr>
+<tr class="even">
+<td align="left">Classic</td>
+<td align="left">Whirlwind</td>
+<td align="right">13.5</td>
+<td align="left">7%</td>
+<td align="left">0 to 25</td>
+</tr>
+<tr class="odd">
+<td align="left">Forever</td>
+<td align="left">Bloodthirst</td>
+<td align="right">18.7</td>
+<td align="left">7%</td>
+<td align="left">0 to 35</td>
+</tr>
+<tr class="even">
+<td align="left">Forever</td>
+<td align="left">Whirlwind</td>
+<td align="right">27.4</td>
+<td align="left">0%</td>
+<td align="left">8 to 41</td>
+</tr>
+</tbody>
+</table></div>
+<p>With phase 2 gear, Bloodthirst goes from about 17 damage per rage in Classic to 19 in Forever, thanks to its flat bonus, while Whirlwind jumps from 13 to 27, with a second hit and, since 2 November, Improved Whirlwind’s +30% (it was 24 before that). <strong>In Classic, Bloodthirst was the better use of rage. In Forever it’s Whirlwind, by a wide margin.</strong></p>
+<p>Forever’s Whirlwind is also more reliable. A Classic Whirlwind or any Bloodthirst does nothing 7.5% of the time (a miss or a dodge), while Forever’s Whirlwind only does nothing when <em>both</em> hits miss, which is about 0.5% of casts.</p>
+</div>
+<div id="across-the-phases" class="section level2" number="6.3">
+<h2>
+<span class="header-section-number">6.3</span> Across the phases<a class="anchor" aria-label="anchor" href="#across-the-phases"><i class="fas fa-link"></i></a>
+</h2>
+<p>Bloodthirst scales with attack power only, while Whirlwind scales with both attack power and weapon damage, so the gap between them changes as you gear up. To see how, we simulate 500 three-minute fights for each game at each phase, with the same rotation as the <a href="scaling.html#scaling">How Damage Scales chapter</a> (Bloodthirst on cooldown, then Whirlwind, then Heroic Strike with spare rage), and look at each fight’s average damage per rage for each ability. A fight only has about 30 Bloodthirsts and 15 Whirlwinds, so the average from one fight to the next still moves around quite a bit, and that’s the range we show.</p>
+<p><em>Forever: Simmed with <a href="https://github.com/wowsims/forever/commit/297848d">wowsims forever @297848d</a>, 2026-12-01. Classic: our simulator, a simplified model.</em></p>
+<div class="figure">
+<span style="display:block;" id="fig:unnamed-chunk-62"></span>
+<img src="marrow_eternal_compendium_files/figure-html/unnamed-chunk-62-1.png" alt="Damage per rage of Bloodthirst and Whirlwind at each phase, averaged over each simulated fight. The dots are the typical fight, and the lines cover the middle 90% of fights." width="672"><p class="caption">
+Figure 6.2: Damage per rage of Bloodthirst and Whirlwind at each phase, averaged over each simulated fight. The dots are the typical fight, and the lines cover the middle 90% of fights.
+</p>
+</div>
+<p>In Classic, Bloodthirst stays ahead at every phase, by a fairly steady 3 to 5 damage per rage. In Forever it’s the other way round from the start, and the gap grows with every phase, since Whirlwind gets two weapons’ worth out of each weapon upgrade: even at pre-BiS, Whirlwind gets 1.3 times Bloodthirst’s damage per rage, and by phase 4 it’s 1.4 times. Even with all the luck of a single fight, Whirlwind comes out ahead in practically every Forever fight at every phase, against 3% or fewer in Classic.</p>
+</div>
+<div id="what-it-means-for-a-whole-fight" class="section level2" number="6.4">
+<h2>
+<span class="header-section-number">6.4</span> What it means for a whole fight<a class="anchor" aria-label="anchor" href="#what-it-means-for-a-whole-fight"><i class="fas fa-link"></i></a>
+</h2>
+<p>Damage per rage is only half the story, since both abilities are limited by their cooldowns too. Here’s how much of the warrior’s total damage comes from each of them over a whole fight:</p>
+<div class="figure">
+<span style="display:block;" id="fig:unnamed-chunk-64"></span>
+<img src="marrow_eternal_compendium_files/figure-html/unnamed-chunk-64-1.png" alt="Damage per second from Bloodthirst and Whirlwind in each simulated fight, at each phase. The dots are the typical fight, and the lines cover the middle 90% of fights." width="672"><p class="caption">
+Figure 6.3: Damage per second from Bloodthirst and Whirlwind in each simulated fight, at each phase. The dots are the typical fight, and the lines cover the middle 90% of fights.
+</p>
+</div>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:unnamed-chunk-65">Table 6.4: </span>The typical fight at three phases: total damage per second (with the middle 90% of fights in brackets), the share of it from Bloodthirst and Whirlwind, and how often each is cast. These fights leave out cooldowns and item procs, so the totals are only useful for comparing the two games with each other.</caption>
+<colgroup>
+<col width="7%">
+<col width="7%">
+<col width="16%">
+<col width="17%">
+<col width="15%">
+<col width="17%">
+<col width="15%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Phase</th>
+<th align="left">Game</th>
+<th align="left">Total DPS</th>
+<th align="left">Bloodthirst share</th>
+<th align="left">Whirlwind share</th>
+<th align="right">Bloodthirst / min</th>
+<th align="right">Whirlwind / min</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Pre-BiS</td>
+<td align="left">Classic</td>
+<td align="left">178 (158 to 201)</td>
+<td align="left">24%</td>
+<td align="left">7%</td>
+<td align="right">6.9</td>
+<td align="right">3.0</td>
+</tr>
+<tr class="even">
+<td align="left">Pre-BiS</td>
+<td align="left">Forever</td>
+<td align="left">245 (219 to 271)</td>
+<td align="left">26%</td>
+<td align="left">21%</td>
+<td align="right">9.5</td>
+<td align="right">6.6</td>
+</tr>
+<tr class="odd">
+<td align="left">Phase 2</td>
+<td align="left">Classic</td>
+<td align="left">297 (260 to 333)</td>
+<td align="left">26%</td>
+<td align="left">9%</td>
+<td align="right">9.0</td>
+<td align="right">4.6</td>
+</tr>
+<tr class="even">
+<td align="left">Phase 2</td>
+<td align="left">Forever</td>
+<td align="left">377 (338 to 413)</td>
+<td align="left">23%</td>
+<td align="left">19%</td>
+<td align="right">9.7</td>
+<td align="right">6.6</td>
+</tr>
+<tr class="odd">
+<td align="left">Phase 4</td>
+<td align="left">Classic</td>
+<td align="left">393 (352 to 437)</td>
+<td align="left">26%</td>
+<td align="left">9%</td>
+<td align="right">9.7</td>
+<td align="right">4.9</td>
+</tr>
+<tr class="even">
+<td align="left">Phase 4</td>
+<td align="left">Forever</td>
+<td align="left">481 (429 to 522)</td>
+<td align="left">22%</td>
+<td align="left">19%</td>
+<td align="right">9.8</td>
+<td align="right">6.6</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bloodthirst still does more damage per second than Whirlwind in both games, simply because it comes off cooldown more often (every 6 seconds, against 10 in Classic and 8 in Forever with Improved Whirlwind). But the balance shifts a lot: in Classic, Bloodthirst makes up about 26% of a phase 2 warrior’s damage and Whirlwind 9%, while in Forever it’s 23% and 19%. The totals tell a story of their own: Forever does more damage than Classic at every phase, 37% more at pre-BiS (245 against 178) and 22% more at phase 4 (481 against 393). Classic catches up as it gears, but doesn’t get there. (Forever comes from wowsims here and Classic from our simulator, which comes out a few percent above wowsims for Forever’s warrior, so if anything Classic is flattered.) That’s rage again: early on, a Classic warrior’s hits are too small to pay for every Bloodthirst and Whirlwind (look at the casts per minute), while Forever’s rage covers both from the first day. The <a href="scaling.html#scaling">Scaling chapter</a> follows this through every phase.</p>
+<p>Improved Whirlwind, new on 2 November, is a large part of Whirlwind’s share. <a href="rules-history.html#ww-since-nov">How the Rules Changed</a> compares the same warrior on the build before it.</p>
+</div>
+<div id="should-whirlwind-come-first" class="section level2" number="6.5">
+<h2>
+<span class="header-section-number">6.5</span> Should Whirlwind come first?<a class="anchor" aria-label="anchor" href="#should-whirlwind-come-first"><i class="fas fa-link"></i></a>
+</h2>
+<p>If Whirlwind is the better use of rage in Forever, should it go ahead of Bloodthirst in the rotation? We can test that directly: play the same fights with each priority, and compare. To make the comparison fair, each pair of fights starts from the same random numbers (in wowsims, the same seed), so the difference comes from the priority rather than from luck. Forever is played in wowsims, Classic in our simulator.</p>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:unnamed-chunk-68">Table 6.5: </span>Putting Whirlwind ahead of Bloodthirst: the average change in total damage per second over paired fights, with a 95% interval and a p-value against no change.</caption>
+<colgroup>
+<col width="7%">
+<col width="7%">
+<col width="29%">
+<col width="14%">
+<col width="32%">
+<col width="7%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Game</th>
+<th align="left">Phase</th>
+<th align="left">Change in DPS, Whirlwind first</th>
+<th align="left">95% interval</th>
+<th align="left">Fights where Whirlwind first wins</th>
+<th align="left">p-value</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Classic</td>
+<td align="left">Pre-BiS</td>
+<td align="left">-1.1%</td>
+<td align="left">-1.7% to -0.4%</td>
+<td align="left">44%</td>
+<td align="left">0.0012</td>
+</tr>
+<tr class="even">
+<td align="left">Classic</td>
+<td align="left">Phase 2</td>
+<td align="left">-0.8%</td>
+<td align="left">-1.5% to -0.1%</td>
+<td align="left">44%</td>
+<td align="left">0.0212</td>
+</tr>
+<tr class="odd">
+<td align="left">Classic</td>
+<td align="left">Phase 4</td>
+<td align="left">-0.4%</td>
+<td align="left">-1.1% to +0.2%</td>
+<td align="left">48%</td>
+<td align="left">0.2168</td>
+</tr>
+<tr class="even">
+<td align="left">Forever</td>
+<td align="left">Pre-BiS</td>
+<td align="left">+0.4%</td>
+<td align="left">-0.3% to +1.2%</td>
+<td align="left">50%</td>
+<td align="left">0.2601</td>
+</tr>
+<tr class="odd">
+<td align="left">Forever</td>
+<td align="left">Phase 2</td>
+<td align="left">+0.6%</td>
+<td align="left">-0.2% to +1.3%</td>
+<td align="left">51%</td>
+<td align="left">0.1315</td>
+</tr>
+<tr class="even">
+<td align="left">Forever</td>
+<td align="left">Phase 4</td>
+<td align="left">+0.5%</td>
+<td align="left">-0.2% to +1.2%</td>
+<td align="left">51%</td>
+<td align="left">0.1671</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two games go opposite ways, just as damage per rage says they should. Putting Whirlwind first is a small gain in Forever (+0.6% at phase 2) and a small loss in Classic (-0.8%). The order decides which ability gets the rage when there isn’t enough for both, and that should be the one that does more with it: Whirlwind in Forever, Bloodthirst in Classic.</p>
+<p>The effect is small because rage is only short some of the time. In Forever, where rage only grows with crit, the gain stays small at every phase (+0.4% at pre-BiS, +0.6% at phase 2 and +0.5% at phase 4). In Classic the loss is biggest at pre-BiS (-1.1%), when rage is shortest, and fades by phase 4 (-0.4%), when there’s nearly enough for both. Where the order would matter more is if rage turned out tighter than we think, for example if Unbridled Wrath’s fix doesn’t hold, or before a warrior has Dual Wield Specialization. Then, in Forever, Whirlwind would be the better place for it.</p>
+<p>Also, the pairing only helps so much: after the first different decision, the two fights drift apart, so a single pair of fights can still go either way (Whirlwind first wins about 51% of them). The effect only shows up clearly over hundreds of fights.</p>
+</div>
+<div id="execute" class="section level2" number="6.6">
+<h2>
+<span class="header-section-number">6.6</span> Execute<a class="anchor" aria-label="anchor" href="#execute"><i class="fas fa-link"></i></a>
+</h2>
+<p>Execute is the one ability here that didn’t change: the beta’s tooltip matches Classic’s exactly. At rank 5 it costs 15 rage, does 600 damage, and turns every extra point of rage you have into 15 more damage, but it can only be used once the boss is below 20% health. Improved Execute (Fury, row 4) is the same in both games too: at 2/2 it brings the cost down to 10. The most popular Fury build takes one point (3 rage off), and warriors who care about the execute phase take both, so we’ll show 0/2 and 2/2. What changed is everything around Execute: how strong Bloodthirst is next to it, and how much rage you have when you press it.</p>
+<div id="executes-damage-per-rage" class="section level3" number="6.6.1">
+<h3>
+<span class="header-section-number">6.6.1</span> Execute’s damage per rage<a class="anchor" aria-label="anchor" href="#executes-damage-per-rage"><i class="fas fa-link"></i></a>
+</h3>
+<div class="figure">
+<span style="display:block;" id="fig:unnamed-chunk-70"></span>
+<img src="marrow_eternal_compendium_files/figure-html/unnamed-chunk-70-1.png" alt="Execute's damage per rage against the rage spent on it, with and without Improved Execute (purple), and Bloodthirst's at 2000 attack power in each game (flat lines). Both are before armor and crits, which affect the two abilities the same way. Wherever a purple line is above a flat line, an Execute does more damage per rage than Bloodthirst." width="672"><p class="caption">
+Figure 6.4: Execute’s damage per rage against the rage spent on it, with and without Improved Execute (purple), and Bloodthirst’s at 2000 attack power in each game (flat lines). Both are before armor and crits, which affect the two abilities the same way. Wherever a purple line is above a flat line, an Execute does more damage per rage than Bloodthirst.
+</p>
+</div>
+<p>The first 15 rage (or 10 with Improved Execute) buys the 600 base damage, so a minimum-rage Execute is very efficient, and every extra point after that only adds 15 damage, so its damage per rage falls towards 15 the more you spend. Improved Execute moves the whole curve up, because the same base damage comes from less rage.</p>
+</div>
+<div id="when-does-bloodthirst-catch-up" class="section level3" number="6.6.2">
+<h3>
+<span class="header-section-number">6.6.2</span> When does Bloodthirst catch up?<a class="anchor" aria-label="anchor" href="#when-does-bloodthirst-catch-up"><i class="fas fa-link"></i></a>
+</h3>
+<p>The Classic compendium answered this with one number. Bloodthirst costs 30 rage, so the first moment you can choose between the two is at 30 rage. With Improved Execute, a 30 rage Execute does 600 + (30 - 10) x 15 = 900 damage, and Bloodthirst does 900 at <strong>2000 attack power</strong> (45% of 2000). Above that, Bloodthirst beats even the cheapest Execute you’d choose instead of it. That’s still right, and it’s where the Classic lines cross at 30 rage in the plot above.</p>
+<p>In Forever, Bloodthirst is 45% of attack power plus 48, so it gets to the same 900 damage with a little less attack power:</p>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:unnamed-chunk-71">Table 6.6: </span>The attack power at which Bloodthirst does as much damage as a 30 rage Execute, so both give the same damage per rage. Above it, Bloodthirst is the more efficient of the two.</caption>
+<colgroup>
+<col width="8%">
+<col width="17%">
+<col width="29%">
+<col width="44%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Game</th>
+<th align="left">Improved Execute</th>
+<th align="right">Damage of a 30 rage Execute</th>
+<th align="right">Attack power where Bloodthirst matches it</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Classic</td>
+<td align="left">0/2</td>
+<td align="right">825</td>
+<td align="right">1833</td>
+</tr>
+<tr class="even">
+<td align="left">Classic</td>
+<td align="left">2/2</td>
+<td align="right">900</td>
+<td align="right">2000</td>
+</tr>
+<tr class="odd">
+<td align="left">Forever</td>
+<td align="left">0/2</td>
+<td align="right">825</td>
+<td align="right">1727</td>
+</tr>
+<tr class="even">
+<td align="left">Forever</td>
+<td align="left">2/2</td>
+<td align="right">900</td>
+<td align="right">1893</td>
+</tr>
+</tbody>
+</table></div>
+<p>So the Classic rule of thumb, “above 2000 attack power, Bloodthirst beats Execute”, becomes <strong>about 1893 attack power in Forever</strong> with Improved Execute, and 1727 without it (1833 in Classic).</p>
+<p>That number only covers a 30 rage Execute, though. With more rage, Execute’s damage per rage drops, so Bloodthirst catches up at a lower attack power. Here’s the whole picture, across attack power, as the most rage an Execute can use and still beat Bloodthirst:</p>
+<div class="figure">
+<span style="display:block;" id="fig:unnamed-chunk-73"></span>
+<img src="marrow_eternal_compendium_files/figure-html/unnamed-chunk-73-1.png" alt="The most rage an Execute can use and still do more damage per rage than Bloodthirst, across attack power. Below a line, Execute is the more efficient of the two; above it, Bloodthirst is. The dots are where each line reaches Bloodthirst's 30 rage cost (the attack power in the table above): past them, Bloodthirst beats every Execute you'd choose instead of it." width="672"><p class="caption">
+Figure 6.5: The most rage an Execute can use and still do more damage per rage than Bloodthirst, across attack power. Below a line, Execute is the more efficient of the two; above it, Bloodthirst is. The dots are where each line reaches Bloodthirst’s 30 rage cost (the attack power in the table above): past them, Bloodthirst beats every Execute you’d choose instead of it.
+</p>
+</div>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:unnamed-chunk-74">Table 6.7: </span>How much rage an Execute can use and still do more damage per rage than Bloodthirst, with 0/2 and 2/2 Improved Execute.</caption>
+<colgroup>
+<col width="10%">
+<col width="22%">
+<col width="22%">
+<col width="22%">
+<col width="22%">
+</colgroup>
+<thead><tr class="header">
+<th align="right">Attack power</th>
+<th align="left">Classic, 0/2</th>
+<th align="left">Classic, 2/2</th>
+<th align="left">Forever, 0/2</th>
+<th align="left">Forever, 2/2</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="right">1000</td>
+<td align="left">Any amount (to the 100 cap)</td>
+<td align="left">Any amount (to the 100 cap)</td>
+<td align="left">Any amount (to the 100 cap)</td>
+<td align="left">Any amount (to the 100 cap)</td>
+</tr>
+<tr class="even">
+<td align="right">1500</td>
+<td align="left">Up to 50 rage</td>
+<td align="left">Up to 60 rage</td>
+<td align="left">Up to 41 rage</td>
+<td align="left">Up to 49 rage</td>
+</tr>
+<tr class="odd">
+<td align="right">2000</td>
+<td align="left">Never (Bloodthirst wins)</td>
+<td align="left">Up to 30 rage</td>
+<td align="left">Never (Bloodthirst wins)</td>
+<td align="left">Never (Bloodthirst wins)</td>
+</tr>
+<tr class="even">
+<td align="right">2500</td>
+<td align="left">Never (Bloodthirst wins)</td>
+<td align="left">Never (Bloodthirst wins)</td>
+<td align="left">Never (Bloodthirst wins)</td>
+<td align="left">Never (Bloodthirst wins)</td>
+</tr>
+<tr class="odd">
+<td align="right">3000</td>
+<td align="left">Never (Bloodthirst wins)</td>
+<td align="left">Never (Bloodthirst wins)</td>
+<td align="left">Never (Bloodthirst wins)</td>
+<td align="left">Never (Bloodthirst wins)</td>
+</tr>
+</tbody>
+</table></div>
+<p>A few things stand out:</p>
+<ul>
+<li>
+<strong>Improved Execute matters a lot for this comparison.</strong> Without it, Bloodthirst catches up 167 attack power earlier in Classic and 167 earlier in Forever, since the same 600 base damage costs 5 more rage.</li>
+<li>
+<strong>In Forever, the whole picture moves about 107 attack power to the left.</strong> Bloodthirst’s flat 48 means it catches Execute a little sooner: at 2000 attack power, where the two are even at 30 rage in Classic, a Forever Bloodthirst already beats a 30 rage Execute with Improved Execute (they’d be even at about 27 rage). Before 1 October, with Bloodthirst at 35%, it went the other way, by about 430 attack power.</li>
+<li>
+<strong>Where you actually are on this plot depends on your attack power.</strong> Our rough guesses for pre-BiS to phase 4 elsewhere in this chapter run from 1000 to 1500, which is on the low side; well-buffed raiders can go well past 2000, which is where the choice between the two starts to matter. Keep in mind this only compares the two per point of rage: Execute can only be used once the boss is below 20% health.</li>
+</ul>
+</div>
+<div id="execute-in-a-fight" class="section level3" number="6.6.3">
+<h3>
+<span class="header-section-number">6.6.3</span> Execute in a fight<a class="anchor" aria-label="anchor" href="#execute-in-a-fight"><i class="fas fa-link"></i></a>
+</h3>
+<p>An Execute’s damage depends almost entirely on how much rage you have when you press it, which is where Classic and Forever differ. To see how, we add an execute phase to the fight simulation: for the last 20% of each three-minute fight, the warrior stops using Bloodthirst, Whirlwind and Heroic Strike, and presses Execute with all their rage every time the global cooldown is free, with and without Improved Execute.</p>
+<div class="figure">
+<span style="display:block;" id="fig:unnamed-chunk-76"></span>
+<img src="marrow_eternal_compendium_files/figure-html/unnamed-chunk-76-1.png" alt="Execute damage per second during the execute phase, at each phase of gear, with and without Improved Execute. The dots are the typical fight, and the lines cover the middle 90% of fights. In Classic, Execute damage grows fast with gear; in Forever it grows more slowly." width="672"><p class="caption">
+Figure 6.6: Execute damage per second during the execute phase, at each phase of gear, with and without Improved Execute. The dots are the typical fight, and the lines cover the middle 90% of fights. In Classic, Execute damage grows fast with gear; in Forever it grows more slowly.
+</p>
+</div>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:unnamed-chunk-77">Table 6.8: </span>The execute phase in the simulated fights: rage spent on each Execute and Execute damage per second during the phase, as the typical value with the middle 90% in brackets.</caption>
+<colgroup>
+<col width="17%">
+<col width="8%">
+<col width="8%">
+<col width="17%">
+<col width="20%">
+<col width="29%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Improved Execute</th>
+<th align="left">Phase</th>
+<th align="left">Game</th>
+<th align="left">Rage per Execute</th>
+<th align="right">Executes per minute</th>
+<th align="left">Execute DPS during the phase</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">0/2</td>
+<td align="left">Pre-BiS</td>
+<td align="left">Classic</td>
+<td align="left">18 (15 to 29)</td>
+<td align="right">15.0</td>
+<td align="left">142 (96 to 196)</td>
+</tr>
+<tr class="even">
+<td align="left">0/2</td>
+<td align="left">Pre-BiS</td>
+<td align="left">Forever</td>
+<td align="left">19 (15 to 38)</td>
+<td align="right">25.0</td>
+<td align="left">228 (176 to 289)</td>
+</tr>
+<tr class="odd">
+<td align="left">0/2</td>
+<td align="left">Phase 2</td>
+<td align="left">Classic</td>
+<td align="left">21 (15 to 35)</td>
+<td align="right">20.0</td>
+<td align="left">210 (145 to 281)</td>
+</tr>
+<tr class="even">
+<td align="left">0/2</td>
+<td align="left">Phase 2</td>
+<td align="left">Forever</td>
+<td align="left">20 (15 to 42)</td>
+<td align="right">26.7</td>
+<td align="left">269 (212 to 340)</td>
+</tr>
+<tr class="odd">
+<td align="left">0/2</td>
+<td align="left">Phase 4</td>
+<td align="left">Classic</td>
+<td align="left">23 (16 to 41)</td>
+<td align="right">21.7</td>
+<td align="left">265 (189 to 353)</td>
+</tr>
+<tr class="even">
+<td align="left">0/2</td>
+<td align="left">Phase 4</td>
+<td align="left">Forever</td>
+<td align="left">21 (15 to 44)</td>
+<td align="right">26.7</td>
+<td align="left">288 (220 to 377)</td>
+</tr>
+<tr class="odd">
+<td align="left">2/2</td>
+<td align="left">Pre-BiS</td>
+<td align="left">Classic</td>
+<td align="left">13 (10 to 24)</td>
+<td align="right">20.0</td>
+<td align="left">185 (133 to 247)</td>
+</tr>
+<tr class="even">
+<td align="left">2/2</td>
+<td align="left">Pre-BiS</td>
+<td align="left">Forever</td>
+<td align="left">16 (10 to 36)</td>
+<td align="right">30.0</td>
+<td align="left">286 (226 to 358)</td>
+</tr>
+<tr class="odd">
+<td align="left">2/2</td>
+<td align="left">Phase 2</td>
+<td align="left">Classic</td>
+<td align="left">15 (10 to 31)</td>
+<td align="right">26.7</td>
+<td align="left">274 (191 to 356)</td>
+</tr>
+<tr class="even">
+<td align="left">2/2</td>
+<td align="left">Phase 2</td>
+<td align="left">Forever</td>
+<td align="left">16 (10 to 41)</td>
+<td align="right">31.7</td>
+<td align="left">333 (265 to 415)</td>
+</tr>
+<tr class="odd">
+<td align="left">2/2</td>
+<td align="left">Phase 4</td>
+<td align="left">Classic</td>
+<td align="left">17 (11 to 38)</td>
+<td align="right">28.3</td>
+<td align="left">329 (239 to 427)</td>
+</tr>
+<tr class="even">
+<td align="left">2/2</td>
+<td align="left">Phase 4</td>
+<td align="left">Forever</td>
+<td align="left">16 (10 to 42)</td>
+<td align="right">31.7</td>
+<td align="left">359 (275 to 443)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Without Improved Execute, the typical Execute uses about the same rage in both games (21 at phase 2 in Classic, 20 in Forever), since pressing Execute every global cooldown keeps spending the rage as fast as it comes in. The difference is in how many you can afford, and how that changes as you gear up. At pre-BiS, Classic can only afford 15 Executes a minute, against Forever’s 25. By phase 4 Classic fits in 21.7, and Forever 26.7: Forever’s rage grows too now, through crit, but more slowly. From pre-BiS to phase 4, Classic’s Execute damage grows by 87%, against 27% in Forever.</p>
+<p><em>Forever: Simmed with <a href="https://github.com/wowsims/forever/commit/297848d">wowsims forever @297848d</a>, 2026-12-01.</em></p>
+<p>Improved Execute helps both games: 23% to Forever’s Execute damage at phase 2, and 30% in Classic. A cheaper Execute can be pressed sooner after each one, so you get more of them (31.7 a minute instead of 26.7 in Forever), each carrying the full 600 base damage. Either way, Execute is one of the clearest places where the two games’ rage differs: in Classic, gear gave you many more Executes, and in Forever it gives you a few more, only through crit.</p>
+</div>
+</div>
+<div id="what-to-test" class="section level2" number="6.7">
+<h2>
+<span class="header-section-number">6.7</span> What to test<a class="anchor" aria-label="anchor" href="#what-to-test"><i class="fas fa-link"></i></a>
+</h2>
+<p>Neither ability could be learned in the beta, which was capped at level 30. Now that the game has launched, these are the things to check in the logs:</p>
+<ol style="list-style-type: decimal">
+<li>
+<strong>Bloodthirst’s damage:</strong> is it 45% of attack power plus 48 at rank 4? Hits against a mob with known armor, at a known attack power, would settle it.</li>
+<li>
+<strong>Whirlwind’s off-hand hit:</strong> does it do half damage, does Dual Wield Specialization’s +25% apply, and does it roll separately from the main hand? (wowsims says yes to all three, and Whirlwind costs 25.)</li>
+<li>
+<strong>Whirlwind’s speed:</strong> does it use a normalised speed (2.4 for one-handers) or the weapon’s real speed?</li>
+<li>
+<strong>Crits:</strong> do Bloodthirst and Whirlwind crits trigger Flurry (see the <a href="flurry.html#flurry">Flurry chapter</a>)?</li>
+<li>
+<strong>Improved Whirlwind:</strong> is the cooldown 8 seconds, and does the 30% apply to both hands’ hits on a single target?</li>
+</ol>
+</div>
+<div id="abilities-changelog" class="section level2" number="6.8">
+<h2>
+<span class="header-section-number">6.8</span> Changelog<a class="anchor" aria-label="anchor" href="#abilities-changelog"><i class="fas fa-link"></i></a>
+</h2>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:unnamed-chunk-78">Table 6.9: </span>Abilities chapter versions, newest first.</caption>
+<colgroup>
+<col width="1%">
+<col width="2%">
+<col width="95%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Version</th>
+<th align="left">Date</th>
+<th align="left">What changed</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">4.0.0</td>
+<td align="left">2026-11-18</td>
+<td align="left">Forever’s fights (damage per rage across the phases, the whole-fight shares, Whirlwind first, and the execute phase) are now simmed in wowsims (github.com/wowsims/forever), the community simulator the book follows as the source of truth. Classic stays on our simulator. Whirlwind costs 25 in Forever (Raging Blows isn’t in the launch tree), Heroic Strike is rank 8, and Improved Execute takes Execute to 10 rage, as in wowsims.</td>
+</tr>
+<tr class="even">
+<td align="left">3.1.0</td>
+<td align="left">2026-11-04</td>
+<td align="left">The 2 Nov tree (Blizzard’s 2 Nov development notes, the launch build): Improved Whirlwind cuts Whirlwind’s cooldown to 8 seconds and adds 30% to its damage, Reckless Swings adds 1.33 rage per second, and Flurry gives 30%. Whirlwind does more damage per rage than before, and Forever has more rage for Heroic Strike and Execute.</td>
+</tr>
+<tr class="odd">
+<td align="left">3.0.0</td>
+<td align="left">2026-10-28</td>
+<td align="left">Today’s rules, from Blizzard’s 1 Oct development notes and hotfixes: Bloodthirst is back to 45% of attack power (plus 48), so it’s a little stronger than Classic’s rather than much weaker, and the attack power where it beats Execute drops below Classic’s. Whirlwind hits with both weapons without a talent and costs 22 with Raging Blows. Forever’s rage now grows with crit, so its Executes grow a little with gear, and both games cap rage at 100.</td>
+</tr>
+<tr class="even">
+<td align="left">2.0.0</td>
+<td align="left">2026-09-25</td>
+<td align="left">Classic’s rage corrected to 7.5 x damage / C (it was 15), and the simulator now follows WarriorSim and ClassicSim for crit suppression, rage refunds, the Heroic Strike queue and Deep Wounds. Forever now does more damage than Classic until phase 4, putting Whirlwind first helps Forever and costs Classic a little (as damage per rage predicts), and at pre-BiS Classic affords fewer Executes than Forever.</td>
+</tr>
+<tr class="odd">
+<td align="left">1.3.0</td>
+<td align="left">2026-09-24</td>
+<td align="left">Execute with and without Improved Execute, the attack power where Bloodthirst matches a 30 rage Execute (2000 in Classic, as in the Classic compendium, and about 2430 in Forever), and the comparison across attack power up to 3000.</td>
+</tr>
+<tr class="even">
+<td align="left">1.2.1</td>
+<td align="left">2026-09-24</td>
+<td align="left">Clearer table and explanation of how much rage an Execute can use and still beat Bloodthirst per point of rage.</td>
+</tr>
+<tr class="odd">
+<td align="left">1.2.0</td>
+<td align="left">2026-09-24</td>
+<td align="left">Added the rage at which Execute matches Bloodthirst’s damage per rage, which is much higher in Forever, and replaced the rage-per-Execute plot with Execute damage at each phase.</td>
+</tr>
+<tr class="even">
+<td align="left">1.1.0</td>
+<td align="left">2026-09-24</td>
+<td align="left">Added Execute: the rage spent on each Execute, and Execute damage in the execute phase, simulated in both games.</td>
+</tr>
+<tr class="odd">
+<td align="left">1.0.0</td>
+<td align="left">2026-09-24</td>
+<td align="left">First version: Bloodthirst and Whirlwind, from the beta client’s tooltips, simulated in Classic and Forever. Model only - neither ability can be learned in the beta yet.</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+
+
+
+  <div class="chapter-nav">
+<div class="prev"><a href="flurry.html"><span class="header-section-number">5</span> Flurry</a></div>
+<div class="next"><a href="known-bugs.html"><span class="header-section-number">7</span> Known Bugs</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#abilities"><span class="header-section-number">6</span> Abilities: Classic vs Forever</a></li>
+<li><a class="nav-link" href="#what-changed"><span class="header-section-number">6.1</span> What changed</a></li>
+<li><a class="nav-link" href="#one-cast-at-a-time"><span class="header-section-number">6.2</span> One cast at a time</a></li>
+<li><a class="nav-link" href="#across-the-phases"><span class="header-section-number">6.3</span> Across the phases</a></li>
+<li><a class="nav-link" href="#what-it-means-for-a-whole-fight"><span class="header-section-number">6.4</span> What it means for a whole fight</a></li>
+<li><a class="nav-link" href="#should-whirlwind-come-first"><span class="header-section-number">6.5</span> Should Whirlwind come first?</a></li>
+<li>
+<a class="nav-link" href="#execute"><span class="header-section-number">6.6</span> Execute</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#executes-damage-per-rage"><span class="header-section-number">6.6.1</span> Execute’s damage per rage</a></li>
+<li><a class="nav-link" href="#when-does-bloodthirst-catch-up"><span class="header-section-number">6.6.2</span> When does Bloodthirst catch up?</a></li>
+<li><a class="nav-link" href="#execute-in-a-fight"><span class="header-section-number">6.6.3</span> Execute in a fight</a></li>
+</ul>
+</li>
+<li><a class="nav-link" href="#what-to-test"><span class="header-section-number">6.7</span> What to test</a></li>
+<li><a class="nav-link" href="#abilities-changelog"><span class="header-section-number">6.8</span> Changelog</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+          
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Marrow’s Eternal Compendium of Dragonslaying</strong>" was written by Marrow. It was last built on 2026-12-01.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>
