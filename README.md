@@ -1,5 +1,7 @@
 # Marrow's Compendium of Dragonslaying
 
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/K2K82BNAQK)
+
 - `classic/` - Marrow's Compendium of Dragonslaying (World of Warcraft Classic). Kept as is. Renders into `docs/`.
 - `eternal/` - Marrow's Eternal Compendium of Dragonslaying (World of Warcraft: Forever). Work in progress.
 - `docs/` - Published build of the Classic guide.

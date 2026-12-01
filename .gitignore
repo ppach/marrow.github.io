@@ -19,6 +19,7 @@ rsconnect/
 !eternal/_bookdown.yml
 !eternal/_output.yml
 !eternal/index.Rmd
+!.github/FUNDING.yml
 !eternal/rsconnect/
 
 # Eternal build output
