@@ -1,10 +1,10 @@
-# Marrow's Compendium of Dragonslaying
+# This repository has moved
 
-- `classic/` - Marrow's Compendium of Dragonslaying (World of Warcraft Classic). Kept as is. Renders into `docs/`.
-- `eternal/` - Marrow's Eternal Compendium of Dragonslaying (World of Warcraft: Forever). Work in progress.
-- `docs/` - Published build of the Classic guide.
+Marrow's Compendium of Dragonslaying now lives at:
 
-The Classic guide can be read at https://01a0bad7-106c-87b4-a48f-17061469cc4d.share.connect.posit.cloud/
+- **Website:** https://marrowwow.com
+  - The Forever Compendium (WoW: Forever): https://marrowwow.com/compendium/
+  - The original Compendium for WoW Classic/Era: https://marrowwow.com/classic/
+- **Repository:** https://github.com/marrowwow/marrowwow.github.io
 
-- Eternal guide (in progress): https://ppach-warriorcompendium.share.connect.posit.cloud/
-  Publish with `Rscript deploy.R` from `eternal/`.
+This repository is archived and no longer updated. Please report bugs and send pull requests to the new repository.
