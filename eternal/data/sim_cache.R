@@ -20,6 +20,10 @@ cached_sim <- function(name, deps, code) {
     saved <- readRDS(path)
     if (identical(saved$key, key)) return(saved$value)
   }
+  # Sims run in the cloud, not on the home PC (cloud/README.md): see sims_offload_check() in data/wowsims.R
+  if (.Platform$OS.type == "windows" && !isTRUE(getOption("sims.local")))
+    stop("sim '", name, "' has no cached result for these inputs. Sims run in a cloud session (eternal/cloud/README.md); ",
+         "to run it on this PC anyway, set options(sims.local = TRUE).", call. = FALSE)
   message("Running simulation: ", name)
   value <- code
   saveRDS(list(key = key, value = value), path)

@@ -59,10 +59,17 @@ The script stops with an error in these cases: the fetch fails, the clone has lo
 not a fast-forward, or a build fails. After a failure, the version file still names the old commit. R refuses a
 binary whose version file doesn't match the checkout, so the book never quietly uses a stale build.
 
+## Where sims run
+
+Sims run in a Claude Code cloud session, not on the home PC: see `cloud/README.md`. On Windows a render stops at
+the first sim that has no cached result and names it, unless you set `options(sims.local = TRUE)`. The cloud session
+runs the sims and pushes `data/sim_cache/`. The PC then renders from the cache. The Linux twin of the update script is
+`data/wowsims_update.sh`, and `cloud/setup.sh` installs everything a fresh cloud machine needs.
+
 ## Refreshing the numbers
 
 - **Normal render:** run `bookdown::render_book("index.Rmd")` or `Rscript deploy.R`. The render updates wowsims and
-  re-runs only the sims whose inputs or wowsims commit changed. A full re-run of the wowsims sims takes about an hour
+  re-runs only the sims whose inputs or wowsims commit changed (in the cloud; at home it stops on them, see above). A full re-run of the wowsims sims takes about an hour
   on 12 workers. The biggest part is the 441-cell crit grid in Rage on Crit.
 - **No network:** set `options(wowsims.offline = TRUE)` before you render.
 - **Update wowsims by hand:** run `powershell -ExecutionPolicy Bypass -File data\wowsims_update.ps1` (add `-Force`

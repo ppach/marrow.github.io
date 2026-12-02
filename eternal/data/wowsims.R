@@ -16,21 +16,36 @@
 # keyed on the request and the wowsims commit, so every cached number goes stale when wowsims changes.
 # See SIMS.md for how the book's sims run and how to refresh them.
 
-wowsims_repo <- function() normalizePath(Sys.getenv("WOWSIMS_REPO", "C:/Users/pedro/src/wowsims-forever"), "/", mustWork = FALSE)
-wowsims_bin  <- function(name = "wowsimcli") file.path(wowsims_repo(), "bin", paste0(name, ".exe"))
+# Windows (the home PC) uses data/wowsims_update.ps1 and .exe binaries; Linux (a cloud session, see cloud/README.md)
+# uses data/wowsims_update.sh and plain binaries. Results and cache keys are the same on both.
+wowsims_windows <- function() .Platform$OS.type == "windows"
+wowsims_repo <- function() normalizePath(Sys.getenv("WOWSIMS_REPO", if (wowsims_windows()) "C:/Users/pedro/src/wowsims-forever" else "~/wowsims-forever"), "/", mustWork = FALSE)
+wowsims_bin  <- function(name = "wowsimcli") file.path(wowsims_repo(), "bin", paste0(name, if (wowsims_windows()) ".exe" else ""))
 .wowsims <- if (exists(".wowsims", inherits = FALSE) && is.environment(.wowsims)) .wowsims else new.env(parent = emptyenv())   # kept when sourced again
+# Sims run in the cloud, not on the home PC (cloud/README.md). On Windows a cache miss stops with the sim's name instead of
+# running it, unless options(sims.local = TRUE). Off Windows (a cloud session) sims run as usual.
+sims_offload_check <- function(name) {
+  if (.Platform$OS.type == "windows" && !isTRUE(getOption("sims.local")))
+    stop("sim '", name, "' has no cached result for these inputs. Sims run in a cloud session (eternal/cloud/README.md); ",
+         "to run it on this PC anyway, set options(sims.local = TRUE).", call. = FALSE)
+}
 `%||%` <- function(a, b) if (is.null(a)) b else a
 json_obj <- function(x = list()) if (length(x)) x else structure(list(), names = character(0))   # {} in JSON
 
-# Run data/wowsims_update.ps1 (fetch, fast-forward, rebuild if needed), once per R session. With
+# Run data/wowsims_update.ps1 or .sh (fetch, fast-forward, rebuild if needed), once per R session. With
 # options(wowsims.offline = TRUE) it skips the fetch but still rebuilds a binary that doesn't match the checkout.
 # Stops if the update or the build fails, or if the binary isn't from the checked-out commit.
 wowsims_ensure <- function() {
   if (!is.null(.wowsims$version)) return(.wowsims$version)
-  script <- normalizePath("data/wowsims_update.ps1", mustWork = TRUE)
-  args <- c("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", shQuote(script), "-Repo", shQuote(wowsims_repo()))
-  if (isTRUE(getOption("wowsims.offline"))) args <- c(args, "-Offline")
-  status <- system2("powershell", args)
+  offline <- isTRUE(getOption("wowsims.offline"))
+  if (wowsims_windows()) {
+    script <- normalizePath("data/wowsims_update.ps1", mustWork = TRUE)
+    args <- c("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", shQuote(script), "-Repo", shQuote(wowsims_repo()))
+    status <- system2("powershell", c(args, if (offline) "-Offline"))
+  } else {
+    script <- normalizePath("data/wowsims_update.sh", mustWork = TRUE)
+    status <- system2("bash", c(shQuote(script), "--repo", shQuote(wowsims_repo()), if (offline) "--offline"))
+  }
   if (!identical(status, 0L)) stop("wowsims update failed (see the messages above); not using a stale wowsimcli", call. = FALSE)
   v <- jsonlite::fromJSON(file.path(wowsims_repo(), "bin", "wowsimcli.version.json"))
   head <- system2("git", c("-C", shQuote(wowsims_repo()), "rev-parse", "HEAD"), stdout = TRUE)
@@ -66,13 +81,15 @@ wowsims_defaults <- list(
   iterations = 20000, seed = 1, log = FALSE
 )
 
-wowsims_siml <- function(p) {
+# `abs_apl = FALSE` writes the rotation file's path as given (relative to eternal/), for cache keys that must be the
+# same on every machine.
+wowsims_siml <- function(p, abs_apl = TRUE) {
   section <- function(name, lines) if (length(lines)) c("", paste0(name, ":"), paste0("  ", lines)) else character(0)
   gear <- c(if (length(p$gear)) sprintf("%-10s %s", names(p$gear), p$gear),
             if (length(p$bonus_stats)) sprintf("bonus_stats(stats(%s))", paste0(names(p$bonus_stats), "=", round(p$bonus_stats, 2), collapse = ", ")))
   if (!length(gear)) gear <- "bonus_stats(stats(attack_power=0))"   # an empty gear section reads as no gear section
   paste(c("siml 1", paste("spec", p$spec), sprintf('talents "%s"', p$talents),
-          sprintf('use "%s"', normalizePath(p$apl, "/", mustWork = TRUE)),
+          sprintf('use "%s"', if (abs_apl) normalizePath(p$apl, "/", mustWork = TRUE) else p$apl),
           section("settings", p$settings), section("gear", gear), section("consumables", p$consumables),
           section("buffs", p$buffs), section("raid_buffs", p$raid_buffs), section("debuffs", p$debuffs)),
         collapse = "\n")
@@ -221,13 +238,16 @@ wowsims_fights <- function(name, setups, n, seed0 = 1000, log = TRUE,
   v <- wowsims_ensure()
   reqs <- lapply(setups, wowsims_request)
   durs <- vapply(setups, function(p) utils::modifyList(wowsims_defaults, p)$duration, 0)
-  key <- rlang::hash(list(reqs, n, seed0, log, v$commit, body(fight_summary), body(wowsims_log_events)))
+  # Hash the functions' text, not body(): body() can carry source references (file path, time), which differ between
+  # machines, and a cache filled in a cloud session must be a hit at home.
+  key <- rlang::hash(list(reqs, n, seed0, log, v$commit, deparse(body(fight_summary)), deparse(body(wowsims_log_events))))
   dir <- "data/sim_cache/wowsims"; dir.create(dir, recursive = TRUE, showWarnings = FALSE)
   path <- file.path(dir, paste0(name, ".rds"))
   if (file.exists(path)) {
     saved <- readRDS(path)
     if (identical(saved$key, key)) return(saved$value)
   }
+  sims_offload_check(name)
   message("Running wowsims fight by fight: ", name, " @", v$short, " (", length(setups), " setups x ", n, " fights)")
   jobs <- expand.grid(fight = seq_len(n), setup = names(setups), stringsAsFactors = FALSE)
   cl <- parallel::makeCluster(workers); on.exit(parallel::stopCluster(cl))
@@ -332,13 +352,16 @@ book_bonus_stats <- function(p, ap, crit, hit) {
 cached_wowsims <- function(name, p = list()) {
   v <- wowsims_ensure()
   full <- utils::modifyList(wowsims_defaults, p)
-  key <- rlang::hash(list(setup = full, siml = wowsims_siml(full), apl = readLines(full$apl), commit = v$commit))
+  # Every part of the key is machine-independent (relative rotation path, its lines not its bytes), so a result simmed
+  # in a cloud session is a cache hit at home.
+  key <- rlang::hash(list(setup = full, siml = wowsims_siml(full, abs_apl = FALSE), apl = readLines(full$apl), commit = v$commit))
   dir <- "data/sim_cache/wowsims"; dir.create(dir, recursive = TRUE, showWarnings = FALSE)
   path <- file.path(dir, paste0(name, ".rds"))
   if (file.exists(path)) {
     saved <- readRDS(path)
     if (identical(saved$key, key)) return(saved$value)
   }
+  sims_offload_check(name)
   message("Running wowsims: ", name, " @", v$short)
   value <- wowsims_run(p)
   saveRDS(list(key = key, value = value), path)
